@@ -1,0 +1,560 @@
+export const lessons=[
+ {
+  "id": "cafe",
+  "level": "A1",
+  "title": "在咖啡店点单",
+  "kind": "对话",
+  "quiz": "顾客要带走什么？",
+  "options": [
+   "一小杯加奶咖啡",
+   "两杯红茶",
+   "一杯黑咖啡和蛋糕"
+  ],
+  "lines": [
+   [
+    "Guten Morgen! Was darf es sein?",
+    "早上好，想要点什么？"
+   ],
+   [
+    "Einen kleinen Kaffee mit Milch, bitte.",
+    "请给我一小杯加奶的咖啡。"
+   ],
+   [
+    "Möchten Sie hier trinken oder den Kaffee mitnehmen?",
+    "您在这儿喝还是带走？"
+   ],
+   [
+    "Zum Mitnehmen, bitte. Kann ich mit Karte zahlen?",
+    "请帮我打包。我可以刷卡吗？"
+   ],
+   [
+    "Ja, natürlich. Halten Sie die Karte bitte hier dran.",
+    "当然可以。请把卡贴在这里。"
+   ],
+   [
+    "Vielen Dank und einen schönen Tag noch!",
+    "非常感谢，祝您今天愉快！"
+   ]
+  ]
+ },
+ {
+  "id": "bread",
+  "level": "A1",
+  "title": "面包店买早餐",
+  "kind": "对话",
+  "quiz": "顾客要几个面包卷？",
+  "options": [
+   "三个",
+   "两个",
+   "四个"
+  ],
+  "lines": [
+   [
+    "Guten Tag, ich hätte gern drei Brötchen.",
+    "您好，我想要三个面包卷。"
+   ],
+   [
+    "Mit oder ohne Körner?",
+    "带谷粒还是不带？"
+   ],
+   [
+    "Bitte zwei mit Körnern und eins ohne.",
+    "两个带谷粒的，一个不带。"
+   ],
+   [
+    "Darf es sonst noch etwas sein?",
+    "还需要别的吗？"
+   ],
+   [
+    "Nein, danke. Das ist alles.",
+    "不用了，谢谢。就这些。"
+   ],
+   [
+    "Das macht zwei Euro vierzig.",
+    "一共两欧元四十。"
+   ]
+  ]
+ },
+ {
+  "id": "market",
+  "level": "A1",
+  "title": "在超市找方便面",
+  "kind": "对话",
+  "quiz": "方便面在哪里？",
+  "options": [
+   "在四号过道，大米旁边",
+   "在收银台旁",
+   "在一号过道"
+  ],
+  "lines": [
+   [
+    "Entschuldigung, ich suche Instantnudeln.",
+    "打扰一下，我在找方便面。"
+   ],
+   [
+    "Die finden Sie in Gang vier, neben dem Reis.",
+    "在四号过道，大米旁边。"
+   ],
+   [
+    "Gibt es auch welche, die nicht scharf sind?",
+    "有不辣的吗？"
+   ],
+   [
+    "Ja, die in der blauen Packung sind mild.",
+    "有，蓝色包装的是温和口味的。"
+   ],
+   [
+    "Und wo ist die Kasse?",
+    "那收银台在哪儿？"
+   ],
+   [
+    "Da vorne, auf der rechten Seite.",
+    "就在前面右手边。"
+   ]
+  ]
+ },
+ {
+  "id": "campus",
+  "level": "A1",
+  "title": "认识新同学",
+  "kind": "对话",
+  "quiz": "两人打算在哪里见面？",
+  "options": [
+   "食堂门口",
+   "图书馆二楼",
+   "车站出口"
+  ],
+  "lines": [
+   [
+    "Hallo, ich bin Lin. Und wie heißt du?",
+    "你好，我是林。你叫什么？"
+   ],
+   [
+    "Ich heiße Alex. Studierst du auch hier?",
+    "我叫亚历克斯。你也在这儿读书吗？"
+   ],
+   [
+    "Ja, ich studiere Informatik im ersten Semester.",
+    "对，我学计算机，这是我第一个学期。"
+   ],
+   [
+    "Hast du heute Mittag schon etwas vor?",
+    "你今天中午有安排了吗？"
+   ],
+   [
+    "Nein. Wollen wir zusammen essen gehen?",
+    "没有。要不要一起去吃饭？"
+   ],
+   [
+    "Gerne! Wir treffen uns um zwölf vor der Mensa.",
+    "好呀！十二点在食堂门口见。"
+   ]
+  ]
+ },
+ {
+  "id": "platform",
+  "level": "A2",
+  "title": "听懂车站广播",
+  "kind": "广播",
+  "quiz": "去汉堡的乘客应该去哪儿？",
+  "options": [
+   "七号站台",
+   "三号站台",
+   "九号站台"
+  ],
+  "lines": [
+   [
+    "Achtung, eine Durchsage für die Reisenden nach Hamburg.",
+    "请注意，下面是给前往汉堡乘客的通知。"
+   ],
+   [
+    "Der Zug nach Hamburg fährt heute von Gleis sieben ab.",
+    "今天前往汉堡的列车从七号站台出发。"
+   ],
+   [
+    "Bitte beachten Sie die Änderung.",
+    "请留意这一变更。"
+   ],
+   [
+    "Die Abfahrt verzögert sich um etwa zehn Minuten.",
+    "发车时间预计推迟十分钟。"
+   ],
+   [
+    "Der nächste Halt ist Hannover.",
+    "下一站是汉诺威。"
+   ]
+  ]
+ },
+ {
+  "id": "doctor",
+  "level": "A2",
+  "title": "打电话预约医生",
+  "kind": "对话",
+  "quiz": "最终约的是几点？",
+  "options": [
+   "明天上午十一点半",
+   "今天九点",
+   "明天下午一点"
+  ],
+  "lines": [
+   [
+    "Hausarztpraxis Weber, guten Tag.",
+    "韦伯家庭医生诊所，您好。"
+   ],
+   [
+    "Guten Tag, ich möchte einen Termin vereinbaren.",
+    "您好，我想预约一下。"
+   ],
+   [
+    "Morgen um neun wäre noch ein Termin frei.",
+    "明天九点还有一个空位。"
+   ],
+   [
+    "Da habe ich Unterricht. Geht es auch später?",
+    "那时我有课。能再晚一些吗？"
+   ],
+   [
+    "Ja, um halb zwölf. Bringen Sie bitte Ihre Versichertenkarte mit.",
+    "可以，十一点半。请带上您的医保卡。"
+   ],
+   [
+    "Das passt gut. Vielen Dank, bis morgen!",
+    "时间很合适。谢谢，明天见！"
+   ]
+  ]
+ },
+ {
+  "id": "flat",
+  "level": "A2",
+  "title": "约时间看合租房",
+  "kind": "对话",
+  "quiz": "房间什么时候可以入住？",
+  "options": [
+   "下个月初",
+   "周五晚上",
+   "今天"
+  ],
+  "lines": [
+   [
+    "Hallo, ist das Zimmer noch frei?",
+    "你好，房间还空着吗？"
+   ],
+   [
+    "Ja, du kannst Anfang nächsten Monats einziehen.",
+    "还空着，你下个月初可以搬进来。"
+   ],
+   [
+    "Wie hoch ist die Miete mit Nebenkosten?",
+    "含杂费每月多少钱？"
+   ],
+   [
+    "Fünfhundert Euro, aber der Strom kommt noch dazu.",
+    "五百欧元，不过电费要另算。"
+   ],
+   [
+    "Könnte ich mir das Zimmer am Freitag ansehen?",
+    "我周五能去看看房间吗？"
+   ],
+   [
+    "Klar, komm gerne um sechs vorbei.",
+    "当然，六点过来吧。"
+   ]
+  ]
+ },
+ {
+  "id": "parcel",
+  "level": "A2",
+  "title": "接到快递员的留言",
+  "kind": "留言",
+  "quiz": "包裹最后放在哪里？",
+  "options": [
+   "一楼邻居家",
+   "门口",
+   "邮局网点"
+  ],
+  "lines": [
+   [
+    "Guten Tag, hier ist der Paketbote.",
+    "您好，我是快递员。"
+   ],
+   [
+    "Leider habe ich Sie heute nicht zu Hause angetroffen.",
+    "很遗憾，今天您不在家。"
+   ],
+   [
+    "Ihr Paket liegt bei Ihrer Nachbarin im Erdgeschoss.",
+    "您的包裹在底层的女邻居那里。"
+   ],
+   [
+    "Sie können es heute Abend abholen.",
+    "您可以今天晚上去取。"
+   ],
+   [
+    "Die Benachrichtigung finden Sie im Briefkasten.",
+    "取件通知在信箱里。"
+   ]
+  ]
+ },
+ {
+  "id": "register",
+  "level": "B1",
+  "title": "住址登记窗口",
+  "kind": "对话",
+  "quiz": "工作人员请申请人补做什么？",
+  "options": [
+   "写上日期并签字",
+   "重新预约",
+   "支付押金"
+  ],
+  "lines": [
+   [
+    "Guten Tag, ich habe einen Termin zur Anmeldung.",
+    "您好，我预约了办理住址登记。"
+   ],
+   [
+    "Haben Sie Ihren Reisepass und die Bestätigung vom Vermieter dabei?",
+    "您带了护照和房东的确认书吗？"
+   ],
+   [
+    "Ja, hier sind die Unterlagen. Fehlt noch etwas?",
+    "带了，材料都在这儿。还缺什么吗？"
+   ],
+   [
+    "Auf dem Formular fehlen noch das Datum und Ihre Unterschrift.",
+    "表格上还缺日期和您的签名。"
+   ],
+   [
+    "Soll ich hier unten unterschreiben?",
+    "是要在下方这里签名吗？"
+   ],
+   [
+    "Genau. Danach drucke ich Ihnen die Meldebestätigung aus.",
+    "对。之后我给您打印登记证明。"
+   ]
+  ]
+ },
+ {
+  "id": "interview",
+  "level": "B1",
+  "title": "双元制面试",
+  "kind": "对话",
+  "quiz": "应聘者举了哪项经历？",
+  "options": [
+   "一起维修自行车",
+   "组织旅行",
+   "在餐厅打工"
+  ],
+  "lines": [
+   [
+    "Warum möchten Sie Ihre Ausbildung bei uns machen?",
+    "为什么想在我们公司接受职业培训？"
+   ],
+   [
+    "Ich möchte lernen, wie man technische Probleme im Team löst.",
+    "我想学习如何在团队中解决技术问题。"
+   ],
+   [
+    "Können Sie uns ein Beispiel aus Ihrer Schulzeit nennen?",
+    "能举个您学生时代的例子吗？"
+   ],
+   [
+    "Wir haben in einer kleinen Gruppe alte Fahrräder repariert.",
+    "我们几个人一起修过旧自行车。"
+   ],
+   [
+    "Wofür waren Sie persönlich verantwortlich?",
+    "您个人负责哪部分？"
+   ],
+   [
+    "Ich habe die Aufgaben verteilt und die Ergebnisse dokumentiert.",
+    "我负责分配任务并记录成果。"
+   ]
+  ]
+ },
+ {
+  "id": "shift",
+  "level": "B1",
+  "title": "与同事协调换班",
+  "kind": "对话",
+  "quiz": "换班还差哪一步？",
+  "options": [
+   "请主管确认",
+   "再等一周",
+   "找医生开证明"
+  ],
+  "lines": [
+   [
+    "Könntest du am Samstag meine Frühschicht übernehmen?",
+    "你周六能帮我顶一下早班吗？"
+   ],
+   [
+    "Am Samstag hätte ich Zeit. Kannst du dafür am Montag einspringen?",
+    "周六我有空。那你能周一替我吗？"
+   ],
+   [
+    "Ja, solange ich spätestens um vier fertig bin.",
+    "可以，只要我最迟四点能结束。"
+   ],
+   [
+    "Die Schicht endet schon um drei.",
+    "那天三点就下班。"
+   ],
+   [
+    "Dann kläre ich den Tausch noch mit unserer Teamleitung.",
+    "那我再跟主管确认一下换班。"
+   ],
+   [
+    "Super, gib mir bitte Bescheid, sobald du eine Antwort hast.",
+    "太好了，有回复了请告诉我。"
+   ]
+  ]
+ },
+ {
+  "id": "study",
+  "level": "B1",
+  "title": "咨询大学材料",
+  "kind": "对话",
+  "quiz": "校方建议什么时候提交语言证书？",
+  "options": [
+   "在注册前",
+   "课程结束后",
+   "今天中午前"
+  ],
+  "lines": [
+   [
+    "Guten Tag, ich habe eine Frage zu meiner Bewerbung.",
+    "您好，我想咨询一下我的申请。"
+   ],
+   [
+    "Um welchen Studiengang geht es denn?",
+    "您问的是哪个专业？"
+   ],
+   [
+    "Es geht um den Master in Informatik. Kann ich das Sprachzeugnis nachreichen?",
+    "计算机硕士。我能补交语言证书吗？"
+   ],
+   [
+    "Bei diesem Studiengang ist das bis zur Einschreibung möglich.",
+    "这个专业允许在注册之前补交。"
+   ],
+   [
+    "Könnten Sie mir das bitte per E-Mail bestätigen?",
+    "可以发邮件向我确认一下吗？"
+   ],
+   [
+    "Gerne. Schreiben Sie mir bitte Ihre Bewerbungsnummer.",
+    "可以。请把申请编号发给我。"
+   ]
+  ]
+ },
+ {
+  "id": "meeting",
+  "level": "B2",
+  "title": "听懂项目例会",
+  "kind": "会议",
+  "quiz": "谁负责整理反馈？",
+  "options": [
+   "负责设计的同事",
+   "项目经理",
+   "所有客户"
+  ],
+  "lines": [
+   [
+    "Bevor wir zum nächsten Punkt kommen, würde ich gern den Zeitplan ansprechen.",
+    "在进入下个议题前，我想谈一下时间安排。"
+   ],
+   [
+    "Da uns noch Rückmeldungen fehlen, verschieben wir die Präsentation auf Mittwoch.",
+    "因为还有反馈没收到，演示推迟到周三。"
+   ],
+   [
+    "Das Designteam fasst die bisherigen Kommentare bis Montag zusammen.",
+    "设计团队在周一前汇总已有反馈。"
+   ],
+   [
+    "Danach prüfen wir gemeinsam, welche Änderungen realistisch sind.",
+    "之后我们共同判断哪些改动可行。"
+   ],
+   [
+    "Falls sich weitere Verzögerungen abzeichnen, informiert mich bitte frühzeitig.",
+    "如果预计还会延误，请尽早告知我。"
+   ]
+  ]
+ },
+ {
+  "id": "repair",
+  "level": "B2",
+  "title": "与物业确认维修",
+  "kind": "对话",
+  "quiz": "物业需要先收到什么？",
+  "options": [
+   "损坏处的照片",
+   "银行流水",
+   "新的租房合同"
+  ],
+  "lines": [
+   [
+    "Ich rufe wegen des Wasserschadens an, den ich gestern gemeldet habe.",
+    "我想问一下昨天报修的漏水问题。"
+   ],
+   [
+    "Vielen Dank für Ihren Anruf. Haben Sie den Schaden bereits fotografiert?",
+    "谢谢您来电。您已经拍下受损处了吗？"
+   ],
+   [
+    "Ja, ich könnte Ihnen die Bilder gleich zuschicken.",
+    "拍了，我可以马上把照片发给您。"
+   ],
+   [
+    "Sobald sie eingegangen sind, beauftragen wir einen Fachbetrieb.",
+    "收到照片后，我们就委托专业公司处理。"
+   ],
+   [
+    "Könnten Sie den Termin vorher mit mir abstimmen?",
+    "能事先和我协调上门时间吗？"
+   ],
+   [
+    "Selbstverständlich. Die Firma wird sich direkt bei Ihnen melden.",
+    "当然。维修公司会直接和您联系。"
+   ]
+  ]
+ },
+ {
+  "id": "seminar",
+  "level": "B2",
+  "title": "研讨课提出不同意见",
+  "kind": "对话",
+  "quiz": "讨论者担心的重点是什么？",
+  "options": [
+   "样本是否具有代表性",
+   "预算不足",
+   "交作业晚了"
+  ],
+  "lines": [
+   [
+    "Wie beurteilen Sie die Ergebnisse der Befragung?",
+    "您怎么看此次问卷调查的结果？"
+   ],
+   [
+    "Auf den ersten Blick scheinen sie unsere Vermutung zu bestätigen.",
+    "乍看之下，结果似乎证实了我们的猜测。"
+   ],
+   [
+    "Sie klingen allerdings etwas skeptisch. Woran liegt das?",
+    "不过您听起来有些怀疑，是什么原因呢？"
+   ],
+   [
+    "Es ist fraglich, ob die Stichprobe tatsächlich repräsentativ ist.",
+    "样本是否真的有代表性还存疑。"
+   ],
+   [
+    "Wie ließe sich das Ihrer Meinung nach überprüfen?",
+    "您认为可以如何验证这一点？"
+   ],
+   [
+    "Man könnte die Ergebnisse mit einer unabhängigen Studie vergleichen.",
+    "可以与一项独立研究的结果进行对比。"
+   ]
+  ]
+ }
+]
