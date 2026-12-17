@@ -3,7 +3,7 @@ import {useEffect,useRef,useState,type CSSProperties,type PointerEvent} from 're
 import {Square,ArrowLeft,ArrowRight,ArrowUpRight,Pause,Play} from 'lucide-react'
 import {type Context,Section,Save} from './ui'
 import {lessons} from './dialogues'
-import {stopVoice,playGerman} from './audio'
+import {stopVoice,playGerman,waveData} from './audio'
 
 
 const scenes=[
@@ -167,7 +167,7 @@ export function QuickListen({ctx}:{ctx:Context}){
  const stop=()=>{stopVoice();P(false)}
  useEffect(()=>()=>stopVoice(),[])
  return <Section cls="quickListen" title="每日听力" action={<button className="minor" onClick={()=>{stop();ctx.go('listen/'+l.id)}}>练习整段 <ArrowUpRight size={15}/></button>}>
- <div className="miniAudio"><span>{l.level} · {l.title}</span><div className={playing?'sampleBars playing':'sampleBars'} aria-hidden="true">{Array.from({length:39},(_,n)=><i key={n} style={{height:12+36*Math.abs(Math.sin(n*.47)*Math.cos(n*.39))+'px',animationDelay:(n%9)*-.09+'s'}}/>)}</div><button className="miniPlay" aria-label={playing?'停止示范':'播放示范'} onClick={()=>{if(playing)return stop();P(true);playGerman(line[0],1,()=>P(false),s=>{P(false);ctx.notify(s)})}}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button>
+ <div className="miniAudio"><span>{l.level} · {l.title}</span><div className={playing?'sampleBars playing':'sampleBars'} aria-hidden="true">{waveData(line[0]).points.filter((_,n)=>n%2===0).map((height,n)=><i key={n} style={{height:5+.43*height+'px',animationDelay:(n%9)*-.09+'s'}}/>)}</div><button className="miniPlay" aria-label={playing?'停止示范':'播放示范'} onClick={()=>{if(playing)return stop();P(true);playGerman(line[0],1,()=>P(false),s=>{P(false);ctx.notify(s)})}}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button>
  {show?<div className="miniText"><b lang="de">{line[0]}</b><p>{line[1]}</p></div>:<p>先听一句，猜猜对方说了什么。</p>}</div>
  <div className="line"><button className="minor" onClick={()=>V(!show)}>{show?'隐藏原文':'显示双语原文'}</button><button className="minor" onClick={()=>{stop();V(false);S((sel+1)%lessons.length)}}>换个场景 <ArrowRight size={16}/></button></div></Section>
 }

@@ -44,3 +44,14 @@ for(const s of new Set(text)){
  assert(statSync('public/de/'+tracks[s]+'.mp3').size>800,'audio missing '+s)
 }
 console.log(JSON.stringify({tracks:Object.keys(tracks).length,lessons:lessons.length,spoken:lessons.flatMap(l=>l.lines).length,topics:new Set(words.map(w=>w.topic)).size,levels:exams.map(e=>e.level),visas:visas.length,visaSteps:visas.reduce((n,v)=>n+checklist(v).length,0),regions:Object.keys(provinces).length}))
+
+const peaks=JSON.parse(readFileSync('app/peaks.json'))
+for(const lesson of lessons){
+ for(const [text] of lesson.lines){
+  const [ms,...wave]=peaks[tracks[text]]
+  assert(ms>200 && ms<90000)
+  assert.equal(wave.length,96)
+  assert(wave.some(a=>a>70) && wave.every(n=>Number.isInteger(n)&&n>=0&&n<=100))
+ }
+}
+console.log('Real speech envelopes verified',Object.keys(peaks).length)

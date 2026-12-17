@@ -1,41 +1,85 @@
 'use client'
 import tracks from './tracks.json'
+import peaks from './peaks.json'
+const track=(s:string)=>(tracks as Record<string,string>)[s]
+export function waveData(text:string){
+ const [ms=0,...points]=(peaks as Record<string,number[]>)[track(text)]||[]
+ return {duration:ms/1000,points}
+}
 let player:HTMLAudioElement|undefined
 let serial=0
+let interrupted:(()=>void)|undefined
+let currentSpeech:SpeechSynthesisUtterance|undefined
 export function stopVoice(){
  serial++
+ const notify=interrupted
+ interrupted=undefined
  if(player){player.onended=player.onerror=player.onloadedmetadata=null;player.pause()}
- if(typeof speechSynthesis!=='undefined'&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()
+ if(currentSpeech&&typeof speechSynthesis!=='undefined'){speechSynthesis.cancel();currentSpeech=undefined}
+ notify?.()
 }
-export function playGerman(text:string,rate=1,ended=()=>{},error:(msg:string)=>void=()=>{}){
+export type VoiceControls={
+ pause:()=>void,resume:()=>void,rate:(speed:number)=>void,seek:(sec:number)=>void,
+ clock:()=>{sec:number,length:number}|undefined,stop:()=>void
+}
+export function playGerman(text:string,rate=1,ended=()=>{},error:(msg:string)=>void=()=>{},offset=0,onInterrupt?:()=>void):VoiceControls{
  stopVoice()
  const run=serial,valid=()=>run===serial
- let fallback=false
+ interrupted=onInterrupt
+ let fallback=false,position=offset,paused=false
+ const done=()=>{if(!valid())return;interrupted=undefined;currentSpeech=undefined;ended()}
+ const fail=(msg:string)=>{if(!valid())return;interrupted=undefined;currentSpeech=undefined;error(msg)}
  function tts(){
- if(!valid()||fallback)return
- fallback=true
- if(!('speechSynthesis' in window)&&valid())return error('设备没有可用的语音服务，请切换浏览器或稍后再试。')
- try{
- const u=new SpeechSynthesisUtterance(text)
- u.lang='de-DE';u.rate=.92*rate
- const available=speechSynthesis.getVoices()
- const voice=available.find(v=>v.lang.startsWith('de')&&v.localService)||available.find(v=>v.lang.startsWith('de'))
- if(voice)u.voice=voice
- u.onend=()=>{if(valid())ended()}
- u.onerror=()=>{if(valid())error('朗读不可用，请核对设备的德语语音包。')}
- speechSynthesis.speak(u)
- }catch{if(valid())error('当前浏览器无法朗读。')}
+  if(!valid()||fallback)return
+  fallback=true
+  if(!('speechSynthesis' in window))return fail('设备没有可用的语音服务，请切换浏览器或稍后再试。')
+  try{
+   const u=new SpeechSynthesisUtterance(text)
+   currentSpeech=u
+   u.lang='de-DE';u.rate=.92*rate
+   const available=speechSynthesis.getVoices()
+   const voice=available.find(v=>v.lang.startsWith('de')&&v.localService)||available.find(v=>v.lang.startsWith('de'))
+   if(voice)u.voice=voice
+   u.onend=done
+   u.onerror=()=>fail('朗读不可用，请核对设备的德语语音包。')
+   speechSynthesis.speak(u)
+   if(paused)speechSynthesis.pause()
+  }catch{fail('当前浏览器无法朗读。')}
  }
- const src=(tracks as Record<string,string>)[text]
- if(!src)return tts()
+ function playback(){
+  if(!player||!valid()||paused||fallback)return
+  player.play()?.catch(e=>{
+   if(!valid()||paused||e.name==='AbortError')return
+   if(e.name==='NotAllowedError')fail('请点播放，允许浏览器播放声音。')
+   else tts()
+  })
+ }
+ function seek(sec:number){
+  if(!valid()||fallback)return
+  position=Math.max(0,sec)
+  if(player&&player.readyState>=1&&Number.isFinite(player.duration)){
+   player.currentTime=Math.max(0,Math.min(position,player.duration-.002))
+  }
+ }
+ const controls:VoiceControls={
+  pause(){if(!valid())return;paused=true;if(fallback)window.speechSynthesis?.pause();else player?.pause()},
+  resume(){if(!valid())return;paused=false;if(fallback)window.speechSynthesis?.resume();else playback()},
+  rate(speed){if(!valid())return;rate=speed;if(player&&!fallback)player.playbackRate=speed},
+  seek,
+  clock(){if(valid()&&!fallback&&player&&player.readyState>=1&&Number.isFinite(player.duration))return {sec:player.currentTime,length:player.duration}},
+  stop(){if(valid()){interrupted=undefined;stopVoice()}}
+ }
+ const src=track(text)
+ if(!src){tts();return controls}
  if(!player)player=new Audio()
  const audio=player
- audio.onended=()=>{if(valid())ended()}
+ audio.onended=done
  audio.onerror=tts
- audio.onloadedmetadata=()=>{audio.playbackRate=rate}
+ audio.onloadedmetadata=()=>{if(valid()){audio.playbackRate=rate;if(position)seek(position)}}
  const path='/de/'+src+'.mp3'
  if(!audio.src.endsWith(path)||audio.error)audio.src=path
- else audio.currentTime=0
+ else seek(position)
  audio.defaultPlaybackRate=rate;audio.playbackRate=rate
- audio.play()?.catch(e=>{if(!valid())return;if(e.name==='NotAllowedError')error('请点播放，允许浏览器播放声音。');else tts()})
+ playback()
+ return controls
 }

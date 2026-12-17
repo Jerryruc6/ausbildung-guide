@@ -1,8 +1,8 @@
 'use client'
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useRef,useState,useMemo} from 'react'
 import {Mic,Square,Play,Pause,SkipBack,SkipForward,Repeat,Repeat1,Check,Headphones,Volume2,RotateCcw,BookOpen,AudioLines} from 'lucide-react'
 import {lessons} from './dialogues'
-import {playGerman,stopVoice} from './audio'
+import {playGerman,stopVoice,waveData,type VoiceControls} from './audio'
 import {type Context,Select,Section,Listen,Save,unique} from './ui'
 import {stamp} from './logic'
 
@@ -45,33 +45,121 @@ function Player({ctx,lesson,mode,nextLesson}:{ctx:Context,lesson:Lesson,mode:num
  const {lines}=lesson
  const [i,I]=useState(0),[speed,S]=useState('1×'),[gap,G]=useState(mode===0?'留白 3 秒':'连续播放'),[loop,B]=useState('顺序播放'),[sub,V]=useState(mode!==0?'隐藏字幕':'双语字幕')
  const [playing,P]=useState(false),[wait,W]=useState(false),[selected,A]=useState(''),[completed,C]=useState(false)
- const timer=useRef<number>(0),running=useRef(false),current=useRef(0),opts=useRef({speed,gap,loop})
+ const timer=useRef<number>(0),frame=useRef(0),running=useRef(false),current=useRef(0),opts=useRef({speed,gap,loop})
  opts.current={speed,gap,loop}
  const w=spokenWords.find(x=>x.id==='audio-'+lesson.id+'-'+i)!
  const [answers]=useState(()=>mix(lesson.options))
- function stop(){running.current=false;clearTimeout(timer.current);stopVoice();P(false);W(false)}
- useEffect(()=>{return()=>{running.current=false;clearTimeout(timer.current);stopVoice()}},[])
+ const [elapsed,T]=useState(0),[actual,Duration]=useState(0),[remain,R]=useState(0),[paused,H]=useState(false)
+ const [a,PointA]=useState<number|null>(null),[b,PointB]=useState<number|null>(null)
+ const marks=useRef<{a:number|null,b:number|null}>({a:null,b:null})
+ const transport=useRef<VoiceControls|null>(null),cursor=useRef(0),lastFrame=useRef(0)
+ const gapState=useRef<{next:number,until:number,left:number}|null>(null)
+ const wave=useMemo(()=>waveData(lines[i][0]),[lines,i])
+ const duration=actual||wave.duration||1
+ function show(sec:number){cursor.current=sec;T(sec)}
+ function tick(time:number){
+  if(!running.current)return
+  if(time-lastFrame.current>=34){
+   lastFrame.current=time
+   const g=gapState.current
+   if(g){R(Math.ceil(Math.max(0,g.until-performance.now())/1000))}
+   else{
+    const clock=transport.current?.clock()
+    if(clock){
+     const span=marks.current
+     if(span.b!==null&&span.a!==null&&clock.sec>=span.b){
+      transport.current?.seek(span.a);show(span.a)
+     }else show(clock.sec)
+     Duration(clock.length)
+    }
+   }
+  }
+  frame.current=requestAnimationFrame(tick)
+ }
+ function animate(){cancelAnimationFrame(frame.current);frame.current=requestAnimationFrame(tick)}
+ function clearMarks(){marks.current={a:null,b:null};PointA(null);PointB(null)}
+ function interrupt(){
+  running.current=false;clearTimeout(timer.current);cancelAnimationFrame(frame.current)
+  transport.current=null;gapState.current=null;P(false);H(false);W(false);R(0)
+ }
+ function stop(){transport.current?.stop();interrupt();show(0)}
+ useEffect(()=>()=>{running.current=false;clearTimeout(timer.current);cancelAnimationFrame(frame.current);transport.current?.stop()},[])
+ function pause(){
+  running.current=false;clearTimeout(timer.current);cancelAnimationFrame(frame.current)
+  const g=gapState.current
+  if(g)g.left=Math.max(0,g.until-performance.now())
+  else transport.current?.pause()
+  P(false);H(true)
+ }
+ function resume(){
+  running.current=true;P(true);H(false)
+  const g=gapState.current
+  if(g){
+   g.until=performance.now()+g.left
+   timer.current=window.setTimeout(()=>start(g.next),g.left)
+  }else transport.current?.resume()
+  animate()
+ }
+ function toggle(){
+  if(running.current){pause();return}
+  if(paused&&(transport.current||gapState.current)){resume();return}
+  start(i,false,cursor.current>=duration-.025?(a??0):cursor.current)
+ }
  useEffect(()=>{function keyboard(e:KeyboardEvent){
- if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT|BUTTON|A|AUDIO/.test((e.target as HTMLElement).tagName))return
- if(e.code==='Space'){e.preventDefault();if(running.current)stop();else start(current.current)}
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(current.current+(e.key==='ArrowRight'?1:-1))}
+  if(e.defaultPrevented||e.repeat||e.isComposing||document.querySelector('dialog[open],.mobilemenu,.mega')||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT|BUTTON|A|AUDIO|SUMMARY/.test((e.target as HTMLElement).tagName))return
+  if(e.code==='Space'){e.preventDefault();toggle()}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(current.current+(e.key==='ArrowRight'?1:-1))}
  }
  window.addEventListener('keydown',keyboard);return()=>window.removeEventListener('keydown',keyboard)})
- function start(n:number,once=false){
- if(n<0||n>=lines.length)return
- clearTimeout(timer.current);P(true);W(false);I(n);current.current=n;running.current=true
- playGerman(lines[n][0],parseFloat(opts.current.speed),()=>{
- if(!running.current)return
- const {gap,loop}=opts.current
- if(once){stop();return}
- const next=loop==='单句循环'?n:n+1<lines.length?n+1:loop==='整篇循环'?0:-1
- if(next<0){stop();return}
- const seconds=Number(gap.match(/\d+/)?.[0]||0)
- if(seconds)W(true)
- timer.current=window.setTimeout(()=>start(next),seconds*1000+(seconds?0:240))
- },msg=>{stop();ctx.notify(msg)})
+ function start(n:number,once=false,at=0){
+  if(n<0||n>=lines.length)return
+  transport.current?.stop()
+  clearTimeout(timer.current);gapState.current=null
+  if(n!==current.current){clearMarks();Duration(0)}
+  P(true);H(false);W(false);I(n);current.current=n;running.current=true
+  show(at)
+  transport.current=playGerman(lines[n][0],parseFloat(opts.current.speed),()=>{
+   if(!running.current)return
+   const span=marks.current
+   if(span.a!==null&&span.b!==null){start(n,once,span.a);return}
+   show(waveData(lines[n][0]).duration)
+   const {gap,loop}=opts.current
+   if(once){interrupt();return}
+   const next=loop==='单句循环'?n:n+1<lines.length?n+1:loop==='整篇循环'?0:-1
+   if(next<0){interrupt();return}
+   const seconds=Number(gap.match(/\d+/)?.[0]||0)
+   W(seconds>0);R(seconds)
+   const ms=seconds*1000+(seconds?0:240)
+   gapState.current={next,until:performance.now()+ms,left:ms}
+   timer.current=window.setTimeout(()=>start(next),ms)
+  },msg=>{stop();ctx.notify(msg)},at,interrupt)
+  animate()
  }
- function move(index:number){if(index<0||index>=lines.length)return;if(running.current)start(index);else{current.current=index;I(index)}}
+ function move(index:number){
+  if(index<0||index>=lines.length)return
+  if(running.current)start(index)
+  else {stop();clearMarks();Duration(0);current.current=index;I(index)}
+ }
+ function seek(value:number){
+  if(b!==null&&a!==null&&(value<a||value>b))clearMarks()
+  if(gapState.current){const busy=running.current;stop();if(busy){start(i,false,value);return}}
+  show(value);transport.current?.seek(value)
+ }
+ function mark(){
+  if(b!==null){clearMarks();return}
+  if(a===null){
+   const n=Math.max(0,Math.min(duration-.25,cursor.current))
+   marks.current={a:n,b:null};PointA(n)
+   return
+  }
+  if(cursor.current-a<.2){ctx.notify('把播放位置移到起点之后，再设置 B 点。');return}
+  const end=Math.min(cursor.current,duration)
+  marks.current={a,b:end};PointB(end)
+  if(!playing||gapState.current)start(i,false,a)
+  else{transport.current?.seek(a);show(a)}
+ }
+ const percent=Math.min(1,elapsed/duration)*100
+ const clock=(v:number)=>Math.floor(v/60)+':'+(Math.floor(v*10)%600/10).toFixed(1).padStart(4,'0')
  const pass=selected===lesson.options[0]
  function complete(){
  stop()
@@ -83,14 +171,28 @@ function Player({ctx,lesson,mode,nextLesson}:{ctx:Context,lesson:Lesson,mode:num
  }
  return <div className="studio-player">
  <div className="line"><small>{lesson.level} · {lesson.kind} · 第 {i+1} / {lines.length} 句</small><Save item={w} ctx={ctx}/></div>
- <div className="lyric" aria-live="polite"><span>{wait?'现在跟读':playing?'正在播放':sub==='隐藏字幕'?mode===2?'听一句，拼一句':'先听，再答题':'点击播放开始'}</span>
- {sub==='隐藏字幕'?<AudioLines size={62}/>:<><h2 lang="de">{lines[i][0]}</h2>{sub==='双语字幕'&&<p>{lines[i][1]}</p>}</>}</div>
+ <div className="lyric" aria-live="polite"><span>{paused?'已暂停':wait?'现在跟读 · '+remain+' 秒':playing?'正在播放':sub==='隐藏字幕'?mode===2?'听一句，拼一句':'先听，再答题':'点击播放开始'}</span>
+ {sub==='隐藏字幕'?<AudioLines size={62}/>:<><h2 key={'de-'+i} lang="de">{lines[i][0]}</h2>{sub==='双语字幕'&&<p key={'translation-'+i}>{lines[i][1]}</p>}</>}</div>
+ <div className="soundEditor">
+ <div className="timeInfo"><span>{clock(elapsed)}</span>
+ {wait?<button onClick={()=>{const g=gapState.current;if(g)start(g.next)}}>跳过留白</button>:<>
+ <button aria-label={b!==null?'取消选段循环':a!==null?'设置 B 点':'设置 A 点'} aria-pressed={b!==null} onClick={mark}>{b!==null?'取消循环':a!==null?'设置 B 点':'设置 A 点'}</button>
+ {a!==null&&<span className="markStatus">A {a.toFixed(1)}s{b!==null?' – B '+b.toFixed(1)+'s':''}</span>}
+ {a!==null&&b===null&&<button className="resetA" aria-label="重设 A 点" onClick={clearMarks}><RotateCcw size={15}/></button>}</>}
+ <span>{clock(duration)}</span></div>
+ <div className="meter">
+ {a!==null&&<span className="rangeWash" style={{left:a/duration*100+'%',right:b===null?0:Math.max(0,100-b/duration*100)+'%'}}/>}
+ <div className="soundBars" aria-hidden="true">{wave.points.map((height,n)=><i key={n} className={n*100/wave.points.length<percent?'heardBar':''} style={{height:Math.max(8,height)+'%'}}/>)}</div>
+ <span className="scrubKnob" style={{left:percent+'%'}}/>
+ <input type="range" min="0" max={duration} step=".01" value={Math.min(elapsed,duration)} aria-label="本句播放位置" aria-valuetext={clock(elapsed)+'，共 '+clock(duration)} onChange={e=>seek(Number(e.target.value))}/>
+ </div>
+ </div>
  <div className="audiostrip">{lines.map((l,n)=><button key={n} className={n===i?'on':n<i?'heard':''} aria-label={'播放第 '+(n+1)+' 句'} aria-pressed={i===n} onClick={()=>start(n,true)}/>)}</div>
  <div className="playercontrols"><button aria-label="上一句" onClick={()=>move(i-1)} disabled={i===0}><SkipBack fill="currentColor"/></button>
- <button className="play" aria-label={playing?'暂停':'播放'} onClick={()=>playing?stop():start(i)}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button>
+ <button className={'play'+(playing?' playingVoice':'')} aria-label={playing?'暂停':paused?'继续播放':'播放'} onClick={toggle}>{playing?<Pause fill="currentColor"/>:<Play fill="currentColor"/>}</button>
  <button aria-label="下一句" disabled={i===lines.length-1} onClick={()=>move(i+1)}><SkipForward fill="currentColor"/></button></div>
  <div className="playprefs">
- <Select label="播放速度" value={speed} options={speeds} change={x=>{S(x);opts.current.speed=x;if(playing)start(i)}}/>
+ <Select label="播放速度" value={speed} options={speeds} change={x=>{S(x);opts.current.speed=x;transport.current?.rate(parseFloat(x))}}/>
  <Select label="循环方式" value={loop} options={['顺序播放','单句循环','整篇循环']} change={B}/>
  <Select label="跟读间隔" value={gap} options={['连续播放','留白 2 秒','留白 3 秒','留白 5 秒','留白 8 秒']} change={G}/>
  <Select label="字幕语言" value={sub} options={['双语字幕','德语字幕','隐藏字幕']} change={V}/></div>
@@ -119,5 +221,5 @@ export function Studio({ctx}:{ctx:Context}){
  <Player key={id+mode} ctx={ctx} lesson={lesson} mode={mode} nextLesson={()=>choose(items[(items.indexOf(lesson)+1)%items.length])}/></Section>
  <aside><Section title="场景列表" action={<Select label="听力等级" value={level} change={l=>{L(l);if(l!=='所有等级'&&lesson.level!==l)I(lessons.find(x=>x.level===l)!.id)}} options={['所有等级','A1','A2','B1','B2']}/>}>
  <div className="episodes">{items.map(l=><button className={'task '+(l.id===id?'selected':'')} key={l.id} onClick={()=>choose(l)}><span>{ctx.p.lessons.includes('studio-'+mode+'-'+l.id)?<Check size={17}/>:<Headphones size={17}/>}{l.title}</span><small>{l.level}</small></button>)}</div></Section>
- <Section title="练习方法"><p>{['先听一句，趁留白模仿重音和语调。打开单句循环，再录下自己的声音对照回听。','先隐藏字幕听一遍，再回答下方问题。可切换至慢速，或者点击句子单独重听。','先听德语，再按中文提示拼回句子。点击选好的词块可以撤回。'][mode]}</p><small>音频为原创教学情景的德语合成朗读。空格播放或暂停，方向键切换句子。</small></Section></aside></div></>
+ <Section title="练习方法"><p>{['先听一句，趁留白模仿语调。拖动波形，先设置 A 点，再往后选 B 点，循环难听清的片段。录下自己的声音对照回听。','先隐藏字幕听一遍，再回答下方问题。可切换至慢速，或者点击句子单独重听。','先听德语，再按中文提示拼回句子。点击选好的词块可以撤回。'][mode]}</p><small>音频为原创教学情景的德语合成朗读。空格播放或暂停，方向键切换句子。</small></Section></aside></div></>
 }
