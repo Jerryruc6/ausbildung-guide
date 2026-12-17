@@ -1,0 +1,10 @@
+德途德汉词典数据授权说明
+这些文件依据 Creative Commons 署名—相同方式共享 4.0 国际许可协议提供。
+https://creativecommons.org/licenses/by-sa/4.0/
+© 中文维基词典与德语维基词典的贡献者。每个条目的作者和修订记录可以在下列站点相应词条的“历史”中查阅。
+https://zh.wiktionary.org/
+https://de.wiktionary.org/
+数据由 Wiktextract（Tatu Ylonen 等）提取，来自 https://kaikki.org/
+原始下载目录为 https://kaikki.org/zhwiktionary/ 和 https://kaikki.org/dictionary/rawdata.html 。
+德途进行了简体转换、筛选、去重、词性映射、释义整理、变位表提取和索引。派生数据包括 public/wb1/ 与 app/grammar.json。仅上述词典数据按 CC BY-SA 4.0 发布。界面和其他学习材料另计。
+German and Chinese Wiktionary contributors. Dictionary data adapted, filtered, simplified and indexed by Deutschweg under CC BY-SA 4.0. No endorsement is implied.

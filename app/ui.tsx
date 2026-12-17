@@ -11,6 +11,7 @@ import {type Review,schedule,stamp,levels} from './logic'
 export type Opportunity=Job|Uni
 export type Application={item:Opportunity,stage:string,date:string,next:string,notes:string,done:number[]}
 export type Profile={
+ recent?:string[],notes?:Record<string,string>,lastLesson?:string,lastLine?:number,
  applications:Application[],lessons:string[],studyLevel:string,
  track:string,errors:string[],practice:Record<string,number>,updated:number,saved:string[],checked:string[],custom:Word[],history:Record<string,Review>,pinned:Job[],topic:string,limit:number,level:number,target:number,hours:number,log:Record<string,number>,name:string
 }
