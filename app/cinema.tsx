@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useRef,useState,type CSSProperties,type PointerEvent} from 'react'
-import {ArrowDown,ArrowLeft,ArrowRight,ArrowUpRight,Pause,Play} from 'lucide-react'
-import {type Context,Section} from './ui'
+import {Square,ArrowLeft,ArrowRight,ArrowUpRight,Pause,Play} from 'lucide-react'
+import {type Context,Section,Save} from './ui'
 import {lessons} from './dialogues'
 import {stopVoice,playGerman} from './audio'
 
@@ -22,19 +22,60 @@ function useSlide(onStep:(n:number)=>void){
  onPointerMove(e:PointerEvent<HTMLElement>){
  const p=point.current;if(!p||e.pointerId!==p.id)return
  const dx=e.clientX-p.x,dy=e.clientY-p.y
- if(Math.abs(dy)>20&&Math.abs(dy)>Math.abs(dx)){point.current=null;return}
- if(Math.abs(dx)>12){e.currentTarget.setPointerCapture(e.pointerId);e.currentTarget.style.setProperty('--drag',Math.min(46,Math.max(-46,dx*.24))+'px')}
+ if(Math.abs(dy)>20&&Math.abs(dy)>Math.abs(dx)){point.current=null;delete e.currentTarget.dataset.swipe;e.currentTarget.style.removeProperty('--drag');return}
+ if(Math.abs(dx)>12){e.currentTarget.dataset.swipe="";if(!e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.setPointerCapture(e.pointerId);e.currentTarget.style.setProperty('--drag',Math.min(e.currentTarget.clientWidth*.035,Math.max(-e.currentTarget.clientWidth*.035,dx*.28))+'px')}
  },
  onPointerUp(e:PointerEvent<HTMLElement>){
- const p=point.current;point.current=null;e.currentTarget.style.removeProperty('--drag')
+ const p=point.current;point.current=null;delete e.currentTarget.dataset.swipe;e.currentTarget.style.removeProperty('--drag')
  if(!p||p.id!==e.pointerId)return
  const dx=e.clientX-p.x,dy=e.clientY-p.y
  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)onStep(dx>0?-1:1)
  },
- onPointerCancel(e:PointerEvent<HTMLElement>){point.current=null;e.currentTarget.style.removeProperty('--drag')}
+ onPointerCancel(e:PointerEvent<HTMLElement>){point.current=null;delete e.currentTarget.dataset.swipe;e.currentTarget.style.removeProperty('--drag')}
  }
 }
 const goto=(ctx:Context,target:string)=>target.startsWith('@')?ctx.open(target.slice(1)):ctx.go(target)
+function SceneSpeech({ctx,lessonId}:{ctx:Context,lessonId:string}){
+ const lesson=lessons.find(v=>v.id===lessonId)!
+ const [open,toggle]=useState(false),[speaking,speak]=useState(false),[slow,slower]=useState(false)
+ const [pos,select]=useState(0),[reveal,show]=useState(false)
+ const root=useRef<HTMLDivElement>(null),trigger=useRef<HTMLButtonElement>(null)
+ const marker=ctx.deck.find(x=>x.id==='audio-'+lesson.id+'-'+pos)
+ const [de,cn]=lesson.lines[pos]
+ const stop=()=>{stopVoice();speak(false)}
+ function close(){toggle(false);stop()}
+ function play(n:number,rate=slow){
+  select(n);speak(true)
+  playGerman(lesson.lines[n][0],rate ? .75 : 1,()=>speak(false),msg=>{speak(false);ctx.notify(msg)})
+ }
+ useEffect(()=>{
+  if(!open)return
+  const dismiss=(e:Event)=>{if(!root.current?.contains(e.target as Node))close()}
+  const escape=(e:KeyboardEvent)=>{if(e.key==='Escape'){close();trigger.current?.focus({preventScroll:true})}}
+  const hide=()=>{if(document.hidden)close()}
+  const observer='IntersectionObserver'in window?new IntersectionObserver(([a])=>{if(!a.isIntersecting)close()}):null
+  if(root.current)observer?.observe(root.current)
+  document.addEventListener('pointerdown',dismiss)
+  document.addEventListener('focusin',dismiss)
+  document.addEventListener('keydown',escape)
+  document.addEventListener('visibilitychange',hide)
+  return()=>{observer?.disconnect();document.removeEventListener('pointerdown',dismiss);document.removeEventListener('focusin',dismiss);document.removeEventListener('keydown',escape);document.removeEventListener('visibilitychange',hide)}
+ },[open])
+ useEffect(()=>()=>stopVoice(),[])
+ return <div className="sceneSound" ref={root} onKeyDown={e=>{if(e.key.startsWith('Arrow'))e.stopPropagation()}} onPointerDown={e=>e.stopPropagation()}>
+ <button ref={trigger} className={'soundTrigger'+(speaking?' speaking':'')} aria-expanded={open} aria-label={open?'收起场景试听':'听一句德语'} aria-controls={open?'scene-phrase':undefined} onClick={()=>{if(open)return close();toggle(true);play(pos)}}>
+ <span aria-hidden="true">{[9,16,23,14,19,10].map((h,k)=><i style={{height:h,animationDelay:-k*.16+'s'}} key={k}/>)}</span>{open?'收起':'听一句'}{!open&&<em>德语</em>}</button>
+ {open&&<div id="scene-phrase" role="region" aria-label="场景试听" className="phrasePop">
+ <div className="line"><span>{lesson.level} · {lesson.title}</span><span>{pos+1} / {lesson.lines.length}</span></div>
+ <div key={pos} className="spokenPhrase" aria-live="polite"><strong lang="de">{de}</strong>
+ <button onClick={()=>show(!reveal)} aria-expanded={reveal}>{reveal?cn:'显示中文'}</button></div>
+ <div className="phraseTools"><button className="roundPlay" aria-label={speaking?'停止试听':'重播这句'} onClick={()=>speaking?stop():play(pos)}>{speaking?<Square size={15} fill="currentColor"/>:<Play size={18} fill="currentColor"/>}</button>
+ <button className="phraseSpeed" aria-pressed={slow} aria-label={slow?'恢复常速':'慢速播放'} onClick={()=>{slower(!slow);play(pos,!slow)}}>{slow?'0.75×':'1×'}</button>
+ {marker&&<Save ctx={ctx} item={marker}/>}
+ <button onClick={()=>play(cycle(pos+1,lesson.lines.length))}>下一句</button>
+ <button onClick={()=>{stop();ctx.go('listen/'+lesson.id)}}>练整段</button></div>
+ </div>}</div>
+}
 export function Landing({ctx}:{ctx:Context}){
  const [i,I]=useState(0),[dir,D]=useState(1)
  const panel=useRef<HTMLElement>(null),scene=scenes[i]
@@ -63,13 +104,13 @@ export function Landing({ctx}:{ctx:Context}){
  return <section ref={panel} className={'panorama '+scene.key} aria-label="德国风景与学习入口" aria-roledescription="轮播" tabIndex={0} {...drag} onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}}>
  <div className="panFrame" aria-hidden="true">{scenes.map((s,n)=><div key={s.key} className={'panLayer '+s.key+(i===n?' activeScene':'')}><picture><source media="(max-width:600px)" srcSet={'/'+s.key+'-small.webp'}/><img src={'/'+s.key+'.webp'} alt={s.alt} fetchPriority={n===0?'high':'low'} loading={n===0?'eager':'lazy'} draggable={false}/></picture></div>)}</div>
  <div className="panCopy" key={i} aria-live="polite" aria-atomic="true" style={{'--dir':dir} as CSSProperties}>
- <h1><span>{scene.one}</span><span>{scene.two}<svg viewBox="0 0 320 26" aria-hidden="true"><path pathLength="1" d="M7 20Q118 -2 260 10Q299 12 311 16" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/></svg></span></h1>
- <p>{scene.sub}</p><div className="panCtas"><button className="panPrimary" onClick={()=>goto(ctx,scene.go)}>{!i&&Object.keys(ctx.p.history).length?'继续学习':scene.action}<ArrowUpRight size={18}/></button>
+ <h1><span>{scene.one}</span><span>{scene.two}</span></h1>
+ <p>{scene.sub}</p><div className="panCtas"><button className="panPrimary" onClick={()=>goto(ctx,scene.go)}>{!i&&Object.keys(ctx.p.history).length?'继续学习':scene.action}</button>
  <button className="panSecondary" onClick={()=>goto(ctx,scene.more)}>{scene.secondary}</button></div>
  </div>
  <div className="panBottom">
- <div className="panIndex"><div>{scenes.map((s,n)=><button key={s.key} aria-label={'切换到'+s.label} aria-pressed={n===i} onClick={()=>next(n)}>0{n+1}</button>)}</div><span key={i} lang="de">{scene.place}</span></div>
- <button className="panScroll" aria-label="向下探索" onClick={()=>document.getElementById('discover')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}><ArrowDown size={20}/></button>
+ <div className="panIndex"><div>{scenes.map((s,n)=><button key={s.key} aria-label={'切换到'+s.label} aria-pressed={n===i} onClick={()=>next(n)}/>)}</div><span key={i} lang="de">{scene.place}</span></div>
+ <SceneSpeech key={scene.key} ctx={ctx} lessonId={['cafe','platform','campus'][i]}/>
  <div className="panArrows"><button onClick={()=>step(-1)} aria-label="上一幅德国风景"><ArrowLeft/></button><button onClick={()=>step(1)} aria-label="下一幅德国风景"><ArrowRight/></button></div>
  </div></section>
 }
@@ -113,7 +154,7 @@ export function Chapters({ctx}:{ctx:Context}){
  <div className="chapLayout">
  <div className="chapIndex" aria-label="选择板块">{journeys.map(([t,de],n)=><button key={t} ref={b=>{buttons.current[n]=b}} onClick={()=>select(n)} onKeyDown={e=>{if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const k=cycle(n+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1),journeys.length);select(k);buttons.current[k]?.focus({preventScroll:true})}}} aria-pressed={i===n}><span>0{n+1}</span><strong>{t}</strong><i lang="de">{de}</i><ArrowUpRight/></button>)}</div>
  <div className="chapWindow" {...swipe} onPointerMove={e=>{swipe.onPointerMove(e);if(e.pointerType==='mouse'){const b=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--cx',String((e.clientX-b.x)/b.width-.5));e.currentTarget.style.setProperty('--cy',String((e.clientY-b.y)/b.height-.5))}}} onPointerLeave={e=>{e.currentTarget.style.setProperty('--cx','0');e.currentTarget.style.setProperty('--cy','0')}}>
- <div className="chapSlide" key={x[2]} style={{'--dir':dir} as CSSProperties}>
+ <div className="chapSlide" data-art={x[2]} key={x[2]} style={{'--dir':dir} as CSSProperties}>
  <img src={'/'+x[2]+'.webp'} loading="lazy" draggable={false} alt=""/>
  <button className="chapGo" aria-label={'进入'+x[0]} onClick={()=>ctx.go(x[4])}><ArrowUpRight/></button>
  <div className="chapSub"><div className="chapInfo"><span lang="de">{x[1]}</span><h3>{x[3]}</h3></div>
