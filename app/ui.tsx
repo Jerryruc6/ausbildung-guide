@@ -84,43 +84,114 @@ export function queue(ctx:Context){
  const fresh=filtered.filter(w=>!p.history[w.id]).slice(0,Math.max(0,p.limit-learned))
  return {items:[...due,...fresh],done,waiting,filtered,due:due.length,fresh:fresh.length}
 }
+function useRatingGesture(enabled:boolean,submit:(rating:number)=>void){
+ const start=useRef<{x:number,y:number,t:number,id:number,width:number}|null>(null)
+ const block=useRef(false)
+ const reset=(el:HTMLElement)=>{
+  start.current=null
+  el.style.removeProperty('--slide-card')
+  el.style.removeProperty('--turn-card')
+  el.style.removeProperty('--swipe-power')
+  delete el.dataset.dragging
+ }
+ return {
+  onPointerDown(e:React.PointerEvent<HTMLDivElement>){
+   block.current=false
+   if(!enabled||e.button!==0||!e.isPrimary||(e.target as HTMLElement).closest('button,a,input'))return
+   start.current={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId,width:e.currentTarget.clientWidth}
+  },
+  onPointerMove(e:React.PointerEvent<HTMLDivElement>){
+   const p=start.current,el=e.currentTarget
+   if(!p||p.id!==e.pointerId)return
+   const x=e.clientX-p.x,y=e.clientY-p.y
+   if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){block.current=true;reset(el);return}
+   if(Math.abs(x)<7&&!block.current)return
+   block.current=true
+   if(!el.hasPointerCapture(e.pointerId))el.setPointerCapture(e.pointerId)
+   const amount=Math.min(Math.abs(x)/Math.min(p.width*.22,105),1)
+   el.dataset.dragging=x>0?'right':'left'
+   el.style.setProperty('--slide-card',Math.sign(x)*Math.min(Math.abs(x)*.72,p.width*.6)+'px')
+   el.style.setProperty('--turn-card',Math.sign(x)*amount*4.5+'deg')
+   el.style.setProperty('--swipe-power',String(amount))
+  },
+  onPointerUp(e:React.PointerEvent<HTMLDivElement>){
+   const p=start.current,el=e.currentTarget
+   if(!p||p.id!==e.pointerId)return
+   const dx=e.clientX-p.x,dy=e.clientY-p.y
+   const distance=Math.abs(dx)
+   const fast=distance>42&&distance/Math.max(1,e.timeStamp-p.t)>.6
+   const accepted=distance>Math.min(p.width*.22,105)||fast
+   reset(el)
+   if(enabled&&accepted&&distance>Math.abs(dy)*1.35){
+    block.current=true
+    submit(dx>0?2:0)
+   }
+  },
+  onPointerLeave(e:React.PointerEvent<HTMLDivElement>){if(start.current&&!e.currentTarget.hasPointerCapture(e.pointerId))reset(e.currentTarget)},
+  onPointerCancel(e:React.PointerEvent<HTMLDivElement>){reset(e.currentTarget)},
+  onLostPointerCapture(e:React.PointerEvent<HTMLDivElement>){if(start.current)reset(e.currentTarget)},
+  onClickCapture(e:React.MouseEvent<HTMLDivElement>){
+   if(block.current&&e.detail!==0){e.preventDefault();e.stopPropagation();block.current=false}
+  }
+ }
+}
 export function Flash({ctx,home=false}:{ctx:Context,home?:boolean}){
  const {p,save}=ctx,{items,done,waiting,filtered}=queue(ctx)
  const w=items[0],total=items.length+done+waiting.length
  const [flipped,setFlipped]=useState('')
- const [prev,U]=useState<{id:string,h?:Review,current:Review,t:string}|null>(null)
+ const [prev,U]=useState<{id:string,h?:Review,current:Review,t:string,rating:number}|null>(null)
  const back=!!w&&flipped===w.id
+ const zone=useRef<HTMLDivElement>(null)
+ const available=prev&&prev.current===p.history[prev.id]
+ const rated=useRef('')
  function undo(){
- if(!prev||prev.current!==p.history[prev.id])return
- const history={...p.history}
- if(prev.h)history[prev.id]=prev.h;else delete history[prev.id]
- save({history,log:{...p.log,[prev.t]:Math.max(0,(p.log[prev.t]||0)-1)}});U(null);setFlipped(prev.id)
+  if(!prev||!available)return
+  const history={...p.history}
+  if(prev.h)history[prev.id]=prev.h;else delete history[prev.id]
+  save({history,log:{...p.log,[prev.t]:Math.max(0,(p.log[prev.t]||0)-1)}})
+  rated.current='';U(null);setFlipped(prev.id)
  }
  function rate(i:number){
- const t=stamp(),history={...p.history,[w.id]:schedule(p.history[w.id],i)}
- U({id:w.id,h:p.history[w.id],current:history[w.id],t})
- save({history,log:{...p.log,[t]:(p.log[t]||0)+1}})
- setFlipped('')
- if(i===0)ctx.notify('约 1 分钟后再次复习')
+  if(!w||!back||rated.current===w.id)return
+  rated.current=w.id
+  const t=stamp(),history={...p.history,[w.id]:schedule(p.history[w.id],i)}
+  U({id:w.id,h:p.history[w.id],current:history[w.id],t,rating:i})
+  save({history,log:{...p.log,[t]:(p.log[t]||0)+1}})
+  setFlipped('')
  }
+ const gesture=useRatingGesture(back,rate)
+ useEffect(()=>{rated.current=''},[w?.id,back])
  useEffect(()=>{
- function keys(e:KeyboardEvent){
- if(!w||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA|BUTTON|A/.test((e.target as HTMLElement).tagName))return
- if(e.code==='Space'){e.preventDefault();setFlipped(back?'':w.id)}
- if(back&&['1','2','3','4'].includes(e.key))rate(+e.key-1)
- }
- window.addEventListener('keydown',keys);return()=>window.removeEventListener('keydown',keys)
+  function keys(e:KeyboardEvent){
+   const target=e.target as HTMLElement
+   if(e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||document.querySelector('dialog[open],.mobilemenu,.mega')||target.isContentEditable||/INPUT|SELECT|TEXTAREA|BUTTON|A|AUDIO|SUMMARY/.test(target.tagName))return
+   const rect=zone.current?.getBoundingClientRect()
+   if(!rect||rect.bottom<80||rect.top>innerHeight-60||home&&(rect.top>innerHeight*.72||rect.bottom<innerHeight*.3))return
+   if(e.key.toLowerCase()==='z'&&available){e.preventDefault();undo();return}
+   if(!w)return
+   if(e.code==='Space'){e.preventDefault();setFlipped(back?'':w.id)}
+   if(back&&['1','2','3','4','ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault()
+    rate(e.key==='ArrowLeft'?0:e.key==='ArrowRight'?2:+e.key-1)
+   }
+  }
+  window.addEventListener('keydown',keys);return()=>window.removeEventListener('keydown',keys)
  })
- return <div className={'flashwrap '+(home?'compact':'')}>
- {w?<><div className="flash" key={w.id}>
+ return <div className={'flashwrap '+(home?'compact':'')} ref={zone}>
+ {w?<div className="reviewDesk" key={w.id}>
+ <div className={'flash tactileCard'+(back?' exposed':'')} {...gesture} data-enter={prev?prev.rating:''}>
  <div className="flashtop"><span className="level">{w.level}</span><span>{w.topic}</span><Save item={w} ctx={ctx} word/></div>
- <div className={'face '+(back?'turned':'')} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))setFlipped(back?'':w.id)}}><div className="spoken"><strong lang="de">{w.word}</strong><Listen text={w.word} ctx={ctx}/></div>
+ <div className={'face '+(back?'turned':'')} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))setFlipped(back?'':w.id)}}>
+ <div className="spoken"><strong lang="de">{w.word}</strong><Listen text={w.word} ctx={ctx}/></div>
  {back&&<b className="answer">{w.zh}</b>}
  {w.example&&<div className="example" lang="de">{w.example}{back&&<Listen text={w.example} ctx={ctx}/>}</div>}
- {back&&<div className="translation">{w.translation}</div>}</div>
- {!back?<button className="primary reveal" onClick={e=>{e.currentTarget.blur();setFlipped(w.id)}}>显示答案 <kbd>空格</kbd></button>:<div className="ratings">{['重来','困难','良好','简单'].map((x,i)=><button key={x} onClick={()=>rate(i)}>{x}<small>{i?schedule(p.history[w.id],i).days+' 天':'1 分钟'}</small></button>)}</div>}
- </div></>:<div className="flash finish"><BookOpen size={38}/><b>{waiting.length?'稍后再巩固一下':!filtered.length?'这个词组里还没有卡片':'今天的卡片已完成'}</b><span>{waiting.length?'有 '+waiting.length+' 张卡片将在 1 分钟内重新出现。':'可以切换词组，或加入自己的单词。'}</span><button className="primary" onClick={()=>ctx.open('settings')}>选择词组</button></div>}
- <div className="progress"><span>今日进度</span><div><i style={{width:(total?100*done/total:0)+'%'}}/></div><b>{done} / {total}</b></div>{prev&&prev.current===p.history[prev.id]&&<button className="minor" onClick={undo}><Undo2 size={16}/>撤销上次评分</button>}</div>
+ {back&&w.translation&&<div className="translation">{w.translation}</div>}</div>
+ {!back?<button className="primary reveal" onClick={e=>{e.currentTarget.blur();setFlipped(w.id)}}>显示答案 <kbd>空格</kbd></button>:<div className="ratingPad"><div className="ratings">{['重来','困难','良好','简单'].map((x,i)=><button key={x} aria-keyshortcuts={String(i+1)} onClick={()=>rate(i)}>{x}<small>{i?schedule(p.history[w.id],i).days+' 天':'1 分钟'}</small></button>)}</div>
+ <div className="swipeHelp"><span>左滑重来</span><span className="keysHelp">按 1 至 4 评分</span><span>右滑良好</span></div></div>}
+ <div className="throwLabel" aria-hidden="true"><span>重来</span><span>良好</span></div>
+ </div></div>:<div className="flash finish"><BookOpen size={38}/><b>{waiting.length?'稍后再巩固一下':!filtered.length?'这个词组里还没有卡片':'今天的卡片已完成'}</b><span>{waiting.length?'有 '+waiting.length+' 张卡片将在 1 分钟内重新出现。':'可以切换词组，或加入自己的单词。'}</span><button className="primary" onClick={()=>ctx.open('settings')}>选择词组</button></div>}
+ <div className="progress"><span>今日进度</span><div role="progressbar" aria-label="今日词卡" aria-valuenow={done} aria-valuemin={0} aria-valuemax={Math.max(total,1)}><i style={{width:(total?100*done/total:0)+'%'}}/></div><b>{done} / {total}</b></div>
+ {prev&&available&&<div className="ratingReceipt"><span role="status">{['重来','困难','良好','简单'][prev.rating]} · {prev.current.days?prev.current.days+' 天后':'1 分钟后'}复习</span><button className="minor" onClick={undo} aria-keyshortcuts="z"><Undo2 size={16}/>撤销上次评分</button></div>}</div>
 }
 export function Status({job,ctx}:{job:Job,ctx:Context}){
  const i=levels.indexOf(job.level)
