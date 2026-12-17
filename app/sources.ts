@@ -1,5 +1,17 @@
 import type { Job } from "./jobs"
 export const sources:Record<string,string>={
+ 'rostock':'https://www.ausbildung.de/staedte/rostock/',
+ 'bremen':'https://www.ausbildung.de/staedte/bremen/',
+ 'saarbruecken':'https://www.ausbildung.de/staedte/saarbruecken/',
+ 'kiel':'https://www.ausbildung.de/staedte/kiel/',
+ 'erfurt':'https://www.ausbildung.de/staedte/erfurt/',
+ 'potsdam':'https://www.ausbildung.de/staedte/potsdam/',
+ 'magdeburg':'https://www.ausbildung.de/staedte/magdeburg/',
+ 'mainz':'https://www.ausbildung.de/staedte/mainz/',
+ 'heidelberg':'https://www.ausbildung.de/staedte/heidelberg/',
+ 'bonn':'https://www.ausbildung.de/staedte/bonn/',
+ 'freiburg-im-breisgau':'https://www.ausbildung.de/staedte/freiburg/',
+ 'nuernberg':'https://www.ausbildung.de/staedte/nuernberg/',
  'koeln':'https://www.ausbildung.de/staedte/koeln/',
  'duesseldorf':'https://www.ausbildung.de/staedte/duesseldorf/',
  'stuttgart':'https://www.ausbildung.de/staedte/stuttgart/',
@@ -18,6 +30,18 @@ export const sources:Record<string,string>={
  news:"https://www.tagesschau.de/inland/index~rss2.xml"
 }
 export const sourceNames:Record<string,string>={
+ 'rostock':'Ausbildung.de · 罗斯托克',
+ 'bremen':'Ausbildung.de · 不来梅',
+ 'saarbruecken':'Ausbildung.de · 萨尔布吕肯',
+ 'kiel':'Ausbildung.de · 基尔',
+ 'erfurt':'Ausbildung.de · 埃尔福特',
+ 'potsdam':'Ausbildung.de · 波茨坦',
+ 'magdeburg':'Ausbildung.de · 马格德堡',
+ 'mainz':'Ausbildung.de · 美因茨',
+ 'heidelberg':'Ausbildung.de · 海德堡',
+ 'bonn':'Ausbildung.de · 波恩',
+ 'freiburg-im-breisgau':'Ausbildung.de · 弗赖堡',
+ 'nuernberg':'Ausbildung.de · 纽伦堡',
  'koeln':'Ausbildung.de · 科隆',
  'duesseldorf':'Ausbildung.de · 杜塞尔多夫',
  'stuttgart':'Ausbildung.de · 斯图加特',

@@ -22,6 +22,7 @@ import {Studio,spokenWords} from './studio'
 import {Exam} from './exam'
 import {stopVoice} from './audio'
 import {Finder,type FinderState} from './finder'
+const withSnapshot=(feeds:Feed[])=>(seed as Feed[]).map(item=>feeds.find(f=>item.source===f.source)??item)
 const scenes=allGuides.map(g=>({id:'phrase-'+g.id,topic:'生活常用句',level:'场景',word:g.phrase,zh:g.zh,example:'',translation:''}))
 const modalTitles:Record<string,string>={search:'全站搜索',saved:'我的收藏',profile:'我的德途',privacy:'使用与隐私',plan:'德语进度规划',calc:'大学申请模拟器',budget:'生活费预算',add:'添加单词',settings:'学习设置',sources:'数据更新',schools:'合作院校与申请',journey:'赴德路线清单',check:'我的办事清单',tracker:'我的申请',apply:'申请进度',compare:'对比项目',test:'德语小测',stay:'申根停留试算',letter:'德语邮件助手'}
 function Favorites({ctx,items}:{ctx:Context,items:Entity[]}){
@@ -67,7 +68,7 @@ export default function App(){
  working.current=true;Busy(true)
  try{const r=await fetch('/api/feed',{method:'POST'});if(!r.ok)throw Error();const j=await r.json() as {failed:string[],data:Feed[],cached?:boolean}
  if(!j.data)throw Error()
- Feeds(j.data);Failed(j.failed)
+ Feeds(withSnapshot(j.data));Failed(j.failed)
  if(manual)notify(j.failed.length?j.failed.length+' 个来源未更新，已保留上次数据':j.cached?'已读取最近 30 分钟内的更新':'招聘和资讯列表已刷新')
  }catch{Failed(Object.keys(seed).map(i=>seed[Number(i)].source));if(manual)notify('连接未成功，已保留上次数据')}
  finally{Busy(false);working.current=false}
@@ -85,7 +86,7 @@ export default function App(){
  async function load(){try{const r=await fetch('/api/feed');if(!r.ok)throw Error()
  const {data}=await r.json() as {data:Feed[]}
  if(!mounted||working.current)return
- Feeds(data)
+ Feeds(withSnapshot(data))
  if(data.some((f:Feed)=>Date.now()-f.updated>12*3600000))refresh(false)
  }catch{Failed(seed.map(f=>f.source))}}
  load()
