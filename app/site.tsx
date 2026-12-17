@@ -49,7 +49,7 @@ export function Header({ctx,page,signedIn}:{ctx:Context,page:string,signedIn:boo
  <div className="head"><a className="logo" href="#home" onPointerEnter={e=>{if(e.pointerType==='mouse')close()}} onClick={e=>{e.preventDefault();select('home')}} aria-label="德途首页"><Mark/><b>德途</b></a>
  <nav aria-label="主导航">{nav.map(({name,to},i)=><a key={to} href={'#'+to} aria-expanded={show===i} aria-current={page===to?'page':undefined} onPointerEnter={e=>e.pointerType==='mouse'&&intent(i)} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();Show(i);setTimeout(()=>header.current?.querySelector<HTMLButtonElement>('.mega button')?.focus(),20)}}} onClick={e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();select(to)}}>{name}</a>)}</nav>
  <div className="user" onPointerEnter={e=>{if(e.pointerType==='mouse'&&!mobile)close()}}>
- <button aria-label="搜索" onClick={()=>select('@search')}><Search/></button>
+ <button className="searchOpen" aria-label="搜索" aria-keyshortcuts="/ Control+K Meta+K" title="全站搜索（/ 或 Ctrl / ⌘ + K）" onClick={()=>select('@search')}><Search/><kbd aria-hidden="true">/</kbd></button>
  <button aria-label="我的收藏" className="hasbook" onClick={()=>select('@saved')}><Bookmark/>{ctx.p.saved.length>0&&<i/>}</button>
  <button aria-label={signedIn?'个人中心':'登录或注册'} className={signedIn?'signedUser':'enterUser'} onClick={()=>select('@profile')}>{signedIn?<UserRound/>:<span>登录</span>}</button>
  <button className="menubtn" aria-label={mobile?'关闭菜单':'打开菜单'} aria-expanded={mobile} ref={toggle} onClick={()=>{close();Mobile(!mobile)}}>{mobile?<X/>:<Menu/>}</button></div></div>

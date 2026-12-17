@@ -1,0 +1,73 @@
+/* Keyboard-first search panel with an independent results column. */
+dialog[aria-label="全站搜索"]{--findH:min(660px,86vh);--findH:min(660px,86dvh);width:min(858px,94vw);max-height:var(--findH);height:var(--findH);margin:auto;border-radius:26px;overflow:hidden;box-shadow:0 28px 100px #061b363d,0 1px 2px #090c1522}
+dialog[aria-label="全站搜索"]::backdrop{background:#0c122547;backdrop-filter:blur(13px) saturate(1.16);-webkit-backdrop-filter:blur(13px) saturate(1.16)}
+dialog[aria-label="全站搜索"] .modalbody{height:100%;padding:0;position:relative}
+dialog[aria-label="全站搜索"] .modaltop{position:absolute;top:13px;right:18px;padding:0;border:0;background:transparent}
+dialog[aria-label="全站搜索"] .modaltop h2{display:none}
+dialog[aria-label="全站搜索"] .modaltop .square{width:38px;height:38px}
+.finder{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.finderInput{display:flex;align-items:center;gap:14px;height:66px;color:var(--dim);padding-inline:25px 72px}
+.finderInput:focus-within>svg{color:var(--accent)}
+.finderInput input,.finderInput input:focus{padding:0;box-shadow:none;border:0;color:var(--ink);background:none;font-size:1.29rem;letter-spacing:-.012em;outline:0}
+.finderInput input::-webkit-search-cancel-button{display:none}
+.finderInput button{min-width:28px;height:28px;border-radius:50%;background:var(--paper)}
+.filterBand{display:flex;align-items:center;gap:5px;padding:4px 20px 13px;overflow:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.filterBand::-webkit-scrollbar{display:none}
+.filterBand button{border-radius:50px;white-space:nowrap;flex-shrink:0;font-size:.96rem;padding:8px 15px;color:#4b5056;font-weight:510}
+.filterBand button:hover,.finderExamples button:hover{background:var(--tint);color:var(--blue)}
+.filterBand button[aria-pressed=true]{background:#15191e;color:#fff}
+.finderLayout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:0}
+.finderList,.findPreview{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;min-height:0;scroll-padding-block:10px}
+.finderList{padding:8px 12px 20px}
+.matchCount{padding:7px 14px 8px;font-size:.87rem;color:var(--dim)}
+.matchRow{display:grid;grid-template-columns:39px minmax(0,1fr) 17px;gap:12px;align-items:center;min-height:64px;padding:11px 13px;border-radius:15px;cursor:pointer}
+.matchRow[aria-selected=true]{background:#edf4ff}
+.matchRow[aria-selected=true] strong,.matchRow[aria-selected=true]>svg{color:#005ab7}
+.matchRow>svg{color:#85868d}
+.findIcon{height:39px;border-radius:12px;display:grid;place-items:center;color:#2860ac;background:#e7f0ff}
+.findIcon.s2{color:#7354b1;background:#f0eaff}.findIcon.s3{color:#11785d;background:#def4ec}.findIcon.s4{color:#b15d11;background:#ffeed7}.findIcon.s5{color:#8a4673;background:#faebf7}.findIcon.s6{color:#216875;background:#def3f7}.findIcon.s7{color:#3c4551;background:#edeff3}
+.matchRow strong,.matchRow small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.matchRow strong{font-size:1rem;font-weight:600;line-height:1.45}
+.matchRow small{font-size:.875rem;color:#595f6a;margin-top:2px}
+.findPreview{border-left:1px solid var(--line);background:#f7f8fa;padding:24px 27px;display:flex;flex-direction:column;gap:30px}
+.previewPane{animation:peekIn .32s var(--ease)}
+@keyframes peekIn{from{opacity:.66;transform:translateY(7px)}}
+.previewType{display:flex;align-items:center;gap:7px;font-size:.93rem;font-weight:540;color:#0061c4;min-height:36px}
+.previewPane h3{font-size:clamp(1.3rem,2vw,1.73rem);line-height:1.25;font-weight:650;margin:14px 0 10px;letter-spacing:-.033em}
+.previewPane p{font-size:1rem;line-height:1.58}
+.previewPane .previewExample{margin:16px 0 0;color:#535866;border-top:1px solid var(--line);padding-top:14px}
+.previewActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.previewActions button{font-size:.96rem;min-height:42px;padding:9px 20px}
+.previewActions .soft{background:white;box-shadow:0 1px 4px #10213512}
+.suggestions{margin-top:auto}.suggestions b{display:block;color:#505760;font-size:.9rem;font-weight:570;margin-bottom:12px}
+.finderExamples{display:flex;flex-wrap:wrap;gap:8px}
+.finderExamples button{padding:6px 12px;border-radius:99px;font-size:.9rem;background:#fff;box-shadow:0 0 0 1px #17294219;white-space:nowrap}
+.notFound{padding:30px 17px;display:grid;justify-items:center;gap:12px;text-align:center}
+.notFound svg{color:var(--dim)}.notFound .finderExamples,.mobileExamples{display:none}
+.finderFoot{display:flex;justify-content:flex-end;gap:19px;border-top:1px solid var(--line);padding:12px 20px;color:var(--dim);font-size:.88rem}
+.finderFoot span{display:flex;align-items:center;gap:4px}
+.finderFoot kbd,.searchOpen kbd{font:inherit;min-width:23px;height:23px;border-radius:6px;padding:0 5px;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);line-height:1.05}
+.searchOpen kbd{display:none}
+@media(min-width:1120px){.head .user .searchOpen{width:auto;gap:7px;height:35px}.searchOpen kbd{display:grid;font-size:.82rem;color:#55585f;transition:color .3s,background .3s}.searchOpen:hover kbd{background:#e6efff;color:var(--blue)}}
+@media(min-width:841px) and (max-width:950px){.head{gap:10px;padding-inline:17px}.head nav>a{padding-inline:5px}.head .user{gap:1px}.head .logo{flex-shrink:0}}
+@media(max-width:780px){
+ dialog[aria-label="全站搜索"]{height:var(--findH);width:min(96vw,640px)}
+ .finder{grid-template-rows:auto auto minmax(0,1fr)}
+ .finderLayout{display:block;height:100%}.finderList{height:100%}
+ .findPreview,.finderFoot{display:none}.mobileExamples{display:block;padding:9px 10px 7px}.notFound .finderExamples{display:flex;justify-content:center}
+ .filterBand{padding-inline:14px;gap:2px}.filterBand button{padding:8px 13px}
+ .finderExamples{flex-wrap:nowrap;overflow:auto;padding:2px;scrollbar-width:none}.finderExamples::-webkit-scrollbar{display:none}
+ .notFound .finderExamples{flex-wrap:wrap}.finderExamples button{background:var(--paper);box-shadow:none;min-height:35px}
+ .matchRow{padding:10px;gap:10px}.matchRow[aria-selected=true]{background:#f0f5fc}
+}
+@media(max-width:640px){
+ dialog[aria-label="全站搜索"]{--findH:94dvh;max-height:94vh;max-height:94dvh;margin:0 auto auto;width:100%;border-radius:0 0 22px 22px}
+ dialog[aria-label="全站搜索"] .modaltop{right:12px;top:10px}
+ .finderInput{padding-inline:17px 59px;gap:10px;height:59px}
+ .finderInput input,.finderInput input:focus{font-size:1.02rem}
+ .filterBand{padding:1px 13px 9px}.filterBand button{font-size:.93rem;height:40px}
+ .finderList{padding:4px 9px 40px}
+ .mobileExamples{padding-block:8px 3px}
+}
+@media(max-height:540px){.finderFoot{display:none}.finderInput{height:55px}.mobileExamples{display:none}.filterBand{padding-block:0 6px}}
+@media(min-width:1091px) and (max-height:850px){.panCopy{padding-top:clamp(42px,6.1vh,61px)}.panCopy>p{margin-block:18px 21px}.panorama .panLayer.castle picture{top:29.5%}}
