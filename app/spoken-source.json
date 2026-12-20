@@ -2,499 +2,631 @@
  "Ich suche den Bahnhof.": [
   8320752,
   "MisterTrouser",
-  690424
+  690424,
+  "MisterTrouser",
+  "61fbcb8ba34bf0acc95ecdbf49db2100c2f29b7e6cc027a279c079910e04e3a0"
  ],
  "Lass uns zusammen zum Bahnhof gehen.": [
   7432430,
   "MisterTrouser",
-  694909
+  694909,
+  "MisterTrouser",
+  "db2e12f41c00ff7ffb0908a6a0864cdb67436539956fd843b49fc61ee9a72510"
  ],
  "Kommst du noch mit zum Bahnhof?": [
   7457212,
   "MisterTrouser",
-  694935
+  694935,
+  "MisterTrouser",
+  "0fbb18386d8f523d8ab6c65b8ab72b4f751bc7d1e86bc0efd78b9b18ed3cf124"
  ],
  "Alle Zufahrtswege zum Bahnhof sind versperrt.": [
   7532434,
   "MisterTrouser",
-  694960
+  694960,
+  "MisterTrouser",
+  "ed22083bc7828d1da4ac413c871b6b0ae6715f0b31bfad33183400f421438405"
  ],
  "Ich fahre mit der U-Bahn.": [
   8320902,
   "MisterTrouser",
-  690546
+  690546,
+  "MisterTrouser",
+  "954f0ebea8d590c9acb7bc077c0aac481accf67dff40f677dcd988c83dcf00c1"
  ],
  "Das ist eine Straßenkarte.": [
   341696,
   "MUIRIEL",
-  745034
+  745034,
+  "MisterTrouser",
+  "378ebc010537a12df52fab4d2f1ea46ad676807c8f033cd642b80055b2891a60"
  ],
  "Ich laufe lieber, als den Bus zu nehmen.": [
   344494,
   "MUIRIEL",
-  745037
+  745037,
+  "MisterTrouser",
+  "c3b0dff3d554c4bab64e28388a0bd566cea920041a9136fcad628b1ccbc0e8b9"
  ],
  "Wem gehört dieses Fahrrad?": [
   357138,
   "MUIRIEL",
-  745041
+  745041,
+  "MisterTrouser",
+  "8e0f4656a0c64e1acb6ad7826a1f32ed23e8d7908898fc1fcfd10fb5abead659"
  ],
  "Wo kann ich mein Fahrrad hinstellen?": [
   7418799,
   "MisterTrouser",
-  694891
+  694891,
+  "MisterTrouser",
+  "11afb2b0334e77cafa7a27ffe09451862d857ce78a30836377a57e252a3a064c"
  ],
  "Ich fahre lieber mit dem Rad.": [
   7448242,
   "Yorwba",
-  746362
+  746362,
+  "MisterTrouser",
+  "d4f2588ca11b36599eeafbee53f0b5b58676456a0727cb46428beb921b85a717"
  ],
  "Wie soll ich die Rückfahrt bezahlen?": [
   7361701,
   "MisterTrouser",
-  694859
+  694859,
+  "MisterTrouser",
+  "bd49339732a9526a44b8f1e0618342aee6dc1d5489fbf1710ef2d16b14d48db4"
  ],
  "Ich fahre gerne Auto.": [
   4445747,
   "Astimohaska",
-  745668
+  745668,
+  "MisterTrouser",
+  "253fad884ac2c5a531a631830dc7a7efd0a645534d57a432d301653574e2b356"
  ],
  "Ich trinke Kaffee.": [
   1000345,
   "Pfirsichbaeumchen",
-  690566
+  690566,
+  "MisterTrouser",
+  "bc1c99d7f078896d0a49ccb8049d23cefc2afbb0561daeed3404bd28580bc504"
  ],
  "Der Kaffee ist bitter.": [
   1133943,
   "megamanenm",
-  690570
+  690570,
+  "MisterTrouser",
+  "25ece08c9bd4aa3156faf6d64524fab78b515785b5d7a01c1a543cb716b7ca48"
  ],
  "Möchtest du noch eine Tasse Kaffee?": [
   3786459,
   "Pfirsichbaeumchen",
-  745597
+  745597,
+  "MisterTrouser",
+  "58b0a8f48de784744cc4b4dacb741391489335073839a34457e458a4ee05dfac"
  ],
  "Möchten Sie noch eine Tasse Kaffee?": [
   1494583,
   "Zaghawa",
-  745241
+  745241,
+  "MisterTrouser",
+  "507d1d0db19bae1b4632b1cddb20355e8f217d3cfacc0110299d76e3941af3a0"
  ],
  "Ich hätte nichts gegen eine Tasse Kaffee.": [
   828102,
   "Manfredo",
-  745146
+  745146,
+  "MisterTrouser",
+  "9b2520416eab158be45c0019bb556108af6f52d752931b72920ffff7534bd032"
  ],
  "Lass mich bezahlen.": [
   645108,
   "Pfirsichbaeumchen",
-  745100
+  745100,
+  "MisterTrouser",
+  "08f18b392453b6f31fae5beff8340dcc130f599c3dcb92e51f4be4c435016ecc"
  ],
  "Ich wohne in der Stadt.": [
   931308,
   "Sudajaengi",
-  690564
+  690564,
+  "MisterTrouser",
+  "b9d2b6c2dabbe8a4c9ce2a31f4d64e456531a1376c48c8c2fc7bc10047f129e5"
  ],
  "Wo ist dein Zimmer?": [
   966160,
   "MUIRIEL",
-  745173
+  745173,
+  "MisterTrouser",
+  "84c4c1ea5a8687c7ce16d742e8da2cabc0f1bec3c55ecb1e7ac54c4aac14bc0d"
  ],
  "Wo ist Ihr Zimmer?": [
   1315443,
   "al_ex_an_der",
-  745213
+  745213,
+  "MisterTrouser",
+  "72bf47cb7c3c4ef7725d881aebaf5e2f8c008c2d4cb9139000d78089a873ae45"
  ],
  "Wessen Zimmer ist das?": [
   516039,
   "MUIRIEL",
-  745081
+  745081,
+  "MisterTrouser",
+  "c94b07405ab2ef6283f83eacfb6cf1c3b14b0b7976f7759fe6a5ca2a0da22ce3"
  ],
  "Hast du schon einmal in einer großen Stadt gelebt?": [
   1722671,
   "Pfirsichbaeumchen",
-  745289
+  745289,
+  "MisterTrouser",
+  "d820b5493907b7914e601e20576c034035c3491c8874695c4a254f8d62a19700"
  ],
  "Wir haben Mieter im Untergeschoss.": [
   7361658,
   "MisterTrouser",
-  694842
+  694842,
+  "MisterTrouser",
+  "6a1e9a39e0d39d4a539146cb990d2bd0577a4bddb0ba19c161b5d954f4553a27"
  ],
  "Ich schreibe eine Bewerbung.": [
   8320767,
   "MisterTrouser",
-  690439
+  690439,
+  "MisterTrouser",
+  "8feea1243c17c2e7a613f57e7ab5d3f4d0452de416f2eb1baaab22d67315470b"
  ],
  "Er schreibt eine Bewerbung.": [
   8320768,
   "MisterTrouser",
-  690440
+  690440,
+  "MisterTrouser",
+  "936cfa684574944a45f4cbf24807cea7f1c73f27b25071802b5f52711ef0a09a"
  ],
  "Sie schreiben Bewerbungen.": [
   8320769,
   "MisterTrouser",
-  690441
+  690441,
+  "MisterTrouser",
+  "e37c3b9a03ca1a0db608857d63f5d11806e288adf9efa216f9f4dfbff6ff65c0"
  ],
  "Ich habe leider keine Erfahrung.": [
   5327593,
   "raggione",
-  745728
+  745728,
+  "MisterTrouser",
+  "ec72fd0cbfd6ffaac04696a3c88dc4f7ac91417a082ea05b4f56e481022213fb"
  ],
  "Ich arbeite sehr gerne hier.": [
   6475342,
   "Pfirsichbaeumchen",
-  745825
+  745825,
+  "MisterTrouser",
+  "8b959319da069624eb7deb31ef096bc0f0be33011076933e959011327bbcc3e8"
  ],
  "Ich habe da drei Monate lang gearbeitet.": [
   6569366,
   "Pfirsichbaeumchen",
-  745835
+  745835,
+  "MisterTrouser",
+  "41580dc5ea4dea358f2ca01f14222c25c80db6ffec9a18cfcb1b6926056103aa"
  ],
  "Ich gehe arbeiten.": [
   906168,
   "Esperantostern",
-  690563
+  690563,
+  "MisterTrouser",
+  "0d22216938b194a21d4134355ead1239d9934cdbd21026aec7b104e9f136fa95"
  ],
  "Ich gehe zur Arbeit.": [
   4185122,
   "User66640",
-  690611
+  690611,
+  "MisterTrouser",
+  "a0f2992f346cabbfc26a0c8afb833acb052448d23fd265b6f767359a51c8b4eb"
  ],
  "Wo ist mein Büro?": [
   943142,
   "Sudajaengi",
-  745169
+  745169,
+  "MisterTrouser",
+  "856ac392cc0422222428f37c675afb868f2066ea225f50da1cea88281f6335ae"
  ],
  "Sie arbeiten nachts.": [
   1783148,
   "Pfirsichbaeumchen",
-  745300
+  745300,
+  "MisterTrouser",
+  "4156836f4e91b771f54e1390a26918bf25b9b20a329c22cfd6d0dc04f080eaa3"
  ],
  "Ich arbeite zu viel.": [
   3887270,
   "raggione",
-  745623
+  745623,
+  "MisterTrouser",
+  "ecc01bf626129bd1ffa73be3e976c601a274b262277a3be1369fc5fd00943446"
  ],
  "Ich muss dienstags immer lange arbeiten.": [
   7361484,
   "MisterTrouser",
-  694796
+  694796,
+  "MisterTrouser",
+  "5796ca0c9c91ae74e27c076df5d51078e3928d3ae5aeab2112981dbb8b9f1099"
  ],
  "Ich möchte gern ein Bankkonto eröffnen.": [
   3100109,
   "Pfirsichbaeumchen",
-  745503
+  745503,
+  "MisterTrouser",
+  "136fe02ed7b01d2abeb1d0e4b15014521a75b4177d11c090c281035085e10b2e"
  ],
  "Benutzt sonst noch jemand Ihr Konto?": [
   4878298,
   "Pfirsichbaeumchen",
-  745698
+  745698,
+  "MisterTrouser",
+  "f266eef776905e645baacfa7dcfecea4d3288f6358c3e42041976b8c8a7426d7"
  ],
  "Ich muss die Post noch wegbringen.": [
   7532353,
   "MisterTrouser",
-  694937
+  694937,
+  "MisterTrouser",
+  "eefb7dc386548a65c5accebd826b203cd73cb9dd3e1b475eccb40c481e9c2b02"
  ],
  "Wir gehen heute in die Stadt bummeln.": [
   7361635,
   "MisterTrouser",
-  694834
+  694834,
+  "MisterTrouser",
+  "f3bf93b3b2b609da73dbcd9badff31f63d73d722e1f9a230bd98823c140eda05"
  ],
  "Ich möchte auch gerne einen Wagen mieten.": [
   1547095,
   "Pfirsichbaeumchen",
-  745252
+  745252,
+  "MisterTrouser",
+  "58127c24024106f72771328b15e2ffd6b1fe158f241519c3ce71948cfab6da9c"
  ],
  "Tom verlässt die Stadt.": [
   7337597,
   "MisterTrouser",
-  694792
+  694792,
+  "MisterTrouser",
+  "6f4c9b2f9718cdcd891dfe51a117129d393d0dbbe3ab9f614afbe13ec71eded4"
  ],
  "Nimm einen Bus.": [
   1313733,
   "Pfirsichbaeumchen",
   69347,
-  "Yeti"
+  "Yeti",
+  "58ef91147a37918374449da2c2e95a86ec73de6f103c210f1ecedee077d4dc3d"
  ],
  "Ich nehme den Bus.": [
   2966570,
   "Pfirsichbaeumchen",
   177067,
-  "Yeti"
+  "Yeti",
+  "948126a3cf19345f266e3861bf01fdaf162949fb27c4388b2f1709a57ac90f4c"
  ],
  "Er kam mit dem Bus.": [
   1314530,
   "Pfirsichbaeumchen",
   69435,
-  "Yeti"
+  "Yeti",
+  "81ba757c0fba952e4a71b548d15a1e59a2f9bff2a72c6385616b64be7936d8fd"
  ],
  "Da fährt unser Bus.": [
   1548890,
   "al_ex_an_der",
   74726,
-  "Yeti"
+  "Yeti",
+  "575b27301e0e100862e327605a98acadea98720678eba9f89ab1b46fbecee538"
  ],
  "Ich reise oft.": [
   533839,
   "al_ex_an_der",
   39092,
-  "Yeti"
+  "Yeti",
+  "3e3a57fa3c42b75f258b46c1f6abfe454c5f7aa6403b2329cd794b936cb09062"
  ],
  "Ich reise heute ab.": [
   1848718,
   "Pfirsichbaeumchen",
   81635,
-  "Yeti"
+  "Yeti",
+  "26f11edfa0ac418782142f1efc640d7e8c7c556218e1db1b526b1cc330faa7cf"
  ],
  "Die Uhr geht falsch.": [
   722071,
   "Pfirsichbaeumchen",
   44127,
-  "Yeti"
+  "Yeti",
+  "a75b33510ba004040373bbbfe6b2741f0c8762fe4d6744dfe5fd1f9f9dc4a37f"
  ],
  "Ich komme zu spät.": [
   2139207,
   "Pfirsichbaeumchen",
   103746,
-  "Yeti"
+  "Yeti",
+  "587fe3bdb92d409f7f737d78d10ad6d6b3416a417b6e704b6040a17440ee3201"
  ],
  "Du kommst zu spät.": [
   1600399,
   "Pfirsichbaeumchen",
   75604,
-  "Yeti"
+  "Yeti",
+  "157f256d325574635ddfea55363b2413bc9093efa4ac2b7ffb68ac51ec758f15"
  ],
  "Ich habe noch Zeit.": [
   2597980,
   "raggione",
   152470,
-  "Yeti"
+  "Yeti",
+  "1dc1bbd5e6eecfbe3bb75e99d24b56d54860b2e2554529f67935e3783ee7a613"
  ],
  "Die Zeit ist um.": [
   2435909,
   "Pfirsichbaeumchen",
   138177,
-  "Yeti"
+  "Yeti",
+  "745b5ac58e4b961914ad19b0b70a756491547a054150fe7351888780d8db455c"
  ],
  "Zeit ist Geld.": [
   566025,
   "al_ex_an_der",
   39777,
-  "Yeti"
+  "Yeti",
+  "4c24969a8df1ad39ef4324cfa0ba326253e3806014363a7a29e69b7f1f814789"
  ],
  "Kann ich helfen?": [
   450576,
   "Pfirsichbaeumchen",
   34746,
-  "Yeti"
+  "Yeti",
+  "3cc6dfc99294bd765b64376bf4aad8064eb1a3e3a591c3d98d159ece64d933df"
  ],
  "Kannst du helfen?": [
   2695998,
   "Pfirsichbaeumchen",
   162910,
-  "Yeti"
+  "Yeti",
+  "ab44fcf109181080afcafc4e844635ecd04f722a2adf17d84548b1a953e6d08d"
  ],
  "Können wir helfen?": [
   2765966,
   "Pfirsichbaeumchen",
   166005,
-  "Yeti"
+  "Yeti",
+  "4932023714ddc52647936cf50d2780c36cca45a9b1a457599052f69e04145059"
  ],
  "Wir helfen gerne.": [
   3026707,
   "Pfirsichbaeumchen",
   179978,
-  "Yeti"
+  "Yeti",
+  "4b7397e487f5bb12812294f078b559181e9e94254a73124f1b0d613ef7787b55"
  ],
  "Wir wollen helfen.": [
   3183781,
   "Pfirsichbaeumchen",
   190494,
-  "Yeti"
+  "Yeti",
+  "4eb15a2762d208dad8a6f04920b632fe55cd30dc070eb7a13cce7f0e04dd035e"
  ],
  "Sie werden helfen.": [
   2244760,
   "Pfirsichbaeumchen",
   112760,
-  "Yeti"
+  "Yeti",
+  "0f2805376ed5daae875bc2ed44ad562bfce417a30a523296709575d8decb4387"
  ],
  "Mögen Sie Kaffee?": [
   2739817,
   "al_ex_an_der",
   165304,
-  "Yeti"
+  "Yeti",
+  "55264bb980af51768bf9e8b220767491012cb2d7f099cc519c4764ad62378d0f"
  ],
  "Einen Kaffee bitte!": [
   2116041,
   "Pfirsichbaeumchen",
   103356,
-  "Yeti"
+  "Yeti",
+  "7492ff35b69480538b83ee0be4bbd7e6bc8663869a0ae91ad7ecc9e1894a1e58"
  ],
  "Sie liebt Kaffee.": [
   1706106,
   "Pfirsichbaeumchen",
   78057,
-  "Yeti"
+  "Yeti",
+  "2ee10183430db58ced40db1b4b298ba58389169fa5161d9bd9eb3bd047559617"
  ],
  "Ich brauche Wasser.": [
   3035452,
   "Pfirsichbaeumchen",
   180065,
-  "Yeti"
+  "Yeti",
+  "ddc5980b86a25d3cb1f79026d3f075f801e7730a5e069aee9e0114d62f6c3745"
  ],
  "Tom trinkt Wasser.": [
   2790196,
   "Pfirsichbaeumchen",
   166656,
-  "Yeti"
+  "Yeti",
+  "37706c60bdf4302954c7def132de3c47a5f4a005dde8e4d63ee112587cc8c8c2"
  ],
  "Tom trank Milch.": [
   3174144,
   "Pfirsichbaeumchen",
   188922,
-  "Yeti"
+  "Yeti",
+  "47513cceb4bc8b2e7101f8c10cff1faaa14da73c7f0897e0222cc0dac8041f5a"
  ],
  "Wo willst du essen?": [
   2108979,
   "Pfirsichbaeumchen",
   102274,
-  "Yeti"
+  "Yeti",
+  "fd74d57c30f6a65cf592965b3272efae0a252b54d790b2d052b4a42b2ef0d2a5"
  ],
  "Essen wir etwas!": [
   3359873,
   "Pfirsichbaeumchen",
   203039,
-  "Yeti"
+  "Yeti",
+  "7e44b8824d2c7b05a91be9bccb4f4f026988eb52383f5da9bd0569efc5f88269"
  ],
  "Ich hatte Hunger.": [
   837344,
   "al_ex_an_der",
   45807,
-  "Yeti"
+  "Yeti",
+  "0a8163c40dc89a410f5c930312b72574b37e671809eb9907241e1d2aa1d72c1c"
  ],
  "Das Essen ist kalt.": [
   1314800,
   "Pfirsichbaeumchen",
   69526,
-  "Yeti"
+  "Yeti",
+  "94cd9a7af0a6fe757ef9f631cc8f46138eafd25d04c25dd8fb24d14556c10190"
  ],
  "Ich esse kein Brot.": [
   3875868,
   "Pfirsichbaeumchen",
   238899,
-  "Yeti"
+  "Yeti",
+  "9430661761e514ab1a840157d94b7aa52ced62181e3b294fb8c257a32f2d7205"
  ],
  "Sie essen Äpfel.": [
   450538,
   "al_ex_an_der",
   34744,
-  "Yeti"
+  "Yeti",
+  "d54753d1edd80513a4ba43441caf5409e1fb488961ed14195f9a6b52055623a0"
  ],
  "Arbeitest du hier?": [
   1545954,
   "al_ex_an_der",
   74682,
-  "Yeti"
+  "Yeti",
+  "8a3d5865665df0b075ca24ab28c1547397a7cf67b9820aaa35e34a1474df56d1"
  ],
  "Ich arbeite hier.": [
   825547,
   "Zaghawa",
   45746,
-  "Yeti"
+  "Yeti",
+  "fed04d01c6e3a619d3bbf88e33aa7bb8e25e854692a033ceaf467714976f2069"
  ],
  "Tom arbeitet.": [
   2203905,
   "Pfirsichbaeumchen",
   106114,
-  "Yeti"
+  "Yeti",
+  "e3b9c9ebe07a144e40d1d06012c05cb6ed7f8d36f672a50c908c14afeb74bf34"
  ],
  "Tom hat gearbeitet.": [
   2203903,
   "Pfirsichbaeumchen",
   106113,
-  "Yeti"
+  "Yeti",
+  "a855bd1520ffa888e518e0bc5627a447e0fd12a6161a43a139c2bc4ae322b664"
  ],
  "Tom wird arbeiten.": [
   2203931,
   "Pfirsichbaeumchen",
   106131,
-  "Yeti"
+  "Yeti",
+  "23a4041b8a9b0cb454369b9ee96f2a7ee1e42e9bcdb4ed1eae4b680c62cca8fb"
  ],
  "Ich arbeite daran.": [
   1836291,
   "Pfirsichbaeumchen",
   80677,
-  "Yeti"
+  "Yeti",
+  "79856f1d3cfef690af49d76a46a9ba94281f88402d5448f8d3f9a72fde1d5a68"
  ],
  "Was ist mit morgen?": [
   1341999,
   "al_ex_an_der",
   70615,
-  "Yeti"
+  "Yeti",
+  "584bf95d0fcff9d7595f00774fa965779d52f675bc3200fd4753156468d30db9"
  ],
  "Ich komme morgen.": [
   3680762,
   "raggione",
   221912,
-  "Yeti"
+  "Yeti",
+  "45af0247ce8a9deda4db4ca2f382c60e37f8137045afa352657ddf61495b3403"
  ],
  "Er kommt morgen.": [
   4177363,
   "Pfirsichbaeumchen",
   249367,
-  "Yeti"
+  "Yeti",
+  "cb18b9bf87d7eaf6de14296871764933bdfee7edd6fe64d21d082dda7fc6a70e"
  ],
  "Komm morgen wieder!": [
   1851513,
   "Pfirsichbaeumchen",
   81769,
-  "Yeti"
+  "Yeti",
+  "a3db85c4584d47d155ab32bdadd3932367e7d78e913e4f9c993a4e29a836ecde"
  ],
  "Erledige es morgen!": [
   1851644,
   "Pfirsichbaeumchen",
   81821,
-  "Yeti"
+  "Yeti",
+  "2ba3c6ad99329f58b5d0ff996c0ba96fee48ab22e437fadf7b0787cd80d0d6e7"
  ],
  "Bis später, Leute!": [
   1902256,
   "Pfirsichbaeumchen",
   87282,
-  "Yeti"
+  "Yeti",
+  "582ce86e0f6a7805fabe021ad82855b97d96b7c8d68d348f62ddfa4e0a6dd30a"
  ],
  "Wo ist mein Geld?": [
   1823147,
   "Pfirsichbaeumchen",
   80233,
-  "Yeti"
+  "Yeti",
+  "d530c0db1a985ce2fe127572af21354b133cbe215b4387316090582252aee7f3"
  ],
  "Ich habe etwas Geld.": [
   1766592,
   "Pfirsichbaeumchen",
   79035,
-  "Yeti"
+  "Yeti",
+  "6fdb72323ab2ae4da017075e485d962fd299edb3bda453d41583df3280da249d"
  ],
  "Ich will Bargeld.": [
   3490012,
   "Pfirsichbaeumchen",
   215460,
-  "Yeti"
+  "Yeti",
+  "d3cc987defd22cedf9743b17d27e71189cb9c0b05e9b4de46767bae095bdfc98"
  ],
  "Tom hatte kein Geld.": [
   1345075,
   "Pfirsichbaeumchen",
   70685,
-  "Yeti"
+  "Yeti",
+  "a7c6135cdd13a10af831cd5d2a8e3d18b8d44e22d439c0d811862c2d273fce01"
  ],
  "Tom hat viel Geld.": [
   1946711,
   "Pfirsichbaeumchen",
   88625,
-  "Yeti"
+  "Yeti",
+  "db12a5c9d87b68cca6eaeb8e287e285c9783b7fc39f6a9443c2f1e42d6b5d334"
  ],
  "Versteck das Geld!": [
   3076344,
   "Pfirsichbaeumchen",
   180922,
-  "Yeti"
+  "Yeti",
+  "f6085a3bd156000b4b64e110033c89a9c7a02f8ea9d3cf1b9a144510dea62de9"
  ]
 }

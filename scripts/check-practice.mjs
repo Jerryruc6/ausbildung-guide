@@ -55,3 +55,17 @@ for(const lesson of lessons){
  }
 }
 console.log('Real speech envelopes verified',Object.keys(peaks).length)
+
+const originals=JSON.parse(readFileSync('app/spoken-source.json'))
+const live=lessons.filter(l=>l.kind==='真人原声').flatMap(l=>l.lines.map(([s])=>s))
+assert.deepEqual(Object.keys(originals).sort(),[...new Set(live)].sort())
+const digests=new Set()
+for(const text of live){
+ const [sid,author,aid,speaker,digest]=originals[text]
+ assert(Number.isInteger(sid)&&author&&Number.isInteger(aid)&&speaker,'Missing attribution')
+ const bytes=readFileSync('public/de/'+tracks[text]+'.mp3')
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),digest,'Original recording changed: '+text)
+ digests.add(digest)
+}
+assert.equal(digests.size,live.length)
+console.log('Verified original recordings',digests.size)
