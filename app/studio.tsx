@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useRef,useState,useMemo} from 'react'
 import {Mic,Square,Play,Pause,SkipBack,SkipForward,Repeat,Repeat1,Check,Headphones,Volume2,RotateCcw,BookOpen,AudioLines} from 'lucide-react'
+import {ReadLine} from './read-line'
 import {lessons} from './dialogues'
 import {playGerman,stopVoice,waveData,type VoiceControls} from './audio'
 import {type Context,Select,Section,Listen,Save,unique} from './ui'
@@ -187,7 +188,7 @@ function Player({ctx,lesson,mode,nextLesson}:{ctx:Context,lesson:Lesson,mode:num
  return <div className="studio-player">
  <div className="line"><small>{lesson.level} · {lesson.kind==='真人原声'?<b className="liveBadge">真人原声</b>:'合成示范 · '+lesson.kind} · 第 {i+1} / {lines.length} 句</small><Save item={w} ctx={ctx}/></div>
  <div className="lyric" aria-live="polite"><span>{paused?'已暂停':wait?'现在跟读 · '+remain+' 秒':playing?'正在播放':sub==='隐藏字幕'?mode===2?'听一句，拼一句':'先听，再答题':'点击播放开始'}</span>
- {sub==='隐藏字幕'?<AudioLines size={62}/>:<><h2 key={'de-'+i} lang="de">{lines[i][0]}</h2>{sub==='双语字幕'&&<p key={'translation-'+i}>{lines[i][1]}</p>}</>}</div>
+ {sub==='隐藏字幕'?<AudioLines size={62}/>:<><h2 key={'de-'+i} lang="de"><ReadLine ctx={ctx} text={lines[i][0]} before={()=>{if(running.current)pause()}}/></h2>{sub==='双语字幕'&&<p key={'translation-'+i}>{lines[i][1]}</p>}</>}</div>
  <div className="soundEditor">
  <div className="timeInfo"><span>{clock(elapsed)}</span>
  {wait?<button onClick={()=>{const g=gapState.current;if(g)start(g.next)}}>跳过留白</button>:<>

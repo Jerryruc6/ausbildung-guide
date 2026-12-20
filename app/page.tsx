@@ -13,7 +13,10 @@ import {Learn,Settings,AddWords,Plan,Placement} from './learn'
 import {Budget,CalculatorForm,Detail,Directory,FeedStatus,Links} from './directory'
 import {type Context,type Entity,type Opportunity,Field,label,matches,Modal,names,paths,Results} from './ui'
 import {Tracker,ApplicationForm,Compare,active} from './tracker'
-import {Header,Home,Tools,Footer} from './site'
+import {Home,Tools} from './site'
+import {Workspace} from './workspace'
+import {WordDesk,Notebook,PopWord} from './book'
+import {Stack} from './stack'
 import {Me,useProfile,Privacy} from './account'
 import {visas,checklist} from './visas'
 import {VisaCenter,Stay} from './visa'
@@ -24,7 +27,7 @@ import {stopVoice} from './audio'
 import {Finder,type FinderState} from './finder'
 const withSnapshot=(feeds:Feed[])=>(seed as Feed[]).map(item=>feeds.find(f=>item.source===f.source)??item)
 const scenes=allGuides.map(g=>({id:'phrase-'+g.id,topic:'生活常用句',level:'场景',word:g.phrase,zh:g.zh,example:'',translation:''}))
-const modalTitles:Record<string,string>={search:'全站搜索',saved:'我的收藏',profile:'我的德途',privacy:'使用与隐私',plan:'德语进度规划',calc:'大学申请模拟器',budget:'生活费预算',add:'添加单词',settings:'学习设置',sources:'数据更新',schools:'合作院校与申请',journey:'赴德路线清单',check:'我的办事清单',tracker:'我的申请',apply:'申请进度',compare:'对比项目',test:'德语小测',stay:'申根停留试算',letter:'德语邮件助手'}
+const modalTitles:Record<string,string>={cards:'立体词卡',lex:'查词',search:'全站搜索',saved:'我的收藏',profile:'我的德途',privacy:'使用与隐私',plan:'德语进度规划',calc:'大学申请模拟器',budget:'生活费预算',add:'添加单词',settings:'学习设置',sources:'数据更新',schools:'合作院校与申请',journey:'赴德路线清单',check:'我的办事清单',tracker:'我的申请',apply:'申请进度',compare:'对比项目',test:'德语小测',stay:'申根停留试算',letter:'德语邮件助手'}
 function Favorites({ctx,items}:{ctx:Context,items:Entity[]}){
  const [q,Q]=useState('')
  const saved=ctx.p.saved.map(id=>items.find(e=>e.id===id)).filter(Boolean) as Entity[]
@@ -111,6 +114,8 @@ export default function App(){
  const current=typeof modal==='object'?modal:null
  const content=()=>{if(current)return <Detail item={current} ctx={ctx}/>
  switch(key){
+ case 'lex':return <PopWord ctx={ctx} term={String(modal).slice(4)}/>
+ case 'cards':return <Stack ctx={ctx} large/>
  case 'journey':return <Journey ctx={ctx}/>
  case 'search':return <Finder ctx={ctx} items={all} memory={searchMemory}/>
  case 'profile':return <Me key={account} ctx={ctx} sync={sync} account={account} member={member}/>
@@ -133,9 +138,9 @@ export default function App(){
  case 'privacy':return <Privacy ctx={ctx}/>
  }}
  function close(){searchMemory.current=null;if(document.querySelector('[data-rescue]')){location.reload();return}D([]);if(section==='view')history.replaceState(null,'','#'+page)}
- return <><Header ctx={ctx} page={page} signedIn={!!account&&account!=='guest'}/>
- <main tabIndex={-1} id="content" key={route} className={n===0?'home':'wrap inside'}>{n===0?<Home ctx={ctx}/>:n===1?<Learn ctx={ctx} scenes={scenes}/>:n===5?<Tools ctx={ctx}/>:n===6?<VisaCenter ctx={ctx}/>:n===7?<Studio ctx={ctx}/>:n===8?<Exam ctx={ctx}/>:<Directory kind={n} ctx={ctx} feeds={feeds} refreshButton={refreshButton} guides={allGuides}/>}</main>
- <Footer ctx={ctx}/>
+ return <><Workspace ctx={ctx} page={page} member={member} account={account}>
+ <main tabIndex={-1} id="content" key={route} className={page==='discover'?'home':!n?'deskHome':'wrap inside'}>{n===0?<WordDesk ctx={ctx}/>:page==='notebook'?<Notebook ctx={ctx}/>:page==='discover'?<Home ctx={ctx}/>:n===1?<Learn ctx={ctx} scenes={scenes}/>:n===5?<Tools ctx={ctx}/>:n===6?<VisaCenter ctx={ctx}/>:n===7?<Studio ctx={ctx}/>:n===8?<Exam ctx={ctx}/>:<Directory kind={n} ctx={ctx} feeds={feeds} refreshButton={refreshButton} guides={allGuides}/>}</main>
+ </Workspace>
  {modal&&<Modal key={current?.id||String(modal)} title={current?label(current):modalTitles[key]} close={close} wide={key==='compare'} back={dialogs.length>1?()=>D(x=>x.slice(0,-1)):undefined}>{content()}<div role="status" className={'toast '+(toast?'visible':'')}>{toast}</div></Modal>}
  {!modal&&<div role="status" className={'toast '+(toast?'visible':'')}>{toast}</div>}</>
 }

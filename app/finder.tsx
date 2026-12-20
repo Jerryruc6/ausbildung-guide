@@ -15,6 +15,9 @@ type Indexed=Row&{head:string,terms:string,body:string}
 export type FinderState={q:string,scope:Scope,at:number,top:number}
 const popular=['Anmeldung','留学签证','方便面','APS','B2','租房','慕尼黑','护理']
 const shortcuts:[Scope,string,string,string,string?][]=[
+ ['词句','德汉词典','查询原形、词性、变位和双语例句','home','汉德翻译 查词 单词 翻译 字典'],
+ ['词句','生词本','复习、导入与导出词句，查看学习笔记','notebook','记单词 导入'],
+ ['听力','场景练习','从车站、校园或咖啡店开始','discover','场景 3D'],
  ['词句','今日单词卡','按记忆情况安排下一次复习','learn','背单词 记单词 复习 闪卡 anki'],
  ['听力','影子跟读','逐句播放、录音，和示范对照','listen','听力训练 德语发音 口语 shadowing'],
  ['生活','落地办事','查看登记、开户、手机卡等生活指南','life/arrive','落地清单 住址登记'],
