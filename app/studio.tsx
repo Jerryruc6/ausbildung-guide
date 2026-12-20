@@ -4,17 +4,28 @@ import {Mic,Square,Play,Pause,SkipBack,SkipForward,Repeat,Repeat1,Check,Headphon
 import {lessons} from './dialogues'
 import {playGerman,stopVoice,waveData,type VoiceControls} from './audio'
 import {type Context,Select,Section,Listen,Save,unique} from './ui'
+import {Credits,recorded} from './voice-credits'
 import {stamp} from './logic'
 
 type Lesson=typeof lessons[number]
 function mix<T>(a:T[]){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-export function Recorder({before}:{before?:()=>void}){
+export function Recorder({before,sample}:{before?:()=>void,sample?:string}){
  const ref=useRef<MediaRecorder|null>(null),alive=useRef(true),saved=useRef(''),counter=useRef<number>(0),audio=useRef<HTMLAudioElement>(null)
+ const [pair,pairing]=useState(false),reference=useRef<VoiceControls|null>(null)
+ function compare(){
+  if(!audio.current||!sample)return
+  if(pair){reference.current?.stop();audio.current.pause();pairing(false);return}
+  before?.();audio.current.pause();audio.current.currentTime=0;pairing(true);E('')
+  reference.current=playGerman(sample,1,()=>{
+   if(!alive.current||!audio.current)return
+   void audio.current.play().catch(()=>{pairing(false);E('请点击录音上的播放键，回听你的声音。')})
+  },msg=>{pairing(false);E(msg)},0,()=>pairing(false))
+ }
  const [url,U]=useState(''),[active,A]=useState(false),[error,E]=useState(''),[asking,Q]=useState(false),[seconds,T]=useState(0)
- useEffect(()=>{alive.current=true;return()=>{alive.current=false;window.clearInterval(counter.current);if(ref.current?.state==='recording')ref.current.stop();ref.current?.stream.getTracks().forEach(t=>t.stop());if(saved.current)URL.revokeObjectURL(saved.current)}},[])
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false;reference.current?.stop();window.clearInterval(counter.current);if(ref.current?.state==='recording')ref.current.stop();ref.current?.stream.getTracks().forEach(t=>t.stop());if(saved.current)URL.revokeObjectURL(saved.current)}},[])
  async function record(){
  if(active){if(ref.current?.state==='recording')ref.current.stop();return}
- before?.();stopVoice();audio.current?.pause()
+ before?.();stopVoice();pairing(false);audio.current?.pause()
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return E('这个浏览器没有提供录音功能，可以直接开口跟读。')
  Q(true)
  let stream:MediaStream|undefined
@@ -35,7 +46,8 @@ export function Recorder({before}:{before?:()=>void}){
  finally{Q(false)}
  }
  return <div className="record"><button className={'soft '+(active?'recording':'')} disabled={asking} onClick={record}>{active?<Square size={15}/>:<Mic size={17}/>}{active?'停止录音 · '+seconds+' 秒':asking?'正在请求麦克风':url?'重新录制':'录下我的跟读'}</button>
- {url&&!active&&<audio ref={audio} aria-label="我的跟读录音" controls src={url} onPlay={()=>{before?.();stopVoice()}}/>}
+ {url&&!active&&sample&&<button className="minor" aria-pressed={pair} onClick={compare}><AudioLines size={17}/>{pair?'停止对照':recorded(sample)?'原声 → 我的跟读':'示范 → 我的跟读'}</button>}
+ {url&&!active&&<audio onEnded={()=>pairing(false)} onPause={()=>pairing(false)} ref={audio} aria-label="我的跟读录音" controls src={url} onPlay={()=>{before?.();stopVoice()}}/>}
  <small>{error||'仅在本页回放，最长 30 秒。'}</small></div>
 }
 const speeds=['0.65×','0.8×','1×','1.15×','1.3×']
@@ -43,10 +55,13 @@ const modes=['影子跟读','听力测验','情景对话']
 export const spokenWords=lessons.flatMap(l=>l.lines.map(([word,zh],i)=>({id:'audio-'+l.id+'-'+i,topic:'跟读台词',level:l.level,word,zh,example:'',translation:''})))
 function Player({ctx,lesson,mode,nextLesson}:{ctx:Context,lesson:Lesson,mode:number,nextLesson:()=>void}){
  const {lines}=lesson
- const [i,I]=useState(0),[speed,S]=useState('1×'),[gap,G]=useState(mode===0?'留白 3 秒':'连续播放'),[loop,B]=useState('顺序播放'),[sub,V]=useState(mode!==0?'隐藏字幕':'双语字幕')
+ const [i,I]=useState(()=>mode===0&&ctx.p.lastLesson===lesson.id?Math.max(0,Math.min(lines.length-1,ctx.p.lastLine||0)):0),[speed,S]=useState('1×'),[gap,G]=useState(mode===0?'留白 3 秒':'连续播放'),[loop,B]=useState('顺序播放'),[sub,V]=useState(mode!==0?'隐藏字幕':'双语字幕')
  const [playing,P]=useState(false),[wait,W]=useState(false),[selected,A]=useState(''),[completed,C]=useState(false)
- const timer=useRef<number>(0),frame=useRef(0),running=useRef(false),current=useRef(0),opts=useRef({speed,gap,loop})
+ const timer=useRef<number>(0),frame=useRef(0),running=useRef(false),current=useRef(i),opts=useRef({speed,gap,loop})
  opts.current={speed,gap,loop}
+ useEffect(()=>{
+  if((playing||i>0)&&mode===0&&(ctx.p.lastLesson!==lesson.id||ctx.p.lastLine!==i))ctx.save({lastLesson:lesson.id,lastLine:i})
+ },[i,playing])
  const w=spokenWords.find(x=>x.id==='audio-'+lesson.id+'-'+i)!
  const [answers]=useState(()=>mix(lesson.options))
  const [elapsed,T]=useState(0),[actual,Duration]=useState(0),[remain,R]=useState(0),[paused,H]=useState(false)
@@ -170,7 +185,7 @@ function Player({ctx,lesson,mode,nextLesson}:{ctx:Context,lesson:Lesson,mode:num
  }else nextLesson()
  }
  return <div className="studio-player">
- <div className="line"><small>{lesson.level} · {lesson.kind} · 第 {i+1} / {lines.length} 句</small><Save item={w} ctx={ctx}/></div>
+ <div className="line"><small>{lesson.level} · {lesson.kind==='真人原声'?<b className="liveBadge">真人原声</b>:'合成示范 · '+lesson.kind} · 第 {i+1} / {lines.length} 句</small><Save item={w} ctx={ctx}/></div>
  <div className="lyric" aria-live="polite"><span>{paused?'已暂停':wait?'现在跟读 · '+remain+' 秒':playing?'正在播放':sub==='隐藏字幕'?mode===2?'听一句，拼一句':'先听，再答题':'点击播放开始'}</span>
  {sub==='隐藏字幕'?<AudioLines size={62}/>:<><h2 key={'de-'+i} lang="de">{lines[i][0]}</h2>{sub==='双语字幕'&&<p key={'translation-'+i}>{lines[i][1]}</p>}</>}</div>
  <div className="soundEditor">
@@ -196,11 +211,12 @@ function Player({ctx,lesson,mode,nextLesson}:{ctx:Context,lesson:Lesson,mode:num
  <Select label="循环方式" value={loop} options={['顺序播放','单句循环','整篇循环']} change={B}/>
  <Select label="跟读间隔" value={gap} options={['连续播放','留白 2 秒','留白 3 秒','留白 5 秒','留白 8 秒']} change={G}/>
  <Select label="字幕语言" value={sub} options={['双语字幕','德语字幕','隐藏字幕']} change={V}/></div>
- {mode===0&&<Recorder before={stop} key={i}/>}
+ {mode===0&&<Recorder sample={lines[i][0]} before={stop} key={i}/>}
  {mode===1&&<div className="quiz"><h3>{lesson.quiz}</h3><div className="choices">{answers.map(s=><button key={s} className={selected===s?pass?'correct':'wrong':''} onClick={()=>{A(s);if(s===lesson.options[0]){stop();V('双语字幕')}}}>{s}</button>)}</div><p role="status">{selected?pass?'回答正确。打开逐句文本，对照原句再听一遍。':'再听一遍，留意时间、地点和说话人的选择。':''}</p></div>}
  {mode===2&&!completed&&<Rebuild key={i} de={lines[i][0]} zh={lines[i][1]} ctx={ctx} next={i<lines.length-1?()=>move(i+1):complete} before={stop}/>}
  {(mode!==2||completed)&&<button className="primary finishbtn" disabled={mode===1&&!pass} onClick={complete}>{completed?'下一篇':'完成本课'}</button>}
  <details><summary>逐句文本与播放</summary>{lines.map(([de,zh],n)=><button key={n} className={'sentence '+(n===i?'selected':'')} onClick={()=>start(n,true)}><Volume2 size={18}/><span lang="de">{de}<small lang="zh-CN">{zh}</small></span></button>)}</details>
+ {recorded(lines[0][0])&&<Credits lines={lines}/>}
  </div>
 }
 function Rebuild({de,zh,next,before}:{de:string,zh:string,next:()=>void,before:()=>void,ctx:Context}){
@@ -212,14 +228,26 @@ function Rebuild({de,zh,next,before}:{de:string,zh:string,next:()=>void,before:(
  <div className="line"><button className="minor" onClick={()=>{P([]);F(false)}}>重新排列</button><button className="primary" disabled={picked.length<tokens.length} onClick={()=>{if(good){before();next()}else F(true)}}>{good?'继续':'核对原句'}</button></div></div>
 }
 export function Studio({ctx}:{ctx:Context}){
- const [id,I]=useState(lessons.find(l=>l.id===ctx.route)?.id||lessons[0].id),[level,L]=useState('所有等级'),[mode,M]=useState(ctx.route==='quiz'?1:ctx.route==='dialogue'?2:0)
- const lesson=lessons.find(l=>l.id===id)!,items=lessons.filter(l=>level==='所有等级'||l.level===level)
+ const [kind,K]=useState(0)
+ const [id,I]=useState(lessons.find(l=>l.id===ctx.route)?.id||lessons.find(l=>!ctx.route&&l.id===ctx.p.lastLesson)?.id||lessons[0].id),[level,L]=useState('所有等级'),[mode,M]=useState(ctx.route==='quiz'?1:ctx.route==='dialogue'?2:0)
+ const lesson=lessons.find(l=>l.id===id)!
+ const collection=(k:number)=>lessons.filter(l=>!k||(k===1)===(l.kind==='真人原声'))
+ const all=collection(kind),items=all.filter(l=>level==='所有等级'||l.level===level)
+ function filter(k:number){
+  K(k)
+  const next=collection(k)
+  if(next.includes(lesson))return
+  const same=next.find(l=>l.level===level)
+  if(!same)L('所有等级')
+  I((same||next[0]).id)
+ }
  function choose(l:Lesson){I(l.id);window.scrollTo({top:0,behavior:'instant'})}
  return <><div className="heading"><div><h1>听力与跟读</h1><p>Hören & Nachsprechen</p></div><button className="primary" onClick={()=>ctx.go('learn/listen')}>单词听写</button></div>
  <div className="line tabline"><div className="switch">{modes.map((m,i)=><button key={m} className={i===mode?'chosen':''} aria-pressed={i===mode} onClick={()=>M(i)}>{m}</button>)}</div><div className="episodepick"><Select label="选择场景" value={lesson.title} options={items.map(l=>l.title)} change={t=>choose(items.find(l=>l.title===t)!)}/></div></div>
+ <div className="voiceChoices" role="group" aria-label="音频来源">{['全部','真人原声','合成示范'].map((s,k)=><button key={s} aria-pressed={kind===k} onClick={()=>filter(k)}>{s}<small>{collection(k).length}</small></button>)}</div>
  <div className="split"><Section title={lesson.title} action={ctx.p.lessons.includes('studio-'+mode+'-'+lesson.id)?<small><Check size={16}/> 已完成</small>:null}>
  <Player key={id+mode} ctx={ctx} lesson={lesson} mode={mode} nextLesson={()=>choose(items[(items.indexOf(lesson)+1)%items.length])}/></Section>
- <aside><Section title="场景列表" action={<Select label="听力等级" value={level} change={l=>{L(l);if(l!=='所有等级'&&lesson.level!==l)I(lessons.find(x=>x.level===l)!.id)}} options={['所有等级','A1','A2','B1','B2']}/>}>
- <div className="episodes">{items.map(l=><button className={'task '+(l.id===id?'selected':'')} key={l.id} onClick={()=>choose(l)}><span>{ctx.p.lessons.includes('studio-'+mode+'-'+l.id)?<Check size={17}/>:<Headphones size={17}/>}{l.title}</span><small>{l.level}</small></button>)}</div></Section>
- <Section title="练习方法"><p>{['先听一句，趁留白模仿语调。拖动波形，先设置 A 点，再往后选 B 点，循环难听清的片段。录下自己的声音对照回听。','先隐藏字幕听一遍，再回答下方问题。可切换至慢速，或者点击句子单独重听。','先听德语，再按中文提示拼回句子。点击选好的词块可以撤回。'][mode]}</p><small>音频为原创教学情景的德语合成朗读。空格播放或暂停，方向键切换句子。</small></Section></aside></div></>
+ <aside><Section title="场景列表" action={<Select label="听力等级" value={level} change={l=>{L(l);if(l!=='所有等级'&&lesson.level!==l)I(all.find(x=>x.level===l)!.id)}} options={['所有等级',...unique(all.map(l=>l.level))]}/>}>
+ <div className="episodes">{items.map(l=><button className={'task '+(l.id===id?'selected':'')} key={l.id} onClick={()=>choose(l)}><span>{ctx.p.lessons.includes('studio-'+mode+'-'+l.id)?<Check size={17}/>:<Headphones size={17}/>}{l.title}</span><small>{l.kind==='真人原声'?'原声 · ':''}{l.level}</small></button>)}</div></Section>
+ <Section title="练习方法"><p>{['先听一句，趁留白模仿语调。拖动波形，先设置 A 点，再往后选 B 点，循环难听清的片段。录下自己的声音对照回听。','先隐藏字幕听一遍，再回答下方问题。可切换至慢速，或者点击句子单独重听。','先听德语，再按中文提示拼回句子。点击选好的词块可以撤回。'][mode]}</p><small>{lesson.kind==='真人原声'?'本课为德语母语者的独立例句录音。':'本课使用合成语音示范。'}空格播放或暂停，方向键切换句子。</small></Section></aside></div></>
 }

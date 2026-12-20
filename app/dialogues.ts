@@ -1,5 +1,271 @@
 export const lessons=[
  {
+  "id": "station-live",
+  "title": "去火车站",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "说话人提到去火车站的路怎么了？",
+  "options": [
+   "所有通往车站的道路都被封了",
+   "火车站迁到了地下",
+   "地铁停运了"
+  ],
+  "lines": [
+   [
+    "Ich suche den Bahnhof.",
+    "我在找火车站。"
+   ],
+   [
+    "Lass uns zusammen zum Bahnhof gehen.",
+    "我们一起去火车站吧。"
+   ],
+   [
+    "Kommst du noch mit zum Bahnhof?",
+    "你还要一起去火车站吗？"
+   ],
+   [
+    "Alle Zufahrtswege zum Bahnhof sind versperrt.",
+    "所有通往火车站的道路都被封了。"
+   ],
+   [
+    "Ich fahre mit der U-Bahn.",
+    "我坐地铁。"
+   ],
+   [
+    "Das ist eine Straßenkarte.",
+    "这是一张道路交通图。"
+   ]
+  ]
+ },
+ {
+  "id": "bicycle-live",
+  "title": "骑车还是坐车",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "问到付款时，指的是哪一段行程？",
+  "options": [
+   "返程",
+   "出租车去程",
+   "骑车去上班"
+  ],
+  "lines": [
+   [
+    "Ich laufe lieber, als den Bus zu nehmen.",
+    "比起坐公交，我更愿意走路。"
+   ],
+   [
+    "Wem gehört dieses Fahrrad?",
+    "这是谁的自行车？"
+   ],
+   [
+    "Wo kann ich mein Fahrrad hinstellen?",
+    "我的自行车能停在哪儿？"
+   ],
+   [
+    "Ich fahre lieber mit dem Rad.",
+    "我更喜欢骑自行车。"
+   ],
+   [
+    "Wie soll ich die Rückfahrt bezahlen?",
+    "返程的费用我要怎么付？"
+   ],
+   [
+    "Ich fahre gerne Auto.",
+    "我喜欢开车。"
+   ]
+  ]
+ },
+ {
+  "id": "coffee-live",
+  "title": "再来杯咖啡吗",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "说话人觉得咖啡是什么味道？",
+  "options": [
+   "苦",
+   "甜",
+   "酸"
+  ],
+  "lines": [
+   [
+    "Ich trinke Kaffee.",
+    "我喝咖啡。"
+   ],
+   [
+    "Der Kaffee ist bitter.",
+    "咖啡很苦。"
+   ],
+   [
+    "Möchtest du noch eine Tasse Kaffee?",
+    "你还想再来一杯咖啡吗？"
+   ],
+   [
+    "Möchten Sie noch eine Tasse Kaffee?",
+    "您还想再来一杯咖啡吗？"
+   ],
+   [
+    "Ich hätte nichts gegen eine Tasse Kaffee.",
+    "来杯咖啡也不错。"
+   ],
+   [
+    "Lass mich bezahlen.",
+    "让我来付吧。"
+   ]
+  ]
+ },
+ {
+  "id": "rent-live",
+  "title": "我住在城里",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "租客住在哪里？",
+  "options": [
+   "地下一层",
+   "顶层",
+   "三楼"
+  ],
+  "lines": [
+   [
+    "Ich wohne in der Stadt.",
+    "我住在城里。"
+   ],
+   [
+    "Wo ist dein Zimmer?",
+    "你的房间在哪儿？"
+   ],
+   [
+    "Wo ist Ihr Zimmer?",
+    "您的房间在哪儿？"
+   ],
+   [
+    "Wessen Zimmer ist das?",
+    "这是谁的房间？"
+   ],
+   [
+    "Hast du schon einmal in einer großen Stadt gelebt?",
+    "你以前在大城市生活过吗？"
+   ],
+   [
+    "Wir haben Mieter im Untergeschoss.",
+    "我们家地下一层住着租客。"
+   ]
+  ]
+ },
+ {
+  "id": "career-live",
+  "title": "写求职申请",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "最后一句里，这个人在那里工作了多久？",
+  "options": [
+   "三个月",
+   "三周",
+   "三年"
+  ],
+  "lines": [
+   [
+    "Ich schreibe eine Bewerbung.",
+    "我在写一份求职申请。"
+   ],
+   [
+    "Er schreibt eine Bewerbung.",
+    "他在写一份求职申请。"
+   ],
+   [
+    "Sie schreiben Bewerbungen.",
+    "他们在写求职申请。"
+   ],
+   [
+    "Ich habe leider keine Erfahrung.",
+    "遗憾的是，我没有经验。"
+   ],
+   [
+    "Ich arbeite sehr gerne hier.",
+    "我很喜欢在这里工作。"
+   ],
+   [
+    "Ich habe da drei Monate lang gearbeitet.",
+    "我在那里工作了三个月。"
+   ]
+  ]
+ },
+ {
+  "id": "office-live",
+  "title": "办公室的一天",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "哪一天总要工作到很晚？",
+  "options": [
+   "周二",
+   "周四",
+   "周六"
+  ],
+  "lines": [
+   [
+    "Ich gehe arbeiten.",
+    "我去工作。"
+   ],
+   [
+    "Ich gehe zur Arbeit.",
+    "我去上班。"
+   ],
+   [
+    "Wo ist mein Büro?",
+    "我的办公室在哪儿？"
+   ],
+   [
+    "Sie arbeiten nachts.",
+    "他们在夜间工作。"
+   ],
+   [
+    "Ich arbeite zu viel.",
+    "我工作得太多了。"
+   ],
+   [
+    "Ich muss dienstags immer lange arbeiten.",
+    "我每周二总要工作到很晚。"
+   ]
+  ]
+ },
+ {
+  "id": "errands-live",
+  "title": "开户与日常跑腿",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "第一句想在银行办理什么业务？",
+  "options": [
+   "开户",
+   "换外币",
+   "挂失银行卡"
+  ],
+  "lines": [
+   [
+    "Ich möchte gern ein Bankkonto eröffnen.",
+    "我想开个银行账户。"
+   ],
+   [
+    "Benutzt sonst noch jemand Ihr Konto?",
+    "还有其他人在使用您的账户吗？"
+   ],
+   [
+    "Ich muss die Post noch wegbringen.",
+    "我还得去寄信。"
+   ],
+   [
+    "Wir gehen heute in die Stadt bummeln.",
+    "我们今天去城里逛逛。"
+   ],
+   [
+    "Ich möchte auch gerne einen Wagen mieten.",
+    "我也想租一辆车。"
+   ],
+   [
+    "Tom verlässt die Stadt.",
+    "汤姆离开了这座城市。"
+   ]
+  ]
+ },
+ {
   "id": "cafe",
   "level": "A1",
   "title": "在咖啡店点单",

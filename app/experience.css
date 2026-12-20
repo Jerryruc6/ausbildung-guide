@@ -126,3 +126,15 @@ dialog[aria-label="全站搜索"] .modaltop .square{width:38px;height:38px}
 .studio-player .playercontrols .playingVoice{background:#006acf;box-shadow:0 0 0 5px #e2efff}
 @media(max-width:640px){.studio-player .lyric{min-height:165px}.timeInfo{font-size:.85rem;gap:4px}.timeInfo .markStatus{font-size:.79rem}.timeInfo button{padding-inline:10px}.meter{height:50px}}
 @media(max-width:380px){.timeInfo{flex-wrap:wrap}.timeInfo .markStatus{flex-basis:100%;text-align:center;order:2}.soundBars i:nth-child(2n){display:none}.timeInfo button{font-size:.8rem}}
+.voiceChoices{display:flex;align-items:center;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.voiceChoices button{gap:6px;padding:6px 12px;border-radius:10px;color:var(--dim);font-weight:550;font-size:.88rem;min-height:36px}
+.voiceChoices button:hover{background:#e5e7ec}
+.voiceChoices button[aria-pressed=true]{background:#e3edff;color:#1258c2}
+.voiceChoices small{font-size:.76rem;font-variant-numeric:tabular-nums;color:inherit;opacity:.8}
+.audioCredit div,.sourceLine{font-size:.78rem;line-height:1.75;color:#626773}
+.audioCredit div{margin:8px 0}
+.sourceLine a{color:var(--blue)}
+.sourceLine a:hover{text-decoration:underline}
+.liveBadge{color:#08745d}
+@media(max-width:500px){.voiceChoices{gap:2px;justify-content:space-between}.voiceChoices button{gap:4px;padding:7px;font-size:.825rem}.voiceChoices small{font-size:.69rem}}
+

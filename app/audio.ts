@@ -1,7 +1,8 @@
 'use client'
+import clips from './spoken-source.json'
 import tracks from './tracks.json'
 import peaks from './peaks.json'
-const track=(s:string)=>(tracks as Record<string,string>)[s]
+const track=(s:string)=>Object.prototype.hasOwnProperty.call(tracks,s)?(tracks as Record<string,string>)[s]:''
 export function waveData(text:string){
  const [ms=0,...points]=(peaks as Record<string,number[]>)[track(text)]||[]
  return {duration:ms/1000,points}
@@ -32,6 +33,7 @@ export function playGerman(text:string,rate=1,ended=()=>{},error:(msg:string)=>v
  function tts(){
   if(!valid()||fallback)return
   fallback=true
+  if(Object.prototype.hasOwnProperty.call(clips,text))return fail('这条真人原声暂时未能加载，请稍后点播放重试。')
   if(!('speechSynthesis' in window))return fail('设备没有可用的语音服务，请切换浏览器或稍后再试。')
   try{
    const u=new SpeechSynthesisUtterance(text)
