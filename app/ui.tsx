@@ -1,6 +1,8 @@
 'use client'
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {Bookmark,X,Volume2,Search,ChevronDown,ExternalLink,Star,Check,BookOpen,UserRound,Undo2} from 'lucide-react'
+import {lessons} from './dialogues'
+import {recorded,SourceLine} from './voice-credits'
 import {playGerman} from './audio'
 import {type Job} from './jobs'
 import {type Uni} from './unis'
@@ -136,9 +138,11 @@ function useRatingGesture(enabled:boolean,submit:(rating:number)=>void){
   }
  }
 }
+const audioLines=lessons.filter(l=>l.kind==='真人原声').flatMap(l=>l.lines.map(([de,zh],i)=>({de,zh,path:'listen/'+l.id+'/'+i,tokens:de.toLowerCase().split(/[^a-zäöüß-]+/)})))
 export function Flash({ctx,home=false}:{ctx:Context,home?:boolean}){
  const {p,save}=ctx,{items,done,waiting,filtered}=queue(ctx)
  const w=items[0],total=items.length+done+waiting.length
+ const actual=w&&!recorded(w.word)&&audioLines.find(v=>v.tokens.includes(w.word.replace(/^(der|das|die|sich) /,'').toLowerCase()))
  const [flipped,setFlipped]=useState('')
  const [prev,U]=useState<{id:string,h?:Review,current:Review,t:string,rating:number}|null>(null)
  const back=!!w&&flipped===w.id
@@ -182,11 +186,12 @@ export function Flash({ctx,home=false}:{ctx:Context,home?:boolean}){
  {w?<div className="reviewDesk" key={w.id}>
  <div className={'flash tactileCard'+(back?' exposed':'')} {...gesture} data-enter={prev?prev.rating:''}>
  <div className="flashtop"><span className="level">{w.level}</span><span>{w.topic}</span><Save item={w} ctx={ctx} word/></div>
- <div className={'face '+(back?'turned':'')} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))setFlipped(back?'':w.id)}}>
+ <div className={'face '+(back?'turned':'')} onClick={e=>{if(!(e.target as HTMLElement).closest('button,a,details'))setFlipped(back?'':w.id)}}>
  <div className="spoken"><strong lang="de">{w.word}</strong><Listen text={w.word} ctx={ctx}/></div>
  {back&&<b className="answer">{w.zh}</b>}
- {w.example&&<div className="example" lang="de">{w.example}{back&&<Listen text={w.example} ctx={ctx}/>}</div>}
- {back&&w.translation&&<div className="translation">{w.translation}</div>}</div>
+ {actual?<div className="example" lang="de">{actual.de}<Listen text={actual.de} ctx={ctx}/></div>:w.example&&<div className="example" lang="de">{w.example}{back&&<Listen text={w.example} ctx={ctx}/>}</div>}
+ {back&&actual?<div className="translation">{actual.zh} <button className="originalTag" onClick={()=>ctx.go(actual.path)}>原声跟读</button></div>:back&&w.translation&&<div className="translation">{w.translation}</div>}
+ {back&&(actual||recorded(w.word))&&<details className="flashSource"><summary>真人录音来源</summary><SourceLine text={actual?actual.de:w.word}/></details>}</div>
  {!back?<button className="primary reveal" onClick={e=>{e.currentTarget.blur();setFlipped(w.id)}}>显示答案 <kbd>空格</kbd></button>:<div className="ratingPad"><div className="ratings">{['重来','困难','良好','简单'].map((x,i)=><button key={x} aria-keyshortcuts={String(i+1)} onClick={()=>rate(i)}>{x}<small>{i?schedule(p.history[w.id],i).days+' 天':'1 分钟'}</small></button>)}</div>
  <div className="swipeHelp"><span>左滑重来</span><span className="keysHelp">按 1 至 4 评分</span><span>右滑良好</span></div></div>}
  <div className="throwLabel" aria-hidden="true"><span>重来</span><span>良好</span></div>

@@ -3,6 +3,7 @@ import {useEffect,useMemo,useRef,useState,type KeyboardEvent} from 'react'
 import {ArrowLeft,ArrowRight,Bookmark,Check,ChevronDown,ChevronLeft,ChevronRight,Copy,History,Keyboard,MoreHorizontal,Pause,Play,Search,Star,Volume2,X,AudioLines,BookOpen,PanelTop,BookMarked,NotebookPen,Plus,RotateCcw} from 'lucide-react'
 import {strip,baseInfo,getLex,asHit,part,expandKey,loadIndex,clean,findLex,extendedForms,initialHit,toWord,type Lex,type Hit} from './lex'
 import {Flash,Field,Listen,Save,unique,type Context} from './ui'
+import {SpeechInput} from './reader'
 import {Stack} from './stack'
 import {recorded,SourceLine,speaker} from './voice-credits'
 import {ReadLine} from './read-line'
@@ -39,11 +40,38 @@ function PlayWord({text,ctx,label='播放发音',slow=false}:{text:string,ctx:Co
  }
  return <button className={'speakEntry'+(playing?' isPlaying':'')} title={label} aria-label={playing?'停止发音':label} onClick={play}>{playing?<AudioLines size={19}/>:<Volume2 size={20}/>}</button>
 }
+function FormTest({row,tense,ctx}:{row:Lex,tense:number,ctx:Context}){
+ const [active,A]=useState(false),[cursor,C]=useState(0),[value,V]=useState(''),[checked,G]=useState(false),[missed,M]=useState<number[]>([]),[only,O]=useState<number[]>([])
+ const forms=row.f?.[tense]||[],all=people.map((_,i)=>i).filter(i=>!!forms[i]),list=only.length?only:all
+ const n=list[cursor],answer=forms[n]||'',valid=answer.split(/, | \/ /).some(s=>s.normalize('NFC')===value.normalize('NFC').trim().replace(/\s+/g,' '))
+ function restart(ids:number[]=[]){C(0);G(false);V('');M([]);O(ids);A(true)}
+ function submit(){
+  if(!checked){
+   if(!valid)M([...missed,n])
+   G(true)
+   if(cursor+1===list.length){
+    const k=stamp()+'-变位测试'
+    ctx.save({practice:{...ctx.p.practice,[k]:(ctx.p.practice[k]||0)+list.length}})
+   }
+  }else{C(cursor+1);V('');G(false)}
+ }
+ if(!list.length)return null
+ if(!active)return <button className="minor startFormTest" onClick={()=>restart()}><NotebookPen size={17}/>练习这个时态</button>
+ return <div className="formTest">
+ <div className="line"><b>{row.w} · {cursor<list.length?(cursor+1)+' / '+list.length:'已完成'}</b><button className="minor" onClick={()=>A(false)}>结束练习</button></div>
+ {cursor<list.length?<><div className="line"><span lang="de">{people[n]}</span><input lang="de" key={n} autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} disabled={checked} placeholder="只填动词形式" aria-label="填写动词变位" value={value} onChange={e=>V(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing)submit()}}/></div>
+ <div className="line"><span role="status">{checked?(valid?'正确！':'参考答案　'+answer):'按回车核对'}</span>
+ <button className="primary" onClick={submit}>{checked?cursor+1===list.length?'看结果':'下一题':'核对'}</button></div></>:<>
+ <div>答对 {list.length-missed.length} / {list.length}</div>
+ {missed.map(i=><p key={i}>{people[i]}　<b>{forms[i]}</b></p>)}
+ <div className="line"><button className="minor" onClick={()=>restart()}>再练一次</button>{!!missed.length&&<button className="primary" onClick={()=>restart(missed)}>只练错题</button>}</div></>}
+ </div>
+}
 function Grammar({row,ctx}:{row:Lex,ctx:Context}){
- const [tense,S]=useState(0),f=row.f||[]
+ const [tense,S]=useState(()=>Math.max(0,row.f?.slice(0,8).findIndex(x=>x.some(Boolean))||0)),f=row.f||[]
  if(!f.length)return <p>这个词条暂无词形表。</p>
  if(row.p==='v')return <div className="grammarBox"><div className="select"><select aria-label="动词时态" value={tense} onChange={e=>S(+e.target.value)}>{tenses.map((v,n)=>f[n]?.some(Boolean)&&<option key={v} value={n}>{v}</option>)}</select><ChevronDown size={16}/></div>
- <div className="pronouns">{people.map((s,k)=>{const form=f[tense]?.[k];return <div key={s}><small>{s}</small><b lang="de">{form||'—'}</b>{form&&<PlayWord ctx={ctx} text={s.split(' /')[0]+' '+form} label={'朗读 '+s+' '+form}/>}</div>})}</div>
+ <FormTest key={tense} row={row} tense={tense} ctx={ctx}/><div className="pronouns">{people.map((s,k)=>{const form=f[tense]?.[k];return <div key={s}><small>{s}</small><b lang="de">{form||'—'}</b>{form&&<PlayWord ctx={ctx} text={s.split(' /')[0]+' '+form} label={'朗读 '+s+' '+form}/>}</div>})}</div>
  {f[8]?.some(Boolean)&&<p className="formsCaption">{f[8][0]?'第二分词 '+f[8][0]+'　':''}{f[8][1]?'助动词 '+f[8][1]+'　':''}{f[8][2]?'命令式 '+f[8][2]:''}</p>}</div>
  if(row.p==='n')return <div className="grammarBox"><table><thead><tr><th>格</th><th>单数</th><th>复数</th></tr></thead>
  <tbody>{cases.map((c,j)=><tr key={c}><th>{c}</th>{[0,1].map(k=>{
@@ -79,14 +107,14 @@ function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
  const lines=useMemo(()=>{
   const items:[string,string][]=[]
   
-  for(const pair of examples[head]||[])if(!items.some(e=>e[0]===pair[0]))items.push(pair)
+  for(const pair of Object.hasOwn(examples,head)?examples[head]:[])if(!items.some(e=>e[0]===pair[0]))items.push(pair)
   if(hit.word?.example&&!hit.key.startsWith('mine-wb-')&&!items.some(([de])=>de===hit.word?.example))items.push([hit.word.example,hit.word.translation])
   const tokens=new Set([head,...(d?.p==='v'?d.f?.slice(0,2).flat()||[]:d?.p==='n'?[d.f?.[0]?.[1]||'']:[])].filter(Boolean).map(s=>s.toLowerCase()))
   const contains=(s:string)=>s.toLowerCase().split(/[^a-zäöüß-]+/).some(t=>tokens.has(t))
   for(const l of lessons)for(const [s,zh] of l.lines)if(contains(s)&&!items.some(v=>v[0]===s))items.push([s,zh])
   if(items.length<5)for(const w of words){
    if(contains(w.example)&&!items.some(v=>v[0]===w.example))items.push([w.example,w.translation])
-   if(items.length===8)break
+   if(items.length>=8)break
   }
   return items.sort((a,b)=>Number(recorded(b[0]))-Number(recorded(a[0])))
  },[head,hit.key,d])
@@ -172,6 +200,7 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
  return <div className="dictionaryInput" ref={parent}>
  <div className="queryLine"><Search size={21}/>
  <input ref={input} type="search" placeholder="输入德语、中文或变位形式" aria-label="德汉查词" maxLength={120} autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck="false" enterKeyHint="search" role="combobox" aria-expanded={open&&!!q} aria-controls={listid} aria-activedescendant={open&&at>=0?listid+at:undefined} value={q} onFocus={()=>{O(true);void loadIndex().catch(()=>{})}} onChange={e=>{Q(e.target.value);O(true)}} onKeyDown={onKey}/>
+ {!q&&<SpeechInput ctx={ctx} write={s=>{Q(s.replace(/[.?!]+$/,''));O(true);input.current?.focus()}}/>}
  {q&&<button className="queryClear" aria-label="清空" onClick={()=>{Q('');input.current?.focus()}}><X size={16}/></button>}
  <button aria-label="输入德语特殊字符" aria-pressed={keypad} title="德语字符" onClick={()=>K(!keypad)}><Keyboard size={21}/></button></div>
  {keypad&&<div className="umlautKeys">{Array.from('äöüßÄÖÜ').map(ch=><button key={ch} onClick={()=>{const field=input.current!,a=field.selectionStart??q.length,b=field.selectionEnd??a;Q(q.slice(0,a)+ch+q.slice(b));O(true);field.focus({preventScroll:true});requestAnimationFrame(()=>field.setSelectionRange(a+1,a+1))}}>{ch}</button>)}</div>}
