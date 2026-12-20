@@ -155,10 +155,11 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
  const input=useRef<HTMLInputElement>(null),parent=useRef<HTMLDivElement>(null)
  const data=useMemo(()=>findLex(q,more,ctx.p.custom),[q,more,loaded,ctx.p.custom])
  const at=Math.min(pos,data.length-1)
+ const enter=useRef('')
  const listid=quick?'quick-options':'lookup-options'
- function accept(h:Hit){K(false);O(false);Q('');P(0);input.current?.blur();pick(h)}
+ function accept(h:Hit){enter.current='';K(false);O(false);Q('');P(0);input.current?.blur();pick(h)}
  useEffect(()=>{
-  const outside=(event:Event)=>{if(!parent.current?.contains(event.target as Node)){O(false);K(false)}}
+  const outside=(event:Event)=>{if(!parent.current?.contains(event.target as Node)){enter.current='';O(false);K(false)}}
   const focus=(e:globalThis.KeyboardEvent)=>{
    if(!quick&&e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)&&!document.querySelector('dialog[open]')){
     e.preventDefault();e.stopImmediatePropagation();input.current?.focus();input.current?.select()
@@ -169,6 +170,7 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
  },[])
  useEffect(()=>{
   let current=true
+  if(enter.current!==q)enter.current=''
   M([]);P(0)
   if(!q.trim()){B(false);return}
   const immediate=findLex(q,[],ctx.p.custom)
@@ -179,6 +181,11 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
    if(!current)return
    const extra=forms.status==='fulfilled'?forms.value:[]
    L(entries.status==='fulfilled');E(entries.status==='rejected');M(extra);B(false)
+   if(enter.current===q){
+    enter.current=''
+    const top=findLex(q,extra,ctx.p.custom)[0]
+    if(top){accept(top);return}
+   }
    if(quick&&value===q&&!open){
     const opts=findLex(q,extra,ctx.p.custom)
     if(opts[0]&&(opts[0].score||0)>125)pick(opts[0])
@@ -189,7 +196,8 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
  },[q])
  function onKey(e:KeyboardEvent<HTMLInputElement>){
   if(e.nativeEvent.isComposing||e.keyCode===229)return
-  if(e.key==='Escape'&&(open||keypad)){e.preventDefault();e.stopPropagation();K(false);O(false);return}
+  if(e.key==='Escape'&&(open||keypad)){e.preventDefault();e.stopPropagation();enter.current='';K(false);O(false);return}
+  if(e.key==='Enter'&&busy&&q.trim()&&(!data.length||(data[0].score||0)<160)&&pos===0){e.preventDefault();enter.current=q;return}
   if(e.key==='Enter'&&data.length){e.preventDefault();accept(data[Math.max(0,at)]);return}
   if(data.length&&['ArrowUp','ArrowDown'].includes(e.key)){
    e.preventDefault();O(true)

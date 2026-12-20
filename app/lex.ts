@@ -72,7 +72,7 @@ export async function expandKey(key:string,custom:Word[]=[]):Promise<Hit|undefin
  if(row)return termToHit([row.w,row.p,row.d.join('，'),row.k])
 }
 export async function extendedForms(value:string){
- const q=clean(value)
+ const q=clean(strip(value.trim()))
  if(!/^[a-z. ’'-]{1,55}$/.test(q))return []
  const shard=await file<Record<string,string[]>>('f'+bucket(q))
  if(!Object.prototype.hasOwnProperty.call(shard,q))return []
@@ -83,8 +83,16 @@ let normalized:string[]|undefined
 export function findLex(query:string,extra:Hit[]=[],custom:Word[]=[]){
  const q=clean(strip(query.trim())),full=clean(query.trim()),cn=/[\u3400-\u9fff]/.test(q)
  if(!q)return []
+ const exact=strip(query.trim()).normalize('NFC').toLowerCase()
+ const written=(s:string)=>strip(s).normalize('NFC').toLowerCase().replaceAll('ä','ae').replaceAll('ü','ue').replaceAll('ö','oe').replaceAll('ß','ss')
+ const wanted=written(exact)
  const items=new Map<string,Hit>()
  function add(hit:Hit,score:number,via?:string){
+  if(!cn&&!via&&score>=160){
+   if(written(hit.w)!==wanted)score-=29
+   if(/的变位形式|的屈折形式|的复数形式|的单数形式/.test(hit.d))score-=27
+   if(strip(hit.w).toLowerCase()===exact)score+=2
+  }
   if(!items.has(hit.key)||(items.get(hit.key)?.score||0)<score)items.set(hit.key,{...hit,score,via})
  }
  const grade=(name:string,def:string)=>{
@@ -95,7 +103,7 @@ export function findLex(query:string,extra:Hit[]=[],custom:Word[]=[]){
   const s=grade(clean(strip(hit.w)),hit.d)
   if(s||clean(hit.w)===full)add(hit,(clean(hit.w)===full?168:s)+9)
  }
- if(!cn)for(const hit of [...reverse.get(q)||[],...extra])add(hit,hit.word?159:152,query.trim())
+ if(!cn)for(const hit of [...reverse.get(q)||[],...extra])add(hit,hit.word?160:154,query.trim())
  if(index){
   if(!cn&&!normalized)normalized=index.map(x=>clean(x[0]))
   const q0=strip(query.trim())
