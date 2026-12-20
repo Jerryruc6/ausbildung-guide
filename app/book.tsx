@@ -4,7 +4,7 @@ import {ArrowLeft,ArrowRight,Bookmark,Check,ChevronDown,ChevronLeft,ChevronRight
 import {strip,baseInfo,getLex,asHit,part,expandKey,loadIndex,clean,findLex,extendedForms,initialHit,toWord,type Lex,type Hit} from './lex'
 import {Flash,Field,Listen,Save,unique,type Context} from './ui'
 import {Stack} from './stack'
-import {recorded,SourceLine} from './voice-credits'
+import {recorded,SourceLine,speaker} from './voice-credits'
 import {ReadLine} from './read-line'
 import {lessons} from './dialogues'
 import {words,type Word} from './words'
@@ -81,14 +81,15 @@ function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
   
   for(const pair of examples[head]||[])if(!items.some(e=>e[0]===pair[0]))items.push(pair)
   if(hit.word?.example&&!hit.key.startsWith('mine-wb-')&&!items.some(([de])=>de===hit.word?.example))items.push([hit.word.example,hit.word.translation])
-  const contains=(s:string)=>s.toLowerCase().split(/[^a-zäöüß]+/).includes(head.toLowerCase())
+  const tokens=new Set([head,...(d?.p==='v'?d.f?.slice(0,2).flat()||[]:d?.p==='n'?[d.f?.[0]?.[1]||'']:[])].filter(Boolean).map(s=>s.toLowerCase()))
+  const contains=(s:string)=>s.toLowerCase().split(/[^a-zäöüß-]+/).some(t=>tokens.has(t))
   for(const l of lessons)for(const [s,zh] of l.lines)if(contains(s)&&!items.some(v=>v[0]===s))items.push([s,zh])
   if(items.length<5)for(const w of words){
    if(contains(w.example)&&!items.some(v=>v[0]===w.example))items.push([w.example,w.translation])
    if(items.length===8)break
   }
-  return items
- },[head,hit.key])
+  return items.sort((a,b)=>Number(recorded(b[0]))-Number(recorded(a[0])))
+ },[head,hit.key,d])
  const variants=d?formInfo(d):[]
  const source=encodeURIComponent(head)
  function save(){
@@ -112,7 +113,7 @@ function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
  </>}
  {(tab==='释义'||tab==='例句')&&!!lines.length&&<div className="exampleList">
  <div className="line"><h3>双语例句</h3>{tab==='释义'&&lines.length>3&&<button className="minor" onClick={()=>T('例句')}>全部 {lines.length} 句</button>}</div>
- {lines.slice(0,tab==='释义'?3:lines.length).map(([de,zh])=><div className="exampleLine" key={de}><div><ReadLine ctx={ctx} text={de} mark={head}/><p>{zh}{recorded(de)&&<small className="originalTag">真人</small>}</p></div><PlayWord text={de} ctx={ctx} label={'朗读例句 '+de}/></div>)}</div>}
+ {lines.slice(0,tab==='释义'?3:lines.length).map(([de,zh])=><div className="exampleLine" key={de}><div><ReadLine ctx={ctx} text={de} mark={head}/><p>{zh}{recorded(de)&&<button className="originalTag" title="打开原声跟读" onClick={()=>{const l=lessons.find(x=>x.lines.some(r=>r[0]===de));if(l)ctx.go('listen/'+l.id+'/'+l.lines.findIndex(r=>r[0]===de))}}>原声跟读</button>}</p></div><PlayWord text={de} ctx={ctx} label={'朗读例句 '+de}/></div>)}</div>}
  {(tab==='词形'||tab==='动词变位')&&d&&<Grammar row={d} ctx={ctx}/>}
  {tab==='笔记'&&<div className="notePad"><textarea rows={5} maxLength={700} placeholder="写下搭配、易错点，或者自己造个句子…" aria-label="单词笔记" value={note} onChange={e=>N(e.target.value)}/><div className="line"><small>{note.length} / 700</small>
  <button className="primary" disabled={note===(ctx.p.notes?.[hit.key]||'')} onClick={()=>{const notes={...ctx.p.notes};if(note.trim())notes[hit.key]=note.trim();else delete notes[hit.key];ctx.save({notes});ctx.notify('笔记已保存')}}>保存笔记</button></div></div>}
@@ -194,6 +195,9 @@ function StudyAudio({ctx}:{ctx:Context}){
   P(true)
   player.current=playGerman(de,1,()=>P(false),m=>{P(false);ctx.notify(m)},0,()=>P(false))
  }
+ const pool=lessons.filter(l=>l.kind==='真人原声').flatMap(l=>l.lines.map(([de,zh],n)=>({de,zh,n,id:l.id})))
+ const day=new Date(ctx.now),daily=pool[Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/86400000)%pool.length]
+ const [show,V]=useState(false)
  return <section className="studyAudio">
  <div className="miniHead"><h2>{ctx.p.lastLesson?'继续听力':'今日听力'}</h2><button className="quietText" onClick={()=>ctx.go('listen/'+lesson.id)}>进入练习</button></div>
  <div className="audioPost">
@@ -202,6 +206,9 @@ function StudyAudio({ctx}:{ctx:Context}){
  <button className="audioPlay" onClick={toggle} aria-label={playing?'停止听力预览':'播放听力预览'}>{playing?<Pause size={19} fill="currentColor"/>:<Play size={19} fill="currentColor"/>}</button>
  <div aria-hidden="true" className={'audioProgress'+(playing?' active':'')}>{waveData(de).points.filter((_,n)=>n%2===0).map((v,n)=><i key={n} style={{height:Math.max(3,v*.22),animationDelay:-.1*(n%9)+'s'}}/>)}</div>
  </div>
+ {daily&&<div className="dailyNative"><div className="line"><b>每日一句</b><PlayWord label="播放每日原声" text={daily.de} ctx={ctx}/></div>
+ <ReadLine text={daily.de} ctx={ctx}/>{show&&<p>{daily.zh}</p>}<div className="line"><button className="quietText" onClick={()=>V(!show)}>{show?'隐藏中文':'看中文'}</button><button className="quietText" onClick={()=>ctx.go('listen/'+daily.id+'/'+daily.n)}>原声跟读</button></div>
+ <details><summary>{speaker(daily.de)} · 来源</summary><SourceLine text={daily.de}/></details></div>}
  </section>
 }
 export function WordDesk({ctx}:{ctx:Context}){

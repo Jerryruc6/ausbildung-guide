@@ -75,6 +75,7 @@ export function playGerman(text:string,rate=1,ended=()=>{},error:(msg:string)=>v
  if(!src){tts();return controls}
  if(!player)player=new Audio()
  const audio=player
+ audio.preservesPitch=true
  audio.onended=done
  audio.onerror=tts
  audio.onloadedmetadata=()=>{if(valid()){audio.playbackRate=rate;if(position)seek(position)}}

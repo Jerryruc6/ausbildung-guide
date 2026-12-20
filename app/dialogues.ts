@@ -266,6 +266,310 @@ export const lessons=[
   ]
  },
  {
+  "id": "bus-live",
+  "title": "公交出行",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "第二句里的人准备怎么出行？",
+  "options": [
+   "搭公交车",
+   "坐火车",
+   "开车"
+  ],
+  "lines": [
+   [
+    "Nimm einen Bus.",
+    "坐公交车吧。"
+   ],
+   [
+    "Ich nehme den Bus.",
+    "我坐公交车。"
+   ],
+   [
+    "Er kam mit dem Bus.",
+    "他是坐公交来的。"
+   ],
+   [
+    "Da fährt unser Bus.",
+    "我们的公交车开走了。"
+   ],
+   [
+    "Ich reise oft.",
+    "我经常旅行。"
+   ],
+   [
+    "Ich reise heute ab.",
+    "我今天出发。"
+   ]
+  ]
+ },
+ {
+  "id": "watch-live",
+  "title": "迟到与时间",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "第一句里，钟怎么了？",
+  "options": [
+   "走得不准",
+   "掉在地上了",
+   "停在八点"
+  ],
+  "lines": [
+   [
+    "Die Uhr geht falsch.",
+    "这钟走得不准。"
+   ],
+   [
+    "Ich komme zu spät.",
+    "我要迟到了。"
+   ],
+   [
+    "Du kommst zu spät.",
+    "你要迟到了。"
+   ],
+   [
+    "Ich habe noch Zeit.",
+    "我还有时间。"
+   ],
+   [
+    "Die Zeit ist um.",
+    "时间到了。"
+   ],
+   [
+    "Zeit ist Geld.",
+    "时间就是金钱。"
+   ]
+  ]
+ },
+ {
+  "id": "help-live",
+  "title": "向人求助",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "第二句在向谁求助？",
+  "options": [
+   "你",
+   "你们",
+   "他们"
+  ],
+  "lines": [
+   [
+    "Kann ich helfen?",
+    "我能帮忙吗？"
+   ],
+   [
+    "Kannst du helfen?",
+    "你能帮忙吗？"
+   ],
+   [
+    "Können wir helfen?",
+    "我们能帮忙吗？"
+   ],
+   [
+    "Wir helfen gerne.",
+    "我们很乐意帮忙。"
+   ],
+   [
+    "Wir wollen helfen.",
+    "我们想帮忙。"
+   ],
+   [
+    "Sie werden helfen.",
+    "他们会帮忙的。"
+   ]
+  ]
+ },
+ {
+  "id": "drink-live",
+  "title": "喝点什么",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "最后一句里汤姆喝了什么？",
+  "options": [
+   "牛奶",
+   "水",
+   "咖啡"
+  ],
+  "lines": [
+   [
+    "Mögen Sie Kaffee?",
+    "您喜欢咖啡吗？"
+   ],
+   [
+    "Einen Kaffee bitte!",
+    "请来一杯咖啡！"
+   ],
+   [
+    "Sie liebt Kaffee.",
+    "她爱喝咖啡。"
+   ],
+   [
+    "Ich brauche Wasser.",
+    "我需要水。"
+   ],
+   [
+    "Tom trinkt Wasser.",
+    "汤姆在喝水。"
+   ],
+   [
+    "Tom trank Milch.",
+    "汤姆喝了牛奶。"
+   ]
+  ]
+ },
+ {
+  "id": "meal-live",
+  "title": "一起吃饭",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "第四句中的饭菜怎么样？",
+  "options": [
+   "凉了",
+   "太咸了",
+   "特别好吃"
+  ],
+  "lines": [
+   [
+    "Wo willst du essen?",
+    "你想去哪儿吃？"
+   ],
+   [
+    "Essen wir etwas!",
+    "我们吃点东西吧！"
+   ],
+   [
+    "Ich hatte Hunger.",
+    "我当时饿了。"
+   ],
+   [
+    "Das Essen ist kalt.",
+    "饭菜凉了。"
+   ],
+   [
+    "Ich esse kein Brot.",
+    "我不吃面包。"
+   ],
+   [
+    "Sie essen Äpfel.",
+    "他们在吃苹果。"
+   ]
+  ]
+ },
+ {
+  "id": "work-live",
+  "title": "听懂工作时态",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "哪句明确用了将来时？",
+  "options": [
+   "Tom wird arbeiten.",
+   "Tom arbeitet.",
+   "Tom hat gearbeitet."
+  ],
+  "lines": [
+   [
+    "Arbeitest du hier?",
+    "你在这儿工作吗？"
+   ],
+   [
+    "Ich arbeite hier.",
+    "我在这儿工作。"
+   ],
+   [
+    "Tom arbeitet.",
+    "汤姆在工作。"
+   ],
+   [
+    "Tom hat gearbeitet.",
+    "汤姆工作过了。"
+   ],
+   [
+    "Tom wird arbeiten.",
+    "汤姆将要工作。"
+   ],
+   [
+    "Ich arbeite daran.",
+    "我正在处理这件事。"
+   ]
+  ]
+ },
+ {
+  "id": "tomorrow-live",
+  "title": "约在明天",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "第四句约对方什么时候再来？",
+  "options": [
+   "明天",
+   "下周",
+   "今天下午"
+  ],
+  "lines": [
+   [
+    "Was ist mit morgen?",
+    "明天怎么样？"
+   ],
+   [
+    "Ich komme morgen.",
+    "我明天来。"
+   ],
+   [
+    "Er kommt morgen.",
+    "他明天来。"
+   ],
+   [
+    "Komm morgen wieder!",
+    "明天再来吧！"
+   ],
+   [
+    "Erledige es morgen!",
+    "明天把它办好！"
+   ],
+   [
+    "Bis später, Leute!",
+    "各位，回头见！"
+   ]
+  ]
+ },
+ {
+  "id": "money-live",
+  "title": "现金与付款",
+  "level": "A1",
+  "kind": "真人原声",
+  "quiz": "第三句想要什么？",
+  "options": [
+   "现金",
+   "银行卡",
+   "收据"
+  ],
+  "lines": [
+   [
+    "Wo ist mein Geld?",
+    "我的钱在哪儿？"
+   ],
+   [
+    "Ich habe etwas Geld.",
+    "我有一点钱。"
+   ],
+   [
+    "Ich will Bargeld.",
+    "我想要现金。"
+   ],
+   [
+    "Tom hatte kein Geld.",
+    "汤姆当时没钱。"
+   ],
+   [
+    "Tom hat viel Geld.",
+    "汤姆有很多钱。"
+   ],
+   [
+    "Versteck das Geld!",
+    "把钱藏起来！"
+   ]
+  ]
+ },
+ {
   "id": "cafe",
   "level": "A1",
   "title": "在咖啡店点单",
