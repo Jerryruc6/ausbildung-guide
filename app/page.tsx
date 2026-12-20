@@ -16,6 +16,7 @@ import {Tracker,ApplicationForm,Compare,active} from './tracker'
 import {Home,Tools} from './site'
 import {Workspace} from './workspace'
 import {WordDesk,Notebook,PopWord} from './book'
+import {Reader} from './reader'
 import {Stack} from './stack'
 import {Me,useProfile,Privacy} from './account'
 import {visas,checklist} from './visas'
@@ -139,7 +140,7 @@ export default function App(){
  }}
  function close(){searchMemory.current=null;if(document.querySelector('[data-rescue]')){location.reload();return}D([]);if(section==='view')history.replaceState(null,'','#'+page)}
  return <><Workspace ctx={ctx} page={page} member={member} account={account}>
- <main tabIndex={-1} id="content" key={route} className={page==='discover'?'home':!n?'deskHome':'wrap inside'}>{n===0?<WordDesk ctx={ctx}/>:page==='notebook'?<Notebook ctx={ctx}/>:page==='discover'?<Home ctx={ctx}/>:n===1?<Learn ctx={ctx} scenes={scenes}/>:n===5?<Tools ctx={ctx}/>:n===6?<VisaCenter ctx={ctx}/>:n===7?<Studio ctx={ctx}/>:n===8?<Exam ctx={ctx}/>:<Directory kind={n} ctx={ctx} feeds={feeds} refreshButton={refreshButton} guides={allGuides}/>}</main>
+ <main tabIndex={-1} id="content" key={route} className={page==='discover'?'home':!n?'deskHome':'wrap inside'}>{n===0?<WordDesk ctx={ctx}/>:page==='reader'?<Reader ctx={ctx}/>:page==='notebook'?<Notebook ctx={ctx}/>:page==='discover'?<Home ctx={ctx}/>:n===1?<Learn ctx={ctx} scenes={scenes}/>:n===5?<Tools ctx={ctx}/>:n===6?<VisaCenter ctx={ctx}/>:n===7?<Studio ctx={ctx}/>:n===8?<Exam ctx={ctx}/>:<Directory kind={n} ctx={ctx} feeds={feeds} refreshButton={refreshButton} guides={allGuides}/>}</main>
  </Workspace>
  {modal&&<Modal key={current?.id||String(modal)} title={current?label(current):modalTitles[key]} close={close} wide={key==='compare'} back={dialogs.length>1?()=>D(x=>x.slice(0,-1)):undefined}>{content()}<div role="status" className={'toast '+(toast?'visible':'')}>{toast}</div></Modal>}
  {!modal&&<div role="status" className={'toast '+(toast?'visible':'')}>{toast}</div>}</>

@@ -15,6 +15,7 @@ type Indexed=Row&{head:string,terms:string,body:string}
 export type FinderState={q:string,scope:Scope,at:number,top:number}
 const popular=['Anmeldung','留学签证','方便面','APS','B2','租房','慕尼黑','护理']
 const shortcuts:[Scope,string,string,string,string?][]=[
+ ['听力','双语精读','真人例句连播、逐词查阅，导入自己的文章','reader','德语阅读 翻译 文档 高亮 原声 连播 摄像头'],
  ['词句','德汉词典','查询原形、词性、变位和双语例句','home','汉德翻译 查词 单词 翻译 字典'],
  ['词句','生词本','复习、导入与导出词句，查看学习笔记','notebook','记单词 导入'],
  ['听力','场景练习','从车站、校园或咖啡店开始','discover','场景 3D'],

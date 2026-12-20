@@ -9,7 +9,8 @@ const links=[
  ['生词本','notebook',BookMarked],
  ['单词复习','learn',Layers3],
  ['听力跟读','listen',AudioLines],
- ['歌德备考','exam',NotebookPen],
+ ['双语精读','reader',NotebookPen],
+ ['歌德备考','exam',ClipboardCheck],
  ['生活指南','life',House],
  ['签证入境','visa',ClipboardCheck],
  ['大学留学','study',GraduationCap],
@@ -17,7 +18,7 @@ const links=[
  ['实用工具','tools',WalletCards],
  ['场景练习','discover',Compass]
 ] as const
-const bottom=[links[0],links[2],links[3],links[5]]
+const bottom=[links[0],links[2],links[3],links[6]]
 export function Workspace({ctx,page,member,account,children}:{ctx:Context,page:string,member:string,account:string,children:ReactNode}){
  const [rail,compact]=useState(false),[menu,M]=useState(false)
  const panel=useRef<HTMLDialogElement>(null)
@@ -48,7 +49,7 @@ export function Workspace({ctx,page,member,account,children}:{ctx:Context,page:s
  <button className="wholeSearch" title="全站搜索" aria-label="全站搜索" aria-keyshortcuts="Control+K Meta+K" onClick={()=>navigate('@search')}><Search size={18}/><span>全站搜索</span><kbd>Ctrl K</kbd></button>
  <div className="railNav" role="navigation" aria-label="主导航">
  {links.map(([label,to,Icon],i)=><div key={to}>
- {(i===0||i===5)&&<div className="railGroup">{i===0?'德语学习':'在德国'}</div>}
+ {(i===0||i===6)&&<div className="railGroup">{i===0?'德语学习':'在德国'}</div>}
  <a href={'#'+to} title={label} aria-label={label} aria-current={page===to?'page':undefined} onClick={e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate(to)}}>
  <Icon size={19}/><span>{label}</span>{to==='notebook'&&total>0&&<small>{total}</small>}
  </a></div>)}
