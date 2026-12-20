@@ -7,6 +7,13 @@ export function waveData(text:string){
  const [ms=0,...points]=(peaks as Record<string,number[]>)[track(text)]||[]
  return {duration:ms/1000,points}
 }
+export function preference(){
+ try{return localStorage.getItem('de-voice')||''}catch{return ''}
+}
+export function availableVoices(){
+ if(typeof speechSynthesis==='undefined')return []
+ return speechSynthesis.getVoices().filter(v=>/^de(?:[-_]|$)/i.test(v.lang))
+}
 let player:HTMLAudioElement|undefined
 let serial=0
 let interrupted:(()=>void)|undefined
@@ -26,6 +33,8 @@ export type VoiceControls={
 export function playGerman(text:string,rate=1,ended=()=>{},error:(msg:string)=>void=()=>{},offset=0,onInterrupt?:()=>void):VoiceControls{
  stopVoice()
  const run=serial,valid=()=>run===serial
+ const selected=preference()
+ const preferred=selected&&!waveData(text).duration?availableVoices().find(v=>v.voiceURI===selected):undefined
  interrupted=onInterrupt
  let fallback=false,position=offset,paused=false
  const done=()=>{if(!valid())return;interrupted=undefined;currentSpeech=undefined;ended()}
@@ -39,9 +48,10 @@ export function playGerman(text:string,rate=1,ended=()=>{},error:(msg:string)=>v
    const u=new SpeechSynthesisUtterance(text)
    currentSpeech=u
    u.lang='de-DE';u.rate=.92*rate
-   const available=speechSynthesis.getVoices()
-   const voice=available.find(v=>v.lang.startsWith('de')&&v.localService)||available.find(v=>v.lang.startsWith('de'))
-   if(voice)u.voice=voice
+   const available=availableVoices()
+   const voice=preferred||available.find(v=>v.localService&&v.lang==='de-DE')||available.find(v=>v.localService)||available[0]
+   if(voice){u.voice=voice;u.lang=voice.lang}
+   else if(speechSynthesis.getVoices().length)return fail('设备上没有德语声音，请安装德语语音包。')
    u.onend=done
    u.onerror=()=>fail('朗读不可用，请核对设备的德语语音包。')
    speechSynthesis.speak(u)
@@ -72,7 +82,7 @@ export function playGerman(text:string,rate=1,ended=()=>{},error:(msg:string)=>v
   stop(){if(valid()){interrupted=undefined;stopVoice()}}
  }
  const src=track(text)
- if(!src){tts();return controls}
+ if(!src||preferred){tts();return controls}
  if(!player)player=new Audio()
  const audio=player
  audio.preservesPitch=true

@@ -144,8 +144,12 @@ function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
  {lines.slice(0,tab==='释义'?3:lines.length).map(([de,zh])=><div className="exampleLine" key={de}><div><ReadLine ctx={ctx} text={de} mark={head}/><p>{zh}{recorded(de)&&<button className="originalTag" title="打开原声跟读" onClick={()=>{const l=lessons.find(x=>x.lines.some(r=>r[0]===de));if(l)ctx.go('listen/'+l.id+'/'+l.lines.findIndex(r=>r[0]===de))}}>原声跟读</button>}</p></div><PlayWord text={de} ctx={ctx} label={'朗读例句 '+de}/></div>)}</div>}
  {(tab==='词形'||tab==='动词变位')&&d&&<Grammar row={d} ctx={ctx}/>}
  {tab==='笔记'&&<div className="notePad"><textarea rows={5} maxLength={700} placeholder="写下搭配、易错点，或者自己造个句子…" aria-label="单词笔记" value={note} onChange={e=>N(e.target.value)}/><div className="line"><small>{note.length} / 700</small>
- <button className="primary" disabled={note===(ctx.p.notes?.[hit.key]||'')} onClick={()=>{const notes={...ctx.p.notes};if(note.trim())notes[hit.key]=note.trim();else delete notes[hit.key];ctx.save({notes});ctx.notify('笔记已保存')}}>保存笔记</button></div></div>}
+ <button className="primary" disabled={note===(ctx.p.notes?.[hit.key]||'')} onClick={()=>{const notes={...ctx.p.notes};if(note.trim())notes[hit.key]=note.trim();else delete notes[hit.key];if(note.trim()&&w.id.startsWith('mine-wb-')&&!ctx.p.custom.some(v=>v.id===w.id)){
+ if(ctx.p.custom.length>=500)return ctx.notify('自建词库已满，请先整理已有单词。')
+ ctx.save({notes,custom:[w,...ctx.p.custom]})
+ }else ctx.save({notes});ctx.notify('笔记已保存')}}>保存笔记</button></div></div>}
  </div>
+ <div className="entryLinks"><button onClick={()=>ctx.open('settings')}><Volume2 size={14}/>发音设置</button><a target="_blank" rel="noreferrer" href={'https://de.wiktionary.org/wiki/'+source}>德德释义 ↗</a><a target="_blank" rel="noreferrer" href={'https://en.wiktionary.org/wiki/'+source+'#German'}>德英释义 ↗</a></div>
  <details className="wordCredit"><summary>词条来源与授权</summary><p>德途学习词库与<a target="_blank" rel="noreferrer" href={'https://zh.wiktionary.org/wiki/'+source}>中文维基词典</a>、<a target="_blank" rel="noreferrer" href={'https://de.wiktionary.org/wiki/'+source}>德语维基词典</a>贡献者。经 <a href="https://kaikki.org/" target="_blank" rel="noreferrer">Kaikki</a> 提取，简体化并整理词形，派生数据依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> 共享。</p>{lines.filter(([de])=>recorded(de)).map(([de])=><div key={de}>{de} <SourceLine text={de}/></div>)}</details>
  </article>
 }

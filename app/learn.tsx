@@ -1,5 +1,6 @@
 'use client'
-import {useState} from 'react'
+import {availableVoices,preference,playGerman,stopVoice} from './audio'
+import {useState,useEffect} from 'react'
 import {AudioLines,CalendarDays,Check,CircleCheck,Headphones,Layers,Mic,Plus,RotateCcw,Settings2,Square,Volume2} from 'lucide-react'
 import {Recorder} from './studio'
 import {download} from './tracker'
@@ -19,11 +20,33 @@ export function Plan({ctx,target}:{ctx:Context,target?:number}){
  <p className="muted">取歌德学院各等级累计教学小时区间的中点，按起点与目标的差值除以每周小时数。个人练习效果和考试安排会影响实际进度。</p><External href="https://www.goethe.de/ins/be/en/m/spr/kur/ogf.html">歌德学院学时参考</External>
  <button className="primary" onClick={()=>{save({level:a,target:b,hours:+h});ctx.open(null);ctx.notify('已更新学习计划')}}>保存学习计划</button></>:<p>每周学习时长请填写 1 到 100 小时。</p>}</div>
 }
+function Pronunciation({ctx}:{ctx:Context}){
+ const [list,L]=useState<SpeechSynthesisVoice[]>([]),[current,S]=useState('')
+ useEffect(()=>{
+  const update=()=>L(availableVoices())
+  update();S(preference())
+  if(typeof speechSynthesis==='undefined')return
+  speechSynthesis.addEventListener?.('voiceschanged',update)
+  return()=>{speechSynthesis.removeEventListener?.('voiceschanged',update);stopVoice()}
+ },[])
+ function change(id:string){
+  stopVoice()
+  try{if(id)localStorage.setItem('de-voice',id);else localStorage.removeItem('de-voice');S(id)}
+  catch{ctx.notify('浏览器没有允许保存本机偏好。')}
+ }
+ return <div className="chooseVoice"><label>单词与例句发音
+ <select aria-label="德语朗读声音" value={current} onChange={e=>change(e.target.value)}>
+ <option value="">默认示范</option>
+ {list.map((v,i)=><option key={i} value={v.voiceURI}>{v.name} · {v.lang} · {v.localService?'本机':'在线'}</option>)}
+ </select></label>
+ <div className="line"><button className="minor" onClick={()=>playGerman('der Bahnhof',1,undefined,ctx.notify)}><Volume2 size={16}/>试听单词</button><button className="minor" onClick={()=>playGerman('Wo ist der nächste Bahnhof?',1,undefined,ctx.notify)}><Volume2 size={16}/>试听例句</button></div>
+ <small>{list.length?'设置只保存在此浏览器。在线声音可能将朗读文字发给系统语音服务。':'当前未检测到可选德语声音，可在系统中安装德语语音包。'}真人原声和带波形的听力课程保留原音。</small></div>
+}
 export function Settings({ctx}:{ctx:Context}){
  const {p,save}=ctx
  return <div className="form"><label>复习词组<Select value={p.topic} label="复习词组" options={unique(['全部主题','收藏单词',...ctx.deck.map(x=>x.topic),...ctx.deck.map(x=>x.level)])} change={t=>save({topic:t,studyLevel:''})}/></label>
  <label>每日新词上限<Select value={String(p.limit)} label="每日新词上限" options={['5','10','15','20','30','50','100']} change={n=>save({limit:Number(n)})}/></label>
- <p className="muted">先复习到期卡片，再学习所选词组的新词。空格键翻面，数字键 1 至 4 评定记忆程度。</p><button className="primary" onClick={()=>ctx.open(null)}>完成</button></div>
+ <Pronunciation ctx={ctx}/><p className="muted">先复习到期卡片，再学习所选词组的新词。空格键翻面，数字键 1 至 4 评定记忆程度。</p><button className="primary" onClick={()=>ctx.open(null)}>完成</button></div>
 }
 export function AddWords({ctx}:{ctx:Context}){
  const [raw,R]=useState(''),[level,L]=useState('A1')
