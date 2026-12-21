@@ -1,7 +1,7 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {ClipboardCheck} from 'lucide-react'
-import {initial,Avatar,type Profile,type Context,unique} from './ui'
+import {direct,initial,Avatar,type Profile,type Context,unique} from './ui'
 import {levels,stamp} from './logic'
 import {download} from './tracker'
 import {MemberForm,SignOut} from './member-form'
@@ -17,7 +17,7 @@ export function useProfile(){
  if(busy||document.querySelector('[data-rescue]'))return
  busy=true
  try{
- const r=await fetch('/api/profile',{cache:'no-store'})
+ const r=direct()?new Response(null,{status:401}):await fetch('/api/profile',{cache:'no-store'})
  if(!mounted)return
  const value=r.status===401?{key:'guest',member:'',profile:null}:r.ok?await r.json() as {key:string,member?:string,profile:Profile|null}:null
  if(!mounted)return
@@ -92,7 +92,7 @@ export function Me({ctx,sync,account,member}:{ctx:Context,sync:string,account:st
  const {p,open}=ctx,guest=account==='guest'
  const [name,N]=useState(p.name),[clear,C]=useState(false)
  return <div className="form"><div className="employer"><Avatar/><div><h3>Hallo, {p.name||member||'朋友'}!</h3><small role="status">{member&&member+' · '}{sync}</small></div></div>
- {!member&&<MemberForm ctx={ctx} guest={guest} loading={!account&&sync.includes('正在读取')}/>}{member&&<SignOut/>}
+ {direct()&&<div className="note"><b>微信直达版</b><p>当前记录仅保存在这个标签页，关闭后可能丢失。主站支持账号同步，访客练习不会自动转入主站。</p><a className="minor" href="https://jojo666.cc.cd/">前往主站登录或注册</a></div>}{!direct()&&!member&&<MemberForm ctx={ctx} guest={guest} loading={!account&&sync.includes('正在读取')}/>}{member&&<SignOut/>}
  <div className="profileStats">{[[Object.keys(p.history).length,'已学卡片'],[p.saved.length,'已收藏'],[p.checked.length,'已办步骤']].map(([n,s])=><div key={s}><b>{n}</b><small>{s}</small></div>)}</div>
  <div><button className="task" onClick={()=>open('plan')}>德语目标 <span>{levels[p.level]} 至 {levels[p.target]} · 每周 {p.hours} 小时</span></button>
  <button className="task" onClick={()=>open('settings')}>学习设置 <span>每日 {p.limit} 个新词</span></button>

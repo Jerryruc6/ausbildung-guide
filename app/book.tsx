@@ -164,7 +164,7 @@ function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
  const {lines,voices}=useMemo(()=>{
   const items:[string,string][]=[]
   
-  for(const pair of Object.hasOwn(examples,head)?examples[head]:[])if(!items.some(e=>e[0]===pair[0]))items.push(pair)
+  for(const pair of Object.prototype.hasOwnProperty.call(examples,head)?examples[head]:[])if(!items.some(e=>e[0]===pair[0]))items.push(pair)
   if(hit.word?.example&&!hit.key.startsWith('mine-wb-')&&!items.some(([de])=>de===hit.word?.example))items.push([hit.word.example,hit.word.translation])
   const tokens=new Set([head,...(d?.p==='v'?d.f?.slice(0,2).flat()||[]:d?.p==='n'?[d.f?.[0]?.[1]||'']:[])].filter(Boolean).map(s=>s.toLowerCase()))
   const contains=(s:string)=>s.toLowerCase().split(/[^a-zäöüß-]+/).some(t=>tokens.has(t))

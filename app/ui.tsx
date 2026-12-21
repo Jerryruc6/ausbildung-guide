@@ -10,6 +10,17 @@ import {type Guide} from './life'
 import {type Word} from './words'
 import {type Review,schedule,stamp,levels} from './logic'
 
+export const direct=()=>typeof document!=='undefined'&&!!document.querySelector('meta[name="deutschweg-direct"]')
+export function setDialog(dialog:HTMLDialogElement,on:boolean){
+ if(on){
+  if(dialog.open)return
+  if(typeof dialog.showModal==='function')dialog.showModal()
+  else dialog.setAttribute('open','')
+ }else if(dialog.open||dialog.hasAttribute('open')){
+  if(typeof dialog.close==='function')dialog.close()
+  else dialog.removeAttribute('open')
+ }
+}
 export type Opportunity=Job|Uni
 export type Application={item:Opportunity,stage:string,date:string,next:string,notes:string,done:number[]}
 export type Profile={
@@ -29,10 +40,10 @@ export function Mark(){return <svg width="29" height="29" viewBox="0 0 32 32" ar
 export function Avatar(){return <span className="avatar"><UserRound size={27}/></span>}
 export function Modal({close,children,title,back,wide=false}:{close:()=>void,children:ReactNode,title:string,back?:()=>void,wide?:boolean}){
  const ref=useRef<HTMLDialogElement>(null)
- useEffect(()=>{const node=ref.current!;node.showModal();document.body.style.overflow='hidden'
+ useEffect(()=>{const node=ref.current!;setDialog(node,true);document.body.style.overflow='hidden'
  const search=node.querySelector<HTMLInputElement>('input[autofocus],.search input[type=search]')
  if(title==='全站搜索')search?.focus()
- return()=>{node.close();document.body.style.overflow=''}},[title])
+ return()=>{setDialog(node,false);document.body.style.overflow=''}},[title])
  return <dialog ref={ref} className={wide?'wide':''} aria-label={title} onCancel={e=>{e.preventDefault();if(!ref.current?.querySelector('[data-rescue]'))close()}} onClick={e=>{if(e.target===e.currentTarget&&!ref.current?.querySelector('[data-rescue]'))close()}}><div className="modalbody"><div className="modaltop">{back&&<button className="minor return" onClick={back}>返回</button>}<h2>{title}</h2><button className="square close" onClick={close} aria-label="关闭"><X size={19}/></button></div>{children}</div></dialog>
 }
 export function Listen({text,ctx,slow=false}:{text:string,ctx:Context,slow?:boolean}){

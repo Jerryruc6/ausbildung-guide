@@ -1,7 +1,7 @@
 'use client'
 import {useState,useEffect,useRef,type ReactNode} from 'react'
 import {BookOpenText,Bookmark,BookMarked,Layers3,AudioLines,NotebookPen,ClipboardCheck,Home,GraduationCap,BriefcaseBusiness,WalletCards,Compass,PanelLeft,Menu,X,UserRound,SlidersHorizontal,Search,ChevronRight,Ellipsis,House,MapPinned} from 'lucide-react'
-import {type Context,Mark} from './ui'
+import {direct,setDialog,type Context,Mark} from './ui'
 import {jump} from './site'
 
 const links=[
@@ -22,7 +22,7 @@ const bottom=[links[0],links[2],links[3],links[6]]
 export function Workspace({ctx,page,member,account,children}:{ctx:Context,page:string,member:string,account:string,children:ReactNode}){
  const [rail,compact]=useState(false),[menu,M]=useState(false)
  const panel=useRef<HTMLDialogElement>(null)
- const signed=!!account&&account!=='guest',user=signed?(ctx.p.name||member||'我的德途'):'登录或注册'
+ const signed=!!account&&account!=='guest',user=signed?(ctx.p.name||member||'我的德途'):direct()?'访客记录':'登录或注册'
  const total=ctx.deck.filter(v=>ctx.p.saved.includes(v.id)).length
  function navigate(to:string){M(false);jump(ctx,to)}
  useEffect(()=>{
@@ -34,10 +34,10 @@ export function Workspace({ctx,page,member,account,children}:{ctx:Context,page:s
  useEffect(()=>{
   const node=panel.current
   if(!node)return
-  if(menu&&!node.open)node.showModal()
-  if(!menu&&node.open)node.close()
+  setDialog(node,menu)
   const m=matchMedia('(min-width:781px)')
   const handle=()=>{if(m.matches)M(false)}
+  if(!m.addEventListener){m.addListener(handle);return()=>m.removeListener(handle)}
   m.addEventListener('change',handle)
   return()=>m.removeEventListener('change',handle)
  },[menu])
@@ -58,13 +58,13 @@ export function Workspace({ctx,page,member,account,children}:{ctx:Context,page:s
  <div className="railTail">
  <button className="railLink" aria-label="全部收藏" title="全部收藏" onClick={()=>navigate('@saved')}><Bookmark size={18}/><span>全部收藏</span></button>
  <button className="railLink" aria-label="学习设置" title="学习设置" onClick={()=>navigate('@settings')}><SlidersHorizontal size={18}/><span>学习设置</span></button>
- <button className="railUser" aria-label={signed?'个人中心':'登录或注册'} title={user} onClick={()=>navigate('@profile')}><i>{signed?user.slice(0,1).toUpperCase():<UserRound size={18}/>}</i><span>{user}</span><ChevronRight size={15}/></button>
+ <button className="railUser" aria-label={signed?'个人中心':direct()?'访客记录':'登录或注册'} title={user} onClick={()=>navigate('@profile')}><i>{signed?user.slice(0,1).toUpperCase():<UserRound size={18}/>}</i><span>{user}</span><ChevronRight size={15}/></button>
  </div></>
  return <div className={'workspace'+(rail?' folded':'')+(page==='home'?' isDesk':'')}>
  <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus()}}>跳到主要内容</a>
  <aside className="leftRail">{side(false)}</aside>
  <div className="mobileTop"><button aria-label="打开菜单" onClick={()=>M(true)}><Menu size={22}/></button><button aria-label="德途词典首页" onClick={()=>navigate('home')}><Mark/><b>德途</b></button><div/>
- <button aria-label="全站搜索" onClick={()=>navigate('@search')}><Search size={21}/></button><button aria-label={signed?'个人中心':'登录或注册'} onClick={()=>navigate('@profile')}><UserRound size={21}/></button></div>
+ <button aria-label="全站搜索" onClick={()=>navigate('@search')}><Search size={21}/></button><button aria-label={signed?'个人中心':direct()?'访客记录':'登录或注册'} onClick={()=>navigate('@profile')}><UserRound size={21}/></button></div>
  <dialog aria-label="站点菜单" ref={panel} className="mobileDrawer" onClick={e=>{if(e.target===e.currentTarget)M(false)}} onCancel={()=>M(false)}><div>{side(true)}</div></dialog>
  <div className="workArea">{children}</div>
  <div className="bottomTabs" role="navigation" aria-label="常用功能">{bottom.map(([label,to,Icon],i)=><button key={to} aria-label={label} aria-current={page===to?'page':undefined} onClick={()=>navigate(to)}><Icon size={21}/><span>{['词典','复习','听力','生活'][i]}</span></button>)}

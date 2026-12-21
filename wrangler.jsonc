@@ -6,6 +6,13 @@
   },
   "assets": {
     "directory": "./dist",
-    "html_handling": "none"
-  }
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "wx.jojo666.cc.cd",
+      "custom_domain": true
+    }
+  ]
 }

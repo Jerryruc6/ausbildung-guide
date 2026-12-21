@@ -11,7 +11,7 @@ import {type Feed} from './sources'
 import {Journey} from './journey'
 import {Learn,Settings,AddWords,Plan,Placement} from './learn'
 import {Budget,CalculatorForm,Detail,Directory,FeedStatus,Links} from './directory'
-import {type Context,type Entity,type Opportunity,Field,label,matches,Modal,names,paths,Results} from './ui'
+import {direct,type Context,type Entity,type Opportunity,Field,label,matches,Modal,names,paths,Results} from './ui'
 import {Tracker,ApplicationForm,Compare,active} from './tracker'
 import {Home,Tools} from './site'
 import {Workspace} from './workspace'
@@ -49,7 +49,7 @@ export default function App(){
  const [route,P]=useState('home'),[dialogs,D]=useState<Dialog[]>([]),[now,Now]=useState(Date.now),[feeds,Feeds]=useState<Feed[]>(seed as Feed[]),[failed,Failed]=useState<string[]>([]),[busy,Busy]=useState(false),[toast,Toast]=useState(''),[compare,setCompare]=useState<Opportunity[]>([]),[deep,Deep]=useState('')
  const timer=useRef<ReturnType<typeof setTimeout>|null>(null),working=useRef(false)
  const [page,section='']=route.split('/')
- const n=paths.indexOf(page),modal=dialogs.at(-1)
+ const n=paths.indexOf(page),modal=dialogs[dialogs.length-1]
  function open(v:Dialog|null){
  if(!v||v==='search')searchMemory.current=null
  if(v)window.dispatchEvent(new Event('close-navigation'))
@@ -68,6 +68,7 @@ export default function App(){
  notify(yes?'已取消收藏':'已加入我的收藏')
  }
  async function refresh(manual=true){
+ if(direct()){if(manual)notify('直达版使用内置资料，请到主站查看更新。');return}
  if(working.current)return
  working.current=true;Busy(true)
  try{const r=await fetch('/api/feed',{method:'POST'});if(!r.ok)throw Error();const j=await r.json() as {failed:string[],data:Feed[],cached?:boolean}
@@ -85,6 +86,10 @@ export default function App(){
  setCompare([]);window.scrollTo({top:0})
  }
  function key(e:KeyboardEvent){if(!e.isComposing&&!e.altKey&&!e.repeat&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)){e.preventDefault();open('search')}}
+ const destination=new URLSearchParams(location.search).get('go')
+ if(!location.hash&&destination&&[...paths,'listen/radio','listen/ear','listen/dictation'].includes(destination)){
+  try{history.replaceState(null,'',location.pathname+'#'+destination)}catch{location.hash=destination}
+ }
  hash();window.addEventListener('hashchange',hash);window.addEventListener('keydown',key)
  let mounted=true
  async function load(){try{const r=await fetch('/api/feed');if(!r.ok)throw Error()
@@ -93,7 +98,7 @@ export default function App(){
  Feeds(withSnapshot(data))
  if(data.some((f:Feed)=>Date.now()-f.updated>12*3600000))refresh(false)
  }catch{Failed(seed.map(f=>f.source))}}
- load()
+ if(!direct())load()
  const tick=setInterval(()=>Now(Date.now()),10000),repeat=setInterval(load,3600000)
  return()=>{mounted=false;clearInterval(tick);clearInterval(repeat);window.removeEventListener('hashchange',hash);window.removeEventListener('keydown',key)}
  },[])
@@ -109,8 +114,8 @@ export default function App(){
  if(item){D([item]);Deep('')}
  else{const t=setTimeout(()=>{notify('该内容已变更或暂时无法访问，请重新搜索');Deep('')},3500);return()=>clearTimeout(t)}
  },[deep,feeds])
- useEffect(()=>{document.title=(n?names[n]+' · ':'')+'德途 Deutschweg'+(!n?' · 德语学习与德国生活':'')},[n])
- const refreshButton=<button className="minor" onClick={()=>open('sources')}><RefreshCw size={15} className={busy?'spin':''}/>{busy?'刷新中':failed.length?'部分来源未更新':'数据更新'}</button>
+ useEffect(()=>{document.title=(section==='ear'?'原声辨词 · ':section==='radio'?'原声随身听 · ':n?names[n]+' · ':'')+'德途 Deutschweg'+(!n?' · 德语学习与德国生活':'')},[n,section])
+ const refreshButton=direct()?<a className="minor" href={'https://jojo666.cc.cd/#'+page}>内置资料 · 到主站更新</a>:<button className="minor" onClick={()=>open('sources')}><RefreshCw size={15} className={busy?'spin':''}/>{busy?'刷新中':failed.length?'部分来源未更新':'数据更新'}</button>
  const key=typeof modal==='string'?modal.split('/')[0]:''
  const current=typeof modal==='object'?modal:null
  const content=()=>{if(current)return <Detail item={current} ctx={ctx}/>
