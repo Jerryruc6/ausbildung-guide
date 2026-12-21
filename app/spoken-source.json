@@ -628,5 +628,425 @@
   180922,
   "Yeti",
   "f6085a3bd156000b4b64e110033c89a9c7a02f8ea9d3cf1b9a144510dea62de9"
+ ],
+ "Ich fliege mit dem Flugzeug.": [
+  8320826,
+  "MisterTrouser",
+  690485,
+  "MisterTrouser",
+  "def3c82e8d27782b334b841df9acf352daf8e5dc652179b952f590c28011a1a7"
+ ],
+ "Ich warte auf den Abflug.": [
+  8320671,
+  "MisterTrouser",
+  690351,
+  "MisterTrouser",
+  "e87ebc8362eade7b97b4fb61d2be567eaa6d1a3425433791fe21d03f590e8a56"
+ ],
+ "Von welchem Flughafen fliege ich ab?": [
+  8360801,
+  "manese",
+  708173,
+  "MisterTrouser",
+  "e85429599b3e0cf940e2937308b8b9d4bf96e74f89399bfead13893c0c72efe7"
+ ],
+ "Helfen Sie mir mal mit den Koffern!": [
+  7840178,
+  "Pfirsichbaeumchen",
+  746527,
+  "MisterTrouser",
+  "b56350664d0b829d151d133ba2c3635bd8bfd3720affbb245b1506becdd588ec"
+ ],
+ "Hast du schonmal dein Gepäck am Flughafen verloren?": [
+  8220880,
+  "MisterTrouser",
+  746670,
+  "MisterTrouser",
+  "a7a559c7f5e95c7bc4a6b101efe72a622d67b48cbf33f94eccd4755f988fc4ca"
+ ],
+ "Ihr Flug ist annulliert worden.": [
+  8358564,
+  "Luiaard",
+  698726,
+  "MisterTrouser",
+  "8e7812ea51c6df191724888c9db447a0e9178450d595043b70393b9d33215b6a"
+ ],
+ "Ich suche ein Einzelzimmer.": [
+  8320798,
+  "MisterTrouser",
+  690466,
+  "MisterTrouser",
+  "b510dfeb106ec3c8fb76933bc681f21c672e32852ef12f6fd9cd01e3c8ac39d3"
+ ],
+ "Ich suche ein Doppelzimmer.": [
+  8320797,
+  "MisterTrouser",
+  690465,
+  "MisterTrouser",
+  "1894295f4201f7ecafff4f101a5e7ea997ee561a04a3335e2fff949f2079fb45"
+ ],
+ "Ist das Frühstück im Preis enthalten?": [
+  370210,
+  "MUIRIEL",
+  745057,
+  "MisterTrouser",
+  "b364abd4ed63ae39ab5fe38742fe1d477ed0931d889ebe063580105257d8ed4b"
+ ],
+ "Dieses Zimmer ist zu klein.": [
+  8332795,
+  "Luiaard",
+  698502,
+  "MisterTrouser",
+  "75fd2f23e9ed429b11df38cce5c11ca05b9e8d35dba6a3802e5aeba2d88cf196"
+ ],
+ "Ich suche meinen Schlüssel.": [
+  341664,
+  "MUIRIEL",
+  690550,
+  "MisterTrouser",
+  "c42b5535168b3a8306617cbf9dd8423916a6f1a7505b5fa5f4e27709f8c8fd68"
+ ],
+ "Ich fürchte, dass der Schlüssel nicht passt.": [
+  1947998,
+  "Tamy",
+  745324,
+  "MisterTrouser",
+  "04b6aace1f9923498b4a8cca0ec8a545aba266282331e1c50668b41a3c622a34"
+ ],
+ "Ich kaufe eine Briefmarke.": [
+  8320782,
+  "MisterTrouser",
+  690454,
+  "MisterTrouser",
+  "cb8b79335de95fc4c82d2d9e96a89a56818e35a9430b63a23ac7083b014b8908"
+ ],
+ "Ich kaufe einen Briefumschlag.": [
+  8320784,
+  "MisterTrouser",
+  690455,
+  "MisterTrouser",
+  "2e071363d4d04544b14cd431754ec1ceacefe1ebbfa9c4c9c8f9e54db2983c63"
+ ],
+ "Ich erwarte einen Brief von ihr.": [
+  1360209,
+  "Pfirsichbaeumchen",
+  745234,
+  "MisterTrouser",
+  "70e22f8937955da074799ed81146efa16e5e277f96e9c5857590ad6441a3dce9"
+ ],
+ "Hast du den Brief schon beantwortet?": [
+  1699039,
+  "Pfirsichbaeumchen",
+  745283,
+  "MisterTrouser",
+  "9ddd4ca144f4dddb10d7e29dba696fe313cabd271f2bb26d3fe1bd308aefafbd"
+ ],
+ "Ich habe gestern Abend einige Briefe geschrieben.": [
+  7352695,
+  "Pfirsichbaeumchen",
+  746271,
+  "MisterTrouser",
+  "bc47567310b24f42e738bd2118d0368ec849b75cff5b4abda149be6b21ea057e"
+ ],
+ "Tom schickte den Brief mit der Post.": [
+  8237677,
+  "MisterTrouser",
+  695208,
+  "MisterTrouser",
+  "bda74f9d16f5ebd3ecd80fb6018a848c805f8feb634d48adfaaae5df19ff58c1"
+ ],
+ "Ich bin seit Montag krank.": [
+  8220871,
+  "MisterTrouser",
+  695082,
+  "MisterTrouser",
+  "44c9ef50f191f59ad84a6c3d991dc8df37bf439d73f7aa779cbca8ae78c77630"
+ ],
+ "Ich glaube, Tom ist krank.": [
+  1109004,
+  "Haehnchenpaella",
+  745189,
+  "MisterTrouser",
+  "0cb440a8b6ac8a3729a5f7ed6b2165c8d7f032b705502803e4942a94f4ec4bed"
+ ],
+ "Ich brauche ein Schmerzmittel.": [
+  645671,
+  "Manfredo",
+  745102,
+  "MisterTrouser",
+  "4d80b28b52df7286813c1bb465e3493b53fea224cdd3d8eaa86c89d15b2a595c"
+ ],
+ "Ich gehe ins Krankenhaus.": [
+  8320709,
+  "MisterTrouser",
+  690389,
+  "MisterTrouser",
+  "1705cd67042009ff2a65cea45f3020f8b184224fc895242c16423516ee2fc4de"
+ ],
+ "Ich fahre ins Krankenhaus.": [
+  8320713,
+  "MisterTrouser",
+  690393,
+  "MisterTrouser",
+  "0cbb01b68dea6204a32d2a63c8249064ee8d3898b51fa609a1f3434f638330ea"
+ ],
+ "Ich weiß, dass Tom Zahnarzt ist.": [
+  8358634,
+  "Luiaard",
+  708157,
+  "MisterTrouser",
+  "5e27527eb68f5455936e2db73a7787877ed56db57216a319add1d57aefcce272"
+ ],
+ "Willkommen zu unserer ersten Deutschstunde.": [
+  3586516,
+  "MisterTrouser",
+  694713,
+  "MisterTrouser",
+  "bf1e1d2b5db8e666b6e5a6860007d42484f93090cb9cd30ea7a4fd53de6ebe3f"
+ ],
+ "Gefällt dir deine neue Schule besser?": [
+  588679,
+  "cost",
+  745088,
+  "MisterTrouser",
+  "dff43789b8f9f72ac599ba457f47ab833fe86c8c7152053a9eafccf8f73dd4a2"
+ ],
+ "Kommen Sie morgen nicht zu spät zur Schule.": [
+  784555,
+  "Pfirsichbaeumchen",
+  745138,
+  "MisterTrouser",
+  "a84b73017a30938756717889e1e96190dd837e8b2f53d9e27c723534c4b17c04"
+ ],
+ "Bist du schon einmal zu spät zum Unterricht gekommen?": [
+  7409755,
+  "Pfirsichbaeumchen",
+  746316,
+  "MisterTrouser",
+  "2d77698dc1bf84548d61d5f4b36c667f40cd63491950f39c0d7752201d5b1bf9"
+ ],
+ "Ich bin mitten in der Prüfungsvorbereitung.": [
+  7361688,
+  "MisterTrouser",
+  694853,
+  "MisterTrouser",
+  "2d73aab24a96b06f57c7d6ec6eb68a61b86db18520f4a7ffd961f9b46c076787"
+ ],
+ "Ich lerne auch Französisch.": [
+  6644217,
+  "Felixjp",
+  746088,
+  "MisterTrouser",
+  "6ded5c61a00904f080b0172c083b3e0e6f52238541afc2bf861f0742f63f433e"
+ ],
+ "Ich bin von Beruf Fotograf.": [
+  8060560,
+  "Pfirsichbaeumchen",
+  746577,
+  "MisterTrouser",
+  "0aca64e87d3a86f41d9fda5573fc4205f2a297ced9c4bec6fb2128857a302d41"
+ ],
+ "Ich arbeite bei einem Versicherungsunternehmen.": [
+  7463836,
+  "Pfirsichbaeumchen",
+  746422,
+  "MisterTrouser",
+  "6fa5180814ff0eb1848b2bb931c3c66eff837a2f73858e6bbdc11a17f8b98987"
+ ],
+ "Wir haben fast 300 Mitarbeiter.": [
+  8323282,
+  "Luiaard",
+  698404,
+  "MisterTrouser",
+  "b0d250390dd763e2d48a950d89621bebc09392ab5691271fbb11bb44693f876b"
+ ],
+ "Haben Sie gestern Abend gearbeitet?": [
+  8336120,
+  "Luiaard",
+  708133,
+  "MisterTrouser",
+  "7d48a5c31278cef2cb39396885c4a74674ed22657bd59caa465c1370e267df86"
+ ],
+ "Tom hat gute Arbeit geleistet.": [
+  7592093,
+  "wolfgangth",
+  746475,
+  "MisterTrouser",
+  "49e5ba763257129cdc6075db66b0ee22ecca9298c766422ebb3eae3608da9874"
+ ],
+ "Ich kenne mich in meinem Berufsfeld aus.": [
+  8920792,
+  "mramosch",
+  752593,
+  "MisterTrouser",
+  "da2e3146a20d04f7b6cccfe5c6657c773f49ac4a3eae9c79e3e9f5c5fab4c9cc"
+ ],
+ "Wenn möglich, würde ich mich gern mit Ihnen treffen.": [
+  3070863,
+  "Pfirsichbaeumchen",
+  745496,
+  "MisterTrouser",
+  "1a99538befd3982bdc32a9f3d993f9f4812583ced14adf8f5188698505aa2d72"
+ ],
+ "Ich wäre Ihnen dankbar, wenn Sie das täten.": [
+  7421860,
+  "Pfirsichbaeumchen",
+  746340,
+  "MisterTrouser",
+  "058a45525037d24778865eeb08b4b5fbe788586b17afab6871dd721eaba866ae"
+ ],
+ "Würde es Sie stören, wenn ich den Fernseher leiser stelle?": [
+  1030891,
+  "al_ex_an_der",
+  745181,
+  "MisterTrouser",
+  "13850d41a49c616c431cdaa599dd699f7ba5a80f9e2f22f1fe50e752b50b88a8"
+ ],
+ "Tom könnte Ihnen helfen.": [
+  3403646,
+  "Pfirsichbaeumchen",
+  745556,
+  "MisterTrouser",
+  "02049d4f3c948619026a8af5b67ce489295d39fab87fca6a0700faa1dad964a1"
+ ],
+ "Ich wollte Sie anrufen.": [
+  4772876,
+  "Tamy",
+  745686,
+  "MisterTrouser",
+  "5c7c92eb1b4b95a0d1ffc0d0bf2c8643957ce502741b7ebbd93a03ffbf117566"
+ ],
+ "Ich bin oben, wenn Sie mich brauchen.": [
+  3843795,
+  "Pfirsichbaeumchen",
+  745604,
+  "MisterTrouser",
+  "1512949e7fb49892bdeb7b7bdd52f6ee2e6ca4a9da51ba8c19beca35e7171ca4"
+ ],
+ "Verstehst du, was los ist?": [
+  6641993,
+  "Felixjp",
+  746026,
+  "MisterTrouser",
+  "f9f04c00ae462479f1622c37483af4fe6a7503bb818f1760be7ff1e81d522665"
+ ],
+ "Verstehst du, was ich gesagt habe?": [
+  695210,
+  "Esperantostern",
+  745117,
+  "MisterTrouser",
+  "f91ed41b0310304566c5e04356f9eb950179a5811f724d12633da6c89ea430f0"
+ ],
+ "Ich werde es dir später erklären.": [
+  2298980,
+  "Pfirsichbaeumchen",
+  745392,
+  "MisterTrouser",
+  "5c3a6158026860811ed63afa7117ddf0613d927c53f829a0b8718b5d662bd437"
+ ],
+ "Langsam verstehe ich, warum.": [
+  5662369,
+  "raggione",
+  745747,
+  "MisterTrouser",
+  "7de258e0b349819a959d28af27ba86098197f1dbce24816d80d58963fbc72372"
+ ],
+ "Verstehst du, was vor sich geht?": [
+  6641992,
+  "Felixjp",
+  746025,
+  "MisterTrouser",
+  "86753e8034cddd87872f06416b73b8d56d4b71c83f2eb696cd298208ffb80336"
+ ],
+ "Ich wüsste gerne, warum Tom Französisch studiert hat.": [
+  6372500,
+  "raggione",
+  745812,
+  "MisterTrouser",
+  "2256fc1cbf59a69cd26a223d524adf6fd333db70d4250607aaa7d92db9d30981"
+ ],
+ "Ich gehe nur, wenn du mitkommst.": [
+  2298985,
+  "Pfirsichbaeumchen",
+  745393,
+  "MisterTrouser",
+  "dcb3b9ae764d91052872ccd9260de60522b04c6dbff08265009b48c562324e55"
+ ],
+ "Wenn du nicht zur Party gehen willst, musst du nicht.": [
+  1516383,
+  "MisterTrouser",
+  745245,
+  "MisterTrouser",
+  "95294bef6302e5fbfca43a9ec1dbcd11d58cccc5ec2114ef49ce930522019cc7"
+ ],
+ "Es stört mich nicht, wenn du hier bleibst.": [
+  7432510,
+  "MisterTrouser",
+  694929,
+  "MisterTrouser",
+  "6ffddc8979344e44220e689aabc42be13943b1cf1ffc812defe48b7a4e48c1b8"
+ ],
+ "Du kannst mein Stück Kuchen haben, wenn du willst.": [
+  8072582,
+  "Pfirsichbaeumchen",
+  746581,
+  "MisterTrouser",
+  "10618dfa8593050c2f1a6463ee3242de3048cce6a83e685e5d324a1eb8719826"
+ ],
+ "Ich fuhr nach Hause, weil es schon spät war.": [
+  7345222,
+  "Pfirsichbaeumchen",
+  746263,
+  "MisterTrouser",
+  "ecafdd5dc52cfe55d2f8afe069d0b380dab76faaa1968ce14e479a0157775ed8"
+ ],
+ "Ich werde dich vermissen, wenn du nicht mehr da bist.": [
+  1811108,
+  "Pfirsichbaeumchen",
+  745306,
+  "MisterTrouser",
+  "eb479c46a81f986fb79987ab7b448805668c0f134ca213d28e3aa94519d4ceb3"
+ ],
+ "Ich wünschte, ich hätte mehr Geld dabei.": [
+  629842,
+  "Pfirsichbaeumchen",
+  745094,
+  "MisterTrouser",
+  "2c5bcd567a6e76a41ecee709816bcc519ff34bc7c02cc43dae9f95fea453962c"
+ ],
+ "Ich wünschte, ich könnte hier bleiben.": [
+  8220769,
+  "MisterTrouser",
+  695042,
+  "MisterTrouser",
+  "c9760ff4f9706d076e64106821ff594a0086fd9f1756d59e0e3cc3c928b662f4"
+ ],
+ "Ich hätte Tom anrufen sollen.": [
+  7337578,
+  "MisterTrouser",
+  694785,
+  "MisterTrouser",
+  "0d7c9df9a24ef2330dc925c71bb0bdb6a16201dc3f251b3e9fe216e36591a3dd"
+ ],
+ "Das hätte man verhindern können.": [
+  4044183,
+  "pullnosemans",
+  745637,
+  "MisterTrouser",
+  "5fd0741f8d65e8612a723390bfd43b120cba1cea386bbcece73d655e03cc6817"
+ ],
+ "Ich hätte gerne mit Tom gesprochen.": [
+  7926233,
+  "manese",
+  746545,
+  "MisterTrouser",
+  "7f523455b0c4d6a736518c2e15bb0477de4ae24558dc3a629fe3e488d84b26cc"
+ ],
+ "Ich wünschte, ich könnte mir ein Motorrad kaufen.": [
+  8115717,
+  "Pfirsichbaeumchen",
+  746629,
+  "MisterTrouser",
+  "5810d0a133b0f48a2ab2d2bb4bface3e7b2846352d214caf2d9ed45ec0493ed3"
  ]
 }

@@ -570,6 +570,386 @@ export const lessons=[
   ]
  },
  {
+  "id": "airport-live",
+  "title": "在机场改行程",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "最后一句说明航班遇到了什么情况？",
+  "options": [
+   "取消了",
+   "延误两小时",
+   "提前起飞"
+  ],
+  "lines": [
+   [
+    "Ich fliege mit dem Flugzeug.",
+    "我乘飞机出行。"
+   ],
+   [
+    "Ich warte auf den Abflug.",
+    "我在等飞机起飞。"
+   ],
+   [
+    "Von welchem Flughafen fliege ich ab?",
+    "我从哪个机场出发？"
+   ],
+   [
+    "Helfen Sie mir mal mit den Koffern!",
+    "麻烦您帮我拿一下这些箱子！"
+   ],
+   [
+    "Hast du schonmal dein Gepäck am Flughafen verloren?",
+    "你有没有在机场丢过行李？"
+   ],
+   [
+    "Ihr Flug ist annulliert worden.",
+    "您的航班已被取消。"
+   ]
+  ]
+ },
+ {
+  "id": "hotel-live",
+  "title": "酒店入住",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "第三句想确认哪项费用？",
+  "options": [
+   "房价是否含早餐",
+   "能否退还押金",
+   "停车是否免费"
+  ],
+  "lines": [
+   [
+    "Ich suche ein Einzelzimmer.",
+    "我想找一间单人房。"
+   ],
+   [
+    "Ich suche ein Doppelzimmer.",
+    "我想找一间双人房。"
+   ],
+   [
+    "Ist das Frühstück im Preis enthalten?",
+    "价格包含早餐吗？"
+   ],
+   [
+    "Dieses Zimmer ist zu klein.",
+    "这个房间太小了。"
+   ],
+   [
+    "Ich suche meinen Schlüssel.",
+    "我在找我的钥匙。"
+   ],
+   [
+    "Ich fürchte, dass der Schlüssel nicht passt.",
+    "恐怕这把钥匙不对。"
+   ]
+  ]
+ },
+ {
+  "id": "mail-live",
+  "title": "寄信与回信",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "第二句想买什么？",
+  "options": [
+   "信封",
+   "明信片",
+   "邮票"
+  ],
+  "lines": [
+   [
+    "Ich kaufe eine Briefmarke.",
+    "我要买一张邮票。"
+   ],
+   [
+    "Ich kaufe einen Briefumschlag.",
+    "我要买一个信封。"
+   ],
+   [
+    "Ich erwarte einen Brief von ihr.",
+    "我在等她的来信。"
+   ],
+   [
+    "Hast du den Brief schon beantwortet?",
+    "你已经回信了吗？"
+   ],
+   [
+    "Ich habe gestern Abend einige Briefe geschrieben.",
+    "我昨晚写了几封信。"
+   ],
+   [
+    "Tom schickte den Brief mit der Post.",
+    "汤姆把信通过邮局寄出去了。"
+   ]
+  ]
+ },
+ {
+  "id": "ill-live",
+  "title": "身体不舒服",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "说话人从哪天起生病了？",
+  "options": [
+   "星期一",
+   "星期三",
+   "星期五"
+  ],
+  "lines": [
+   [
+    "Ich bin seit Montag krank.",
+    "我从星期一就生病了。"
+   ],
+   [
+    "Ich glaube, Tom ist krank.",
+    "我觉得汤姆生病了。"
+   ],
+   [
+    "Ich brauche ein Schmerzmittel.",
+    "我需要止痛药。"
+   ],
+   [
+    "Ich gehe ins Krankenhaus.",
+    "我去医院。"
+   ],
+   [
+    "Ich fahre ins Krankenhaus.",
+    "我坐车去医院。"
+   ],
+   [
+    "Ich weiß, dass Tom Zahnarzt ist.",
+    "我知道汤姆是牙医。"
+   ]
+  ]
+ },
+ {
+  "id": "school-live",
+  "title": "上课和备考",
+  "level": "A2",
+  "kind": "真人原声",
+  "quiz": "第五句说话人正忙着做什么？",
+  "options": [
+   "备考",
+   "上第一节德语课",
+   "转学"
+  ],
+  "lines": [
+   [
+    "Willkommen zu unserer ersten Deutschstunde.",
+    "欢迎来上我们的第一节德语课。"
+   ],
+   [
+    "Gefällt dir deine neue Schule besser?",
+    "你更喜欢新学校吗？"
+   ],
+   [
+    "Kommen Sie morgen nicht zu spät zur Schule.",
+    "您明天上学别迟到。"
+   ],
+   [
+    "Bist du schon einmal zu spät zum Unterricht gekommen?",
+    "你上课迟到过吗？"
+   ],
+   [
+    "Ich bin mitten in der Prüfungsvorbereitung.",
+    "我正忙着准备考试。"
+   ],
+   [
+    "Ich lerne auch Französisch.",
+    "我也在学法语。"
+   ]
+  ]
+ },
+ {
+  "id": "team-live",
+  "title": "介绍职业和公司",
+  "level": "B1",
+  "kind": "真人原声",
+  "quiz": "第三句说公司有多少人？",
+  "options": [
+   "将近三百名员工",
+   "三十名员工",
+   "三千多名员工"
+  ],
+  "lines": [
+   [
+    "Ich bin von Beruf Fotograf.",
+    "我的职业是摄影师。"
+   ],
+   [
+    "Ich arbeite bei einem Versicherungsunternehmen.",
+    "我在一家保险公司工作。"
+   ],
+   [
+    "Wir haben fast 300 Mitarbeiter.",
+    "我们有将近三百名员工。"
+   ],
+   [
+    "Haben Sie gestern Abend gearbeitet?",
+    "您昨晚工作了吗？"
+   ],
+   [
+    "Tom hat gute Arbeit geleistet.",
+    "汤姆干得很好。"
+   ],
+   [
+    "Ich kenne mich in meinem Berufsfeld aus.",
+    "我熟悉自己所在的职业领域。"
+   ]
+  ]
+ },
+ {
+  "id": "formal-live",
+  "title": "礼貌地提出请求",
+  "level": "B1",
+  "kind": "真人原声",
+  "quiz": "第三句想做什么？",
+  "options": [
+   "把电视声音调小",
+   "关掉电视",
+   "把电视声音调大"
+  ],
+  "lines": [
+   [
+    "Wenn möglich, würde ich mich gern mit Ihnen treffen.",
+    "如果方便的话，我想和您见面。"
+   ],
+   [
+    "Ich wäre Ihnen dankbar, wenn Sie das täten.",
+    "如果您愿意那样做，我会很感激。"
+   ],
+   [
+    "Würde es Sie stören, wenn ich den Fernseher leiser stelle?",
+    "您介意我把电视声音调小一点吗？"
+   ],
+   [
+    "Tom könnte Ihnen helfen.",
+    "汤姆也许能帮您。"
+   ],
+   [
+    "Ich wollte Sie anrufen.",
+    "我本来想给您打电话。"
+   ],
+   [
+    "Ich bin oben, wenn Sie mich brauchen.",
+    "您如果需要我，我就在楼上。"
+   ]
+  ]
+ },
+ {
+  "id": "clarify-live",
+  "title": "听懂间接问句",
+  "level": "B1",
+  "kind": "真人原声",
+  "quiz": "最后一句想弄明白什么？",
+  "options": [
+   "汤姆为什么学法语",
+   "汤姆何时毕业",
+   "汤姆去了哪所学校"
+  ],
+  "lines": [
+   [
+    "Verstehst du, was los ist?",
+    "你明白怎么回事吗？"
+   ],
+   [
+    "Verstehst du, was ich gesagt habe?",
+    "你明白我刚才说的话吗？"
+   ],
+   [
+    "Ich werde es dir später erklären.",
+    "我稍后会给你解释。"
+   ],
+   [
+    "Langsam verstehe ich, warum.",
+    "我慢慢明白为什么了。"
+   ],
+   [
+    "Verstehst du, was vor sich geht?",
+    "你明白现在发生了什么吗？"
+   ],
+   [
+    "Ich wüsste gerne, warum Tom Französisch studiert hat.",
+    "我想知道汤姆为什么在大学学法语。"
+   ]
+  ]
+ },
+ {
+  "id": "condition-live",
+  "title": "如果、因为和当……时",
+  "level": "B1",
+  "kind": "真人原声",
+  "quiz": "第五句为什么要回家？",
+  "options": [
+   "时间已经很晚了",
+   "得去参加聚会",
+   "想吃蛋糕"
+  ],
+  "lines": [
+   [
+    "Ich gehe nur, wenn du mitkommst.",
+    "你一起去，我才去。"
+   ],
+   [
+    "Wenn du nicht zur Party gehen willst, musst du nicht.",
+    "你要是不想去聚会，就不用去。"
+   ],
+   [
+    "Es stört mich nicht, wenn du hier bleibst.",
+    "你留在这里我不介意。"
+   ],
+   [
+    "Du kannst mein Stück Kuchen haben, wenn du willst.",
+    "如果你想吃，我这块蛋糕可以给你。"
+   ],
+   [
+    "Ich fuhr nach Hause, weil es schon spät war.",
+    "因为已经很晚了，我就坐车回家了。"
+   ],
+   [
+    "Ich werde dich vermissen, wenn du nicht mehr da bist.",
+    "等你不在这里了，我会想你的。"
+   ]
+  ]
+ },
+ {
+  "id": "wish-live",
+  "title": "说出愿望和遗憾",
+  "level": "B1",
+  "kind": "真人原声",
+  "quiz": "第三句里说话人后悔什么？",
+  "options": [
+   "没有给汤姆打电话",
+   "没有买摩托车",
+   "没带够钱"
+  ],
+  "lines": [
+   [
+    "Ich wünschte, ich hätte mehr Geld dabei.",
+    "要是我身上多带了些钱就好了。"
+   ],
+   [
+    "Ich wünschte, ich könnte hier bleiben.",
+    "真希望我能留在这里。"
+   ],
+   [
+    "Ich hätte Tom anrufen sollen.",
+    "我当时应该给汤姆打电话的。"
+   ],
+   [
+    "Das hätte man verhindern können.",
+    "那本来是可以避免的。"
+   ],
+   [
+    "Ich hätte gerne mit Tom gesprochen.",
+    "我本来很想跟汤姆聊聊。"
+   ],
+   [
+    "Ich wünschte, ich könnte mir ein Motorrad kaufen.",
+    "真希望我能给自己买一辆摩托车。"
+   ]
+  ]
+ },
+ {
   "id": "cafe",
   "level": "A1",
   "title": "在咖啡店点单",

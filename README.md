@@ -21,7 +21,7 @@
 
 ## 真人原声与词典
 
-[真人例句库](https://jojo666.cc.cd/#reader)收录了 90 条真人录音，分为 15 组。其他 15 组为合成示范。每句的原文、作者、录音者、录音编号和文件校验值见 [spoken-source.json](app/spoken-source.json)，对照翻译见 [dialogues.ts](app/dialogues.ts)。保留了未修改的录音，新增简体中文翻译、时间轴波形和练习题。
+[真人例句库](https://jojo666.cc.cd/#reader)收录了 150 条真人录音，分为 25 组。其他 15 组为合成示范。每句的原文、作者、录音者、录音编号和文件校验值见 [spoken-source.json](app/spoken-source.json)，对照翻译见 [dialogues.ts](app/dialogues.ts)。保留了未修改的录音，新增简体中文翻译、时间轴波形和练习题。
 
 - [Tatoeba](https://tatoeba.org/) 德语原句按 [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/) 使用。原句链接为 https://tatoeba.org/en/sentences/show/ 加句子编号。
 - 录音由 [MisterTrouser](https://tatoeba.org/en/user/profile/MisterTrouser) 和 [Yeti](https://tatoeba.org/en/user/profile/Yeti) 录制，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。音频链接为 https://tatoeba.org/audio/download/ 加录音编号。
