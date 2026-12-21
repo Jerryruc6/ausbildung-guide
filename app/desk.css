@@ -241,3 +241,9 @@ body>.toast,.workspace~.toast{bottom:calc(78px + env(safe-area-inset-bottom));z-
 .termInput button,.termKeys button{min-width:38px;height:44px;color:var(--blue);display:grid;place-items:center}.termInput button:last-child{padding-right:8px;font-size:.86rem;flex:none}
 .termKeys{gap:5px}.termKeys button{color:#183354;background:white;border-radius:9px;flex:1;min-width:0;height:38px;box-shadow:0 1px 2px #225e9714}.termKeys button:hover{background:#e9f1ff}
 @media(max-width:560px){.termQuiz{padding:14px;gap:12px}.termQuiz .termSentence{font-size:1.15rem}.termAudio{gap:6px}.termAudio button{flex:1 1 auto;padding:7px 8px;font-size:.82rem;min-height:41px}.termKeys{gap:4px}.termSuggestion small{font-size:.8rem}.lookupList .termSuggestion{font-size:.84rem;padding:11px 9px;gap:6px}}
+.wxEntry{display:grid;justify-items:center;gap:12px;padding:4px 0;text-align:center;grid-template-columns:minmax(0,1fr)}
+.wxEntry img{max-width:100%;height:auto;image-rendering:pixelated;border-radius:14px;border:1px solid #e0e6f0;-webkit-touch-callout:default;user-select:auto}
+.wxEntry p,.wxEntry small{color:#606b79;max-width:26em}.wxEntry p{font-size:.94rem}.wxEntry small{font-size:.8rem}.wxEntry h3{font-size:1.12rem}
+.wxEntry>div{display:flex;gap:7px;flex-wrap:wrap;width:100%;margin:6px 0}.wxEntry input{flex:1 0 195px;width:100%;max-width:100%;min-width:0;font-size:16px;background:#f4f6fa;padding:12px;border:1px solid #e4e7ee;border-radius:12px;user-select:text}.wxEntry .primary{flex:1 0 max-content}
+@supports not selector(dialog:modal){dialog[open]{position:fixed;top:5%;max-height:90vh;z-index:99;box-shadow:0 0 0 100vmax #10192366}dialog.mobileDrawer[open]{top:0;max-height:100vh}}
+@media(max-width:360px){.mobileTop{padding:0 5px;gap:2px}.mobileTop button{min-width:36px}}

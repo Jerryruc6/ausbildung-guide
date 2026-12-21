@@ -14,7 +14,7 @@ import {Budget,CalculatorForm,Detail,Directory,FeedStatus,Links} from './directo
 import {direct,type Context,type Entity,type Opportunity,Field,label,matches,Modal,names,paths,Results} from './ui'
 import {Tracker,ApplicationForm,Compare,active} from './tracker'
 import {Home,Tools} from './site'
-import {Workspace} from './workspace'
+import {Workspace,ShareEntry} from './workspace'
 import {WordDesk,Notebook,PopWord} from './book'
 import {Reader} from './reader'
 import {Stack} from './stack'
@@ -28,7 +28,7 @@ import {stopVoice} from './audio'
 import {Finder,type FinderState} from './finder'
 const withSnapshot=(feeds:Feed[])=>(seed as Feed[]).map(item=>feeds.find(f=>item.source===f.source)??item)
 const scenes=allGuides.map(g=>({id:'phrase-'+g.id,topic:'生活常用句',level:'场景',word:g.phrase,zh:g.zh,example:'',translation:''}))
-const modalTitles:Record<string,string>={cards:'立体词卡',lex:'查词',search:'全站搜索',saved:'我的收藏',profile:'我的德途',privacy:'使用与隐私',plan:'德语进度规划',calc:'大学申请模拟器',budget:'生活费预算',add:'添加单词',settings:'学习设置',sources:'数据更新',schools:'合作院校与申请',journey:'赴德路线清单',check:'我的办事清单',tracker:'我的申请',apply:'申请进度',compare:'对比项目',test:'德语小测',stay:'申根停留试算',letter:'德语邮件助手'}
+const modalTitles:Record<string,string>={wechat:'微信直达',cards:'立体词卡',lex:'查词',search:'全站搜索',saved:'我的收藏',profile:'我的德途',privacy:'使用与隐私',plan:'德语进度规划',calc:'大学申请模拟器',budget:'生活费预算',add:'添加单词',settings:'学习设置',sources:'数据更新',schools:'合作院校与申请',journey:'赴德路线清单',check:'我的办事清单',tracker:'我的申请',apply:'申请进度',compare:'对比项目',test:'德语小测',stay:'申根停留试算',letter:'德语邮件助手'}
 function Favorites({ctx,items}:{ctx:Context,items:Entity[]}){
  const [q,Q]=useState('')
  const saved=ctx.p.saved.map(id=>items.find(e=>e.id===id)).filter(Boolean) as Entity[]
@@ -99,7 +99,7 @@ export default function App(){
  if(data.some((f:Feed)=>Date.now()-f.updated>12*3600000))refresh(false)
  }catch{Failed(seed.map(f=>f.source))}}
  if(!direct())load()
- const tick=setInterval(()=>Now(Date.now()),10000),repeat=setInterval(load,3600000)
+ const tick=setInterval(()=>Now(Date.now()),10000),repeat=direct()?undefined:setInterval(load,3600000)
  return()=>{mounted=false;clearInterval(tick);clearInterval(repeat);window.removeEventListener('hashchange',hash);window.removeEventListener('keydown',key)}
  },[])
 
@@ -121,6 +121,7 @@ export default function App(){
  const content=()=>{if(current)return <Detail item={current} ctx={ctx}/>
  switch(key){
  case 'lex':return <PopWord ctx={ctx} term={String(modal).slice(4)}/>
+ case 'wechat':return <ShareEntry ctx={ctx} page={page}/>
  case 'cards':return <Stack ctx={ctx} large/>
  case 'journey':return <Journey ctx={ctx}/>
  case 'search':return <Finder ctx={ctx} items={all} memory={searchMemory}/>
