@@ -14,3 +14,12 @@ export function SourceLine({text}:{text:string}){
 export function Credits({lines}:{lines:string[][]}){
  return <details className="audioCredit"><summary>本课原声与例句来源</summary>{lines.map(([text],i)=><div key={text}>{i+1}. <SourceLine text={text}/></div>)}</details>
 }
+
+export const sentenceId=(text:string)=>{let n=17;for(const c of text)n=(Math.imul(n,31)+c.charCodeAt(0))>>>0;return 'mine-line-'+n.toString(36)}
+export function hasClip(saved:string[],de:string,id:string){
+ return saved.includes(id)||saved.includes(sentenceId(de))
+}
+export function toggleClip(saved:string[],de:string,id:string){
+ const alias=sentenceId(de)
+ return hasClip(saved,de,id)?saved.filter(v=>v!==id&&v!==alias):[id,...saved]
+}

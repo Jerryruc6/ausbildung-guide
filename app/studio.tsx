@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState,useMemo} from 'react'
 import {Mic,Square,Play,Pause,SkipBack,SkipForward,Repeat,Repeat1,Check,Headphones,Volume2,RotateCcw,BookOpen,AudioLines} from 'lucide-react'
 import {ReadLine} from './read-line'
+import {Radio} from './radio'
 import {lessons} from './dialogues'
 import {playGerman,stopVoice,waveData,type VoiceControls} from './audio'
 import {type Context,Select,Section,Listen,Save,unique} from './ui'
@@ -244,6 +245,10 @@ function Rebuild({de,zh,next,before}:{de:string,zh:string,next:()=>void,before:(
  <div className="line"><button className="minor" onClick={()=>{P([]);F(false)}}>重新排列</button><button className="primary" disabled={picked.length<tokens.length} onClick={()=>{if(good){before();next()}else F(true)}}>{good?'继续':'核对原句'}</button></div></div>
 }
 export function Studio({ctx}:{ctx:Context}){
+ if(ctx.route==='radio')return <Radio ctx={ctx}/>
+ return <Lessons ctx={ctx}/>
+}
+function Lessons({ctx}:{ctx:Context}){
  const [kind,K]=useState(ctx.route==='dictation'?1:0),[who,Who]=useState('全部声音')
  const [id,I]=useState(lessons.find(l=>l.id===ctx.route)?.id||lessons.find(l=>!ctx.route&&l.id===ctx.p.lastLesson)?.id||lessons[0].id),[level,L]=useState('所有等级'),[mode,M]=useState(ctx.route==='quiz'?1:ctx.route==='dialogue'?2:ctx.route==='dictation'?3:0)
  const lesson=lessons.find(l=>l.id===id)!
@@ -259,12 +264,12 @@ export function Studio({ctx}:{ctx:Context}){
   I((same||next[0]).id)
  }
  function choose(l:Lesson){I(l.id);window.scrollTo({top:0,behavior:'instant'})}
- return <><div className="heading"><div><h1>听力与跟读</h1><p>Hören & Nachsprechen</p></div><button className="primary" onClick={()=>ctx.go('learn/listen')}>单词听写</button></div>
+ return <><div className="heading"><div><h1>听力与跟读</h1><p>Hören & Nachsprechen</p></div><button className="radioEntry" onClick={()=>ctx.go('listen/radio')}><Headphones size={18}/>原声随身听</button></div>
  <div className="line tabline listeningTabs"><div className="switch">{modes.map((m,i)=><button key={m} className={i===mode?'chosen':''} aria-pressed={i===mode} onClick={()=>M(i)}>{m}</button>)}</div><div className="episodepick"><Select label="选择场景" value={lesson.title} options={items.map(l=>l.title)} change={t=>choose(items.find(l=>l.title===t)!)}/></div></div>
  <div className="voiceChoices" role="group" aria-label="音频来源">{['全部','真人原声','合成示范'].map((s,k)=><button key={s} aria-pressed={kind===k} onClick={()=>filter(k)}>{s}<small>{collection(k).length}</small></button>)}{kind===1&&<Select label="原声朗读者" value={who} options={['全部声音',...unique(collection(1).map(l=>speaker(l.lines[0][0])))]} change={n=>{Who(n);const subset=bySpeaker(n);if(!subset.includes(lesson)){const match=subset.find(x=>x.level===level);if(!match)L('所有等级');I((match||subset[0]).id)}}}/>}</div>
  <div className="split"><Section title={lesson.title} action={ctx.p.lessons.includes('studio-'+mode+'-'+lesson.id)?<small><Check size={16}/> 已完成</small>:null}>
  <Player key={id+mode} ctx={ctx} lesson={lesson} mode={mode} nextLesson={()=>choose(items[(items.indexOf(lesson)+1)%items.length])}/></Section>
  <aside><Section title="场景列表" action={<Select label="听力等级" value={level} change={l=>{L(l);if(l!=='所有等级'&&lesson.level!==l)I(all.find(x=>x.level===l)!.id)}} options={['所有等级',...unique(all.map(l=>l.level))]}/>}>
  <div className="episodes">{items.map(l=><button className={'task '+(l.id===id?'selected':'')} key={l.id} onClick={()=>choose(l)}><span>{ctx.p.lessons.includes('studio-'+mode+'-'+l.id)?<Check size={17}/>:<Headphones size={17}/>}{l.title}</span><small>{l.kind==='真人原声'?'原声 · ':''}{l.level}</small></button>)}</div></Section>
- <Section title="练习方法"><p>{['先听一句，趁留白模仿语调。拖动波形，先设置 A 点，再往后选 B 点，循环难听清的片段。录下自己的声音对照回听。','先隐藏字幕听一遍，再回答下方问题。可切换至慢速，或者点击句子单独重听。','先听德语，再按中文提示拼回句子。点击选好的词块可以撤回。','播放一句，听完后逐词输入。忽略常见标点，保留大小写和变音符号。再听一遍可以复播本句。'][mode]}</p><small>{lesson.kind==='真人原声'?'本课由 '+speaker(lesson.lines[0][0])+' 朗读，每句均可单独跟练。':'本课使用合成语音示范。'}空格播放或暂停，方向键切换句子。</small></Section></aside></div></>
+ <Section title="练习方法"><button className="minor" onClick={()=>ctx.go('learn/listen')}>单词听写</button><p>{['先听一句，趁留白模仿语调。拖动波形，先设置 A 点，再往后选 B 点，循环难听清的片段。录下自己的声音对照回听。','先隐藏字幕听一遍，再回答下方问题。可切换至慢速，或者点击句子单独重听。','先听德语，再按中文提示拼回句子。点击选好的词块可以撤回。','播放一句，听完后逐词输入。忽略常见标点，保留大小写和变音符号。再听一遍可以复播本句。'][mode]}</p><small>{lesson.kind==='真人原声'?'本课由 '+speaker(lesson.lines[0][0])+' 朗读，每句均可单独跟练。':'本课使用合成语音示范。'}空格播放或暂停，方向键切换句子。</small></Section></aside></div></>
 }

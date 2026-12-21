@@ -6,7 +6,7 @@ import {type Context,unique,Select,Field} from './ui'
 import {lessons} from './dialogues'
 import {words} from './words'
 import {playGerman,type VoiceControls} from './audio'
-import {recorded,speaker,SourceLine} from './voice-credits'
+import {recorded,speaker,SourceLine,sentenceId,hasClip,toggleClip} from './voice-credits'
 import {download} from './tracker'
 import {stamp} from './logic'
 
@@ -34,7 +34,6 @@ export function SpeechInput({write,ctx}:{write:(s:string)=>void,ctx:Context}){
  }
  return <button onClick={start} aria-pressed={on} title="德语语音输入" aria-label={on?'结束语音输入':'德语语音输入'}>{on?<Square size={16}/>:<Mic size={18}/>}</button>
 }
-const sentenceId=(text:string)=>{let n=17;for(const c of text)n=(Math.imul(n,31)+c.charCodeAt(0))>>>0;return 'mine-line-'+n.toString(36)}
 export function Reader({ctx}:{ctx:Context}){
  const [mode,M]=useState(0),[q,Q]=useState(''),[voice,F]=useState('真人原声'),[index,I]=useState(0),[play,P]=useState(false),[rate,R]=useState('1×')
  const [draft,D]=useState(''),[local,L]=useState<Pair[]>([]),[marked,H]=useState<number[]>([]),[size,Z]=useState(19),[night,N]=useState(false),[hide,U]=useState(false),[message,E]=useState(''),[busy,B]=useState(false),[loop,T]=useState('顺序播放')
@@ -54,7 +53,13 @@ export function Reader({ctx}:{ctx:Context}){
    timer.current=window.setTimeout(()=>run(n),450)
   },s=>{P(false);ctx.notify(s)},0,()=>P(false))
  }
- function save({de,zh}:Pair){
+ function save({de,zh,id:lesson,line}:Pair){
+  if(lesson!==undefined&&line!==undefined){
+   const id='audio-'+lesson+'-'+line
+   ctx.save({saved:toggleClip(ctx.p.saved,de,id)})
+   ctx.notify(hasClip(ctx.p.saved,de,id)?'已移除收藏':'已加入生词本')
+   return
+  }
   const id=sentenceId(de),item=ctx.p.custom.find(w=>w.id===id)
   if(item){ctx.star(item);return}
   if(ctx.p.custom.length>=500)return ctx.notify('自建词库已满，请先整理已有的单词。')
@@ -118,7 +123,7 @@ export function Reader({ctx}:{ctx:Context}){
  {source.length>0?<><div className="readTransport"><button className="playReader" onClick={()=>play?stop():run(index)} aria-label={play?'停止连播':'开始连播'}>{play?<Square size={17} fill="currentColor"/>:<Play size={17} fill="currentColor"/>}</button><b>{index+1} / {source.length}</b>
  <Select label="朗读速度" value={rate} change={x=>{R(x);audio.current?.rate(parseFloat(x))}} options={['0.75×','0.9×','1×','1.15×']}/><Select label="朗读模式" value={loop} change={T} options={['顺序播放','单句循环','播完暂停']}/><button onClick={()=>U(!hide)}>{hide?'显示译文':'隐藏译文'}</button></div>
  <div className="readerPaper">{source.slice(offset,offset+10).map((p,j)=>{
- const i=offset+j,saved=ctx.p.saved.includes(sentenceId(p.de)),mark=mode===1&&marked.includes(i)
+ const i=offset+j,saved=p.id?hasClip(ctx.p.saved,p.de,'audio-'+p.id+'-'+p.line):ctx.p.saved.includes(sentenceId(p.de)),mark=mode===1&&marked.includes(i)
  return <div key={i} className={'readRow'+(i===index?' here':'')+(mark?' lit':'')}>
  <button aria-label={'播放第 '+(i+1)+' 句'} onClick={()=>run(i,true)}><Volume2 size={19}/></button>
  <div style={{fontSize:size}}><ReadLine ctx={ctx} before={stop} text={p.de}/>

@@ -247,6 +247,7 @@ function StudyAudio({ctx}:{ctx:Context}){
  <button className="audioPlay" onClick={toggle} aria-label={playing?'停止听力预览':'播放听力预览'}>{playing?<Pause size={19} fill="currentColor"/>:<Play size={19} fill="currentColor"/>}</button>
  <div aria-hidden="true" className={'audioProgress'+(playing?' active':'')}>{waveData(de).points.filter((_,n)=>n%2===0).map((v,n)=><i key={n} style={{height:Math.max(3,v*.22),animationDelay:-.1*(n%9)+'s'}}/>)}</div>
  </div>
+ <button className="queueLink" onClick={()=>ctx.go('listen/radio')}><AudioLines size={17}/>原声随身听<ChevronRight size={15}/></button>
  {daily&&<div className="dailyNative"><div className="line"><b>每日一句</b><PlayWord label="播放每日原声" text={daily.de} ctx={ctx}/></div>
  <ReadLine text={daily.de} ctx={ctx}/>{show&&<p>{daily.zh}</p>}<div className="line"><button className="quietText" onClick={()=>V(!show)}>{show?'隐藏中文':'看中文'}</button><button className="quietText" onClick={()=>ctx.go('listen/'+daily.id+'/'+daily.n)}>原声跟读</button></div>
  <details><summary>{speaker(daily.de)} · 来源</summary><SourceLine text={daily.de}/></details></div>}
