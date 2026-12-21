@@ -2,7 +2,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {ChevronLeft,Play,Pause,SkipForward,SkipBack,Repeat1,Bookmark,RotateCcw,AudioLines,ArrowUpRight,Shuffle,Highlighter,Check,Headphones} from 'lucide-react'
 import {type Context,Field,Select,unique} from './ui'
-import {SourceLine,speaker,recorded,hasClip,toggleClip} from './voice-credits'
+import {SourceLine,sounds,speaker,recorded,hasClip,toggleClip} from './voice-credits'
 import {lessons} from './dialogues'
 import {ReadLine} from './read-line'
 import {playGerman,waveData,type VoiceControls} from './audio'
@@ -20,19 +20,36 @@ export const pickClips=(q:string,level:string,voice:string,favs:string[],only:bo
 }
 const clock=(s:number)=>Math.floor(s/60)+':'+(Math.floor(s*10)%600/10).toFixed(1).padStart(4,'0')
 const captions=['双语','只看德语','盲听']
+export function playlistPath(texts:string[]){
+ const ids=unique(texts.filter(recorded).map(s=>String(sounds[s][0])))
+ return 'listen/radio/'+ids.join('.')
+}
+function readSelection(value:string){
+ if(!/^\d{1,12}(?:\.\d{1,12}){0,149}$/.test(value))return
+ const ids=new Set(value.split('.'))
+ return new Set(originals.filter(c=>ids.has(String(sounds[c.de][0]))).map(c=>c.id))
+}
 export function Radio({ctx}:{ctx:Context}){
+ const selection=typeof window==='undefined'?'':location.hash.split('/')[2]||''
+ return <Playlist key={selection} selection={selection} ctx={ctx}/>
+}
+function Playlist({ctx,selection}:{ctx:Context,selection:string}){
+ const scope=useMemo(()=>readSelection(selection),[selection])
  const [q,Q]=useState(''),[level,L]=useState(levels[0]),[voice,F]=useState(voices[0]),[only,O]=useState(false)
  const [order,J]=useState<string[]>([]),[speed,S]=useState('1×'),[repeats,R]=useState('每句 1 遍'),[gap,G]=useState('间隔 1 秒'),[sub,U]=useState('双语')
  const [id,I]=useState(''),[show,H]=useState(false),[phase,P]=useState('ready'),[lap,B]=useState(1),[sec,T]=useState(0)
  const [endAt,E]=useState(0),[minutes,M]=useState('不限时')
  const [keep,K]=useState(false)
- const selected=useMemo(()=>pickClips(q,level,voice,ctx.p.saved,only),[q,level,voice,ctx.p.saved,only])
+ const selected=useMemo(()=>{
+  const matches=pickClips(q,level,voice,ctx.p.saved,only)
+  return scope?matches.filter(c=>scope.has(c.id)):matches
+ },[q,level,voice,ctx.p.saved,only,scope])
  const queue=useMemo(()=>{
   if(!order.length)return selected
   const pos=new Map(order.map((v,i)=>[v,i]))
   return selected.slice().sort((a,b)=>(pos.get(a.id)??1e5)-(pos.get(b.id)??1e5))
  },[order,selected])
- const currentId=id||('audio-'+ctx.p.lastLesson+'-'+ctx.p.lastLine)
+ const currentId=id||(scope?'first':'audio-'+ctx.p.lastLesson+'-'+ctx.p.lastLine)
  const index=Math.max(0,queue.findIndex(v=>v.id===currentId)),row=queue[index]
  const playing=phase==='audio'||phase==='gap',list=useRef<HTMLDivElement>(null)
  const player=useRef<VoiceControls|null>(null),timer=useRef(0),frame=useRef(0),cursor=useRef(0),started=useRef(0)
@@ -142,8 +159,8 @@ export function Radio({ctx}:{ctx:Context}){
  <span>{hasClip(ctx.p.saved,r.de,r.id)?<Bookmark size={14} fill="currentColor"/>:Math.ceil(r.wave.duration)+'s'}</span>
  </button>),[queue,index,playing,blind,ctx.p.saved])
  return <div className="radioRoom">
- <div className="heading"><div><button className="backStudio" onClick={()=>ctx.go('listen')}><ChevronLeft size={15}/>听力与跟读</button><h1>原声随身听</h1></div>
- <div className="switch">{['全部原声','我的收藏'].map((s,n)=><button key={s} aria-pressed={only===!!n} className={only===!!n?'chosen':''} onClick={()=>filter(()=>{O(!!n);Q('');L(levels[0]);F(voices[0])})}>{s}</button>)}</div></div>
+ <div className="heading"><div><button className="backStudio" onClick={()=>ctx.go('listen')}><ChevronLeft size={15}/>听力与跟读</button><h1>{scope?'词典原声':'原声随身听'}</h1></div>
+ <div className="switch">{[scope?'本组原声':'全部原声','我的收藏'].map((s,n)=><button key={s} aria-pressed={only===!!n} className={only===!!n?'chosen':''} onClick={()=>filter(()=>{O(!!n);Q('');L(levels[0]);F(voices[0])})}>{s}</button>)}</div></div>
  <div className="radioColumns">
  <div className="nowBox">
  {row?<><section className="radioStage" aria-label="当前原声">
@@ -178,9 +195,10 @@ export function Radio({ctx}:{ctx:Context}){
  <Select label="定时停止" value={minutes} options={['不限时','5 分钟','10 分钟','20 分钟','30 分钟']} change={s=>{M(s);E(parseInt(s)?Date.now()+parseInt(s)*60000:0)}}/>
  </div>
  <button className="earJump" onClick={()=>ctx.go('listen/ear/'+row.lesson)}>练这组辨词 <ArrowUpRight size={15}/></button><details key={row.id} className="radioCredit"><summary>本句来源</summary><SourceLine text={row.de}/></details>
- </section></>:<div className="empty"><Headphones/><h3>{only&&!q?'还没有符合条件的收藏':'没有匹配的原声'}</h3><p>试试别的关键词，或回到全部原声，点书签收藏句子。</p><button className="primary" onClick={()=>filter(()=>{Q('');F(voices[0]);L(levels[0]);O(false)})}>查看全部原声</button></div>}
+ </section></>:<div className="empty"><Headphones/><h3>{only&&!q?'还没有符合条件的收藏':'没有匹配的原声'}</h3><p>试试别的关键词，或回到全部原声，点书签收藏句子。</p><button className="primary" onClick={()=>scope?ctx.go('listen/radio'):filter(()=>{Q('');F(voices[0]);L(levels[0]);O(false)})}>查看全部原声</button></div>}
  </div>
- <section className="listBox"><div className="line"><h2>播放列表</h2><span>{queue.length} 句</span></div>
+ <section className="listBox"><div className="line"><h2>{scope?'词典例句':'播放列表'}</h2><span>{queue.length} 句</span></div>
+ {scope&&<button className="clearSource" onClick={()=>ctx.go('listen/radio')}>取消词典筛选 · 查看全部 {originals.length} 句 <ArrowUpRight size={14}/></button>}
  <Field value={q} set={s=>filter(()=>Q(s))} placeholder="搜场景、德语或中文"/>
  <div className="radioFilters"><Select value={level} label="原声等级" options={levels} change={s=>filter(()=>L(s))}/><Select value={voice} label="朗读者" options={voices} change={s=>filter(()=>F(s))}/></div>
  <div className="radioQueue" ref={list}>

@@ -3,6 +3,7 @@ import {useEffect,useMemo,useRef,useState,type KeyboardEvent} from 'react'
 import {ArrowLeft,ArrowRight,Bookmark,Check,ChevronDown,ChevronLeft,ChevronRight,Copy,History,Keyboard,MoreHorizontal,Pause,Play,Search,Star,Volume2,X,AudioLines,BookOpen,PanelTop,BookMarked,NotebookPen,Plus,RotateCcw} from 'lucide-react'
 import {strip,baseInfo,getLex,asHit,part,expandKey,loadIndex,clean,findLex,extendedForms,initialHit,toWord,type Lex,type Hit} from './lex'
 import {Flash,Field,Listen,Save,unique,type Context} from './ui'
+import {playlistPath,pickClips} from './radio'
 import {SpeechInput} from './reader'
 import {Stack} from './stack'
 import {recorded,SourceLine,speaker} from './voice-credits'
@@ -88,6 +89,62 @@ function formInfo(row:Lex){
  if(row.p==='a')return [['比较级',f[0]?.[1]],['最高级',f[0]?.[2]]].filter(([,v])=>!!v)
  return []
 }
+type VoicePair={de:string,zh:string,answer:string}
+function WordEar({ctx,pairs}:{ctx:Context,pairs:VoicePair[]}){
+ const [round,R]=useState<VoicePair[]>([]),[idx,I]=useState(0),[checked,C]=useState(false),[draft,D]=useState(''),[mistakes,M]=useState<VoicePair[]>([])
+ const [hint,H]=useState(false),[playing,P]=useState(false)
+ const voice=useRef<VoiceControls|null>(null),field=useRef<HTMLInputElement>(null),locked=useRef(false)
+ const r=round[idx]
+ function stop(){voice.current?.stop();P(false)}
+ function play(item:VoicePair,rate=1){
+  stop();P(true)
+  voice.current=playGerman(item.de,rate,()=>P(false),msg=>{P(false);ctx.notify(msg)},0,()=>P(false))
+ }
+ useEffect(()=>()=>voice.current?.stop(),[])
+ function show(items:VoicePair[],n:number){
+  stop();locked.current=false;D('');I(n);H(false);C(false)
+  if(items[n]){play(items[n]);requestAnimationFrame(()=>field.current?.focus())}
+ }
+ function begin(items:VoicePair[]){
+  const take=items.slice(0,10)
+  R(take);M([]);show(take,0)
+ }
+ const normalized=draft.trim().normalize('NFC')
+ const correct=r&&r.answer===normalized
+ function judge(){
+  if(checked){show(round,idx+1);return}
+  if(locked.current||!r)return
+  locked.current=true
+  C(true)
+  if(!correct)M([...mistakes,r])
+  const key=stamp()+'-查词听写'
+  ctx.save({practice:{...ctx.p.practice,[key]:(ctx.p.practice[key]||0)+1}})
+ }
+ function insert(ch:string){
+  const el=field.current
+  if(!el)return
+  const a=el.selectionStart??draft.length,b=el.selectionEnd??a
+  D(draft.slice(0,a)+ch+draft.slice(b));el.focus()
+  requestAnimationFrame(()=>el.setSelectionRange(a+1,a+1))
+ }
+ if(!pairs.length)return null
+ if(!round.length)return <div className="termAudio"><button onClick={()=>ctx.go(playlistPath(pairs.map(x=>x.de)))}><AudioLines size={18}/>原声连播 · {pairs.length} 句</button>
+ <button onClick={()=>begin(pairs)}><NotebookPen size={16}/>听写这个词</button></div>
+ return <section className="termQuiz">
+ <div className="line"><b>{r?'原声听写　'+(idx+1)+' / '+round.length:'答对 '+(round.length-mistakes.length)+' / '+round.length+' 题'}</b>
+ <button className="minor" onClick={()=>{stop();R([])}}>退出听写</button></div>
+ {r?<><div className="termSentence" lang="de">{r.de.split(/([a-zA-ZäöüßÄÖÜẞéÉ]+(?:[-’'][a-zA-ZäöüßÄÖÜẞéÉ]+)*)/g).map((v,j)=>j%2&&v===r.answer?<mark key={j}>{checked?v:'　　　'}</mark>:v)}</div>
+ {hint||checked?<p>{r.zh}</p>:<button className="minor" onClick={()=>H(true)}>看中文提示</button>}
+ <div className="termInput"><button onClick={()=>play(r)} aria-label="重听例句">{playing?<AudioLines size={18}/>:<Volume2 size={19}/>}</button>
+ <input ref={field} lang="de" value={draft} onChange={e=>D(e.target.value)} placeholder="按原句填写，区分大小写" maxLength={60} aria-label="原声听写填空" autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false} readOnly={checked} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing&&!e.repeat){e.preventDefault();judge()}}}/>
+ <button onClick={()=>play(r,.8)}>0.8×</button></div>
+ {checked?<strong role="status">{correct?'答对了！':normalized.toLowerCase()===r.answer.toLowerCase()?'注意大小写，应写作 '+r.answer:'原句用的是 '+r.answer}</strong>:<div className="termKeys">{Array.from('äöüßÄÖÜ').map(ch=><button key={ch} onClick={()=>insert(ch)}>{ch}</button>)}</div>}
+ <button className="primary" onClick={judge}>{checked?idx===round.length-1?'查看听写成绩':'下一句':normalized?'核对答案':'显示答案'}</button>
+ <details className="radioCredit"><summary>录音与原句来源</summary><SourceLine text={r.de}/></details>
+ </>:<><p>{mistakes.length?'再听一遍这些词　'+unique(mistakes.map(x=>x.answer)).join('、'):'本组听写完成'}</p>
+ <div className="line"><button className="minor" onClick={()=>begin(pairs)}>再练一次</button>{!!mistakes.length&&<button className="primary" onClick={()=>begin(mistakes)}>只练错题</button>}</div></>}
+ </section>
+}
 function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
  const [remote,set]=useState<Lex>(),[tab,T]=useState('释义'),[busy,B]=useState(false),[problem,E]=useState(false)
  const core=hit.word?baseInfo(hit.word):undefined
@@ -104,7 +161,7 @@ function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
   return()=>{keep=false}
  },[hit.key])
  useEffect(()=>N(ctx.p.notes?.[hit.key]||''),[hit.key,ctx.p.notes?.[hit.key]])
- const lines=useMemo(()=>{
+ const {lines,voices}=useMemo(()=>{
   const items:[string,string][]=[]
   
   for(const pair of Object.hasOwn(examples,head)?examples[head]:[])if(!items.some(e=>e[0]===pair[0]))items.push(pair)
@@ -116,7 +173,13 @@ function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
    if(contains(w.example)&&!items.some(v=>v[0]===w.example))items.push([w.example,w.translation])
    if(items.length>=8)break
   }
-  return items.sort((a,b)=>Number(recorded(b[0]))-Number(recorded(a[0])))
+  const voices:VoicePair[]=[]
+  for(const [de,zh] of items){
+   if(!recorded(de))continue
+   const answer=de.match(/[a-zA-ZäöüßÄÖÜẞéÉ]+(?:[-’'][a-zA-ZäöüßÄÖÜẞéÉ]+)*/g)?.find(v=>tokens.has(v.toLowerCase()))
+   if(answer)voices.push({de,zh,answer})
+  }
+  return {lines:items.sort((a,b)=>Number(recorded(b[0]))-Number(recorded(a[0]))),voices}
  },[head,hit.key,d])
  const variants=d?formInfo(d):[]
  const source=encodeURIComponent(head)
@@ -141,7 +204,8 @@ function Lookup({ctx,hit}:{ctx:Context,hit:Hit}){
  </>}
  {(tab==='释义'||tab==='例句')&&!!lines.length&&<div className="exampleList">
  <div className="line"><h3>双语例句</h3>{tab==='释义'&&lines.length>3&&<button className="minor" onClick={()=>T('例句')}>全部 {lines.length} 句</button>}</div>
- {lines.slice(0,tab==='释义'?3:lines.length).map(([de,zh])=><div className="exampleLine" key={de}><div><ReadLine ctx={ctx} text={de} mark={head}/><p>{zh}{recorded(de)&&<button className="originalTag" title="打开原声跟读" onClick={()=>{const l=lessons.find(x=>x.lines.some(r=>r[0]===de));if(l)ctx.go('listen/'+l.id+'/'+l.lines.findIndex(r=>r[0]===de))}}>原声跟读</button>}</p></div><PlayWord text={de} ctx={ctx} label={'朗读例句 '+de}/></div>)}</div>}
+ <WordEar ctx={ctx} pairs={voices}/>
+ {lines.slice(0,tab==='释义'?3:lines.length).map(([de,zh])=><div className="exampleLine" key={de}><div><ReadLine ctx={ctx} text={de} mark={voices.find(c=>c.de===de)?.answer||head}/><p>{zh}{recorded(de)&&<button className="originalTag" title="打开原声跟读" onClick={()=>{const l=lessons.find(x=>x.lines.some(r=>r[0]===de));if(l)ctx.go('listen/'+l.id+'/'+l.lines.findIndex(r=>r[0]===de))}}>原声跟读</button>}</p></div><PlayWord text={de} ctx={ctx} label={'朗读例句 '+de}/></div>)}</div>}
  {(tab==='词形'||tab==='动词变位')&&d&&<Grammar row={d} ctx={ctx}/>}
  {tab==='笔记'&&<div className="notePad"><textarea rows={5} maxLength={700} placeholder="写下搭配、易错点，或者自己造个句子…" aria-label="单词笔记" value={note} onChange={e=>N(e.target.value)}/><div className="line"><small>{note.length} / 700</small>
  <button className="primary" disabled={note===(ctx.p.notes?.[hit.key]||'')} onClick={()=>{const notes={...ctx.p.notes};if(note.trim())notes[hit.key]=note.trim();else delete notes[hit.key];if(note.trim()&&w.id.startsWith('mine-wb-')&&!ctx.p.custom.some(v=>v.id===w.id)){
@@ -158,6 +222,8 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
  const [more,M]=useState<Hit[]>([]),[busy,B]=useState(false),[loaded,L]=useState(false),[failed,E]=useState(false)
  const input=useRef<HTMLInputElement>(null),parent=useRef<HTMLDivElement>(null)
  const data=useMemo(()=>findLex(q,more,ctx.p.custom),[q,more,loaded,ctx.p.custom])
+ const clips=useMemo(()=>q.trim().replace(/[?!.。？！]+$/,'').length>1?pickClips(q.trim().replace(/[?!.。？！]+$/,''),'所有等级','所有声音',[],false):[],[q])
+ function listen(){enter.current='';O(false);K(false);ctx.go(playlistPath(clips.map(r=>r.de)))}
  const at=Math.min(pos,data.length-1)
  const enter=useRef('')
  const listid=quick?'quick-options':'lookup-options'
@@ -189,6 +255,7 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
     enter.current=''
     const top=findLex(q,extra,ctx.p.custom)[0]
     if(top){accept(top);return}
+    if(clips.length){listen();return}
    }
    if(quick&&value===q&&!open){
     const opts=findLex(q,extra,ctx.p.custom)
@@ -201,7 +268,9 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
  function onKey(e:KeyboardEvent<HTMLInputElement>){
   if(e.nativeEvent.isComposing||e.keyCode===229)return
   if(e.key==='Escape'&&(open||keypad)){e.preventDefault();e.stopPropagation();enter.current='';K(false);O(false);return}
+  if(e.key==='Enter'&&clips.length&&e.altKey){e.preventDefault();listen();return}
   if(e.key==='Enter'&&busy&&q.trim()&&(!data.length||(data[0].score||0)<160)&&pos===0){e.preventDefault();enter.current=q;return}
+  if(e.key==='Enter'&&clips.length&&!data.length){e.preventDefault();listen();return}
   if(e.key==='Enter'&&data.length){e.preventDefault();accept(data[Math.max(0,at)]);return}
   if(data.length&&['ArrowUp','ArrowDown'].includes(e.key)){
    e.preventDefault();O(true)
@@ -217,10 +286,11 @@ function SearchField({ctx,pick,value='',quick=false}:{ctx:Context,pick:(h:Hit)=>
  <button aria-label="输入德语特殊字符" aria-pressed={keypad} title="德语字符" onClick={()=>K(!keypad)}><Keyboard size={21}/></button></div>
  {keypad&&<div className="umlautKeys">{Array.from('äöüßÄÖÜ').map(ch=><button key={ch} onClick={()=>{const field=input.current!,a=field.selectionStart??q.length,b=field.selectionEnd??a;Q(q.slice(0,a)+ch+q.slice(b));O(true);field.focus({preventScroll:true});requestAnimationFrame(()=>field.setSelectionRange(a+1,a+1))}}>{ch}</button>)}</div>}
  {open&&q.trim()&&<div className="lookupList" id={listid} role="listbox" aria-label="词条联想">
+ {!!clips.length&&<button className="termSuggestion" role="option" aria-selected={false} onClick={listen}><AudioLines size={17}/><span>听原声例句 · {clips.length} 句</span><small lang="de">{clips[0].de}</small><ChevronRight size={16}/></button>}
  {data.map((h,n)=><div key={h.key} className="lexMatch" role="option" id={listid+n} aria-selected={at===n} onPointerMove={e=>{if(e.pointerType==='mouse')P(n)}} onClick={()=>accept(h)}>
  <div><strong lang="de">{h.w}</strong><small>{h.via?'原形 · ':''}{part(h.p)}</small></div><span>{h.d}</span></div>)}
  {busy&&<small className="lookupInfo" role="status">正在查扩展词库…</small>}
- {!data.length&&!busy&&<div className="lookupMiss"><b>{failed?'扩展词典暂时不可用':'没找到这个词'}</b><small>可以检查拼写，或在全站查例句、学校和办事指南。</small>
+ {!data.length&&!clips.length&&!busy&&<div className="lookupMiss"><b>{failed?'扩展词典暂时不可用':'没找到这个词'}</b><small>可以检查拼写，或在全站查例句、学校和办事指南。</small>
  <button className="minor" onClick={()=>ctx.open('search')}>打开全站搜索</button></div>}
  </div>}
  </div>

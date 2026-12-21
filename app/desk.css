@@ -228,3 +228,16 @@ body>.toast,.workspace~.toast{bottom:calc(78px + env(safe-area-inset-bottom));z-
 }
 @media(prefers-reduced-motion:no-preference){.earCard{animation:earAppear .23s ease-out}@keyframes earAppear{from{opacity:.4;transform:translateY(5px)}}.earRoom button:active{transform:scale(.975)}}
 
+.termAudio,.termAudio button,.termSuggestion,.termInput,.termKeys,.clearSource{display:flex;align-items:center}
+.termAudio{flex-wrap:wrap;gap:8px;margin:12px 0 6px}.termAudio button,.clearSource{color:#145cc8;background:#edf4ff;gap:6px;justify-content:center;font-size:.87rem;min-height:38px;padding:7px 13px;border-radius:12px}
+.termAudio button:hover,.clearSource:hover,.termSuggestion:hover{background:#deebfe}.clearSource{margin:8px 0;width:100%}
+.lookupList .termSuggestion{color:#195cbe;background:#f1f6ff;border-radius:10px;padding:12px;width:100%;font-size:.9rem;gap:9px;text-align:left}
+.termSuggestion span{white-space:nowrap}.termSuggestion small{color:#4e637e;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exampleList:has(.termQuiz)>.exampleLine{display:none}
+.termQuiz{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;background:#f4f7fc;padding:20px;border-radius:18px;margin:14px 0}
+.termQuiz .termSentence{font-size:1.3rem;line-height:1.5;color:#101e38;font-weight:550;overflow-wrap:anywhere}.termSentence mark{border-radius:5px;color:#1059bd;background:#dbeaff;border-bottom:2px solid #6cacf4}
+.termQuiz p{color:#4e5c6b;font-size:.94rem}.termQuiz .minor{justify-self:start}.termQuiz .radioCredit{margin-top:0}
+.termInput{border:1px solid #d6dfea;background:#fff;border-radius:13px;gap:3px}.termInput:focus-within{border-color:#4087e0;box-shadow:0 0 0 3px #1673ed12}.termInput input{background:none;box-shadow:none;outline:none;font-size:16px;min-width:0;width:100%;padding:10px 0;border:none}
+.termInput button,.termKeys button{min-width:38px;height:44px;color:var(--blue);display:grid;place-items:center}.termInput button:last-child{padding-right:8px;font-size:.86rem;flex:none}
+.termKeys{gap:5px}.termKeys button{color:#183354;background:white;border-radius:9px;flex:1;min-width:0;height:38px;box-shadow:0 1px 2px #225e9714}.termKeys button:hover{background:#e9f1ff}
+@media(max-width:560px){.termQuiz{padding:14px;gap:12px}.termQuiz .termSentence{font-size:1.15rem}.termAudio{gap:6px}.termAudio button{flex:1 1 auto;padding:7px 8px;font-size:.82rem;min-height:41px}.termKeys{gap:4px}.termSuggestion small{font-size:.8rem}.lookupList .termSuggestion{font-size:.84rem;padding:11px 9px;gap:6px}}
