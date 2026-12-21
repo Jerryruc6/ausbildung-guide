@@ -69,3 +69,19 @@ for(const text of live){
 }
 assert.equal(digests.size,live.length)
 console.log('Verified original recordings',digests.size)
+
+const earData=JSON.parse(readFileSync('app/ear-data.json'))
+const earLessons=lessons.filter(l=>l.kind==='真人原声')
+assert.deepEqual(Object.keys(earData).sort(),earLessons.map(l=>l.id).sort())
+for(const l of earLessons){
+ assert.equal(earData[l.id].length,l.lines.length)
+ l.lines.forEach(([de],i)=>{
+  const options=earData[l.id][i]
+  assert.equal(options.length,3)
+  assert.equal(new Set(options.map(s=>s.trim().toLowerCase())).size,3)
+  assert.ok(options.every(s=>s.length>0))
+  assert.equal(de.split(options[0]).length,2,de)
+  assert.ok(de.split(/[^a-zA-ZäöüßÄÖÜẞéÉ’-]+/).includes(options[0]),de)
+ })
+}
+console.log('Native cloze exercises verified',Object.values(earData).flat().length)

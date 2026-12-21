@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState,useMemo} from 'react'
 import {Mic,Square,Play,Pause,SkipBack,SkipForward,Repeat,Repeat1,Check,Headphones,Volume2,RotateCcw,BookOpen,AudioLines} from 'lucide-react'
 import {ReadLine} from './read-line'
+import {Ear} from './ear'
 import {Radio} from './radio'
 import {lessons} from './dialogues'
 import {playGerman,stopVoice,waveData,type VoiceControls} from './audio'
@@ -245,6 +246,7 @@ function Rebuild({de,zh,next,before}:{de:string,zh:string,next:()=>void,before:(
  <div className="line"><button className="minor" onClick={()=>{P([]);F(false)}}>重新排列</button><button className="primary" disabled={picked.length<tokens.length} onClick={()=>{if(good){before();next()}else F(true)}}>{good?'继续':'核对原句'}</button></div></div>
 }
 export function Studio({ctx}:{ctx:Context}){
+ if(ctx.route==='ear')return <Ear ctx={ctx}/>
  if(ctx.route==='radio')return <Radio ctx={ctx}/>
  return <Lessons ctx={ctx}/>
 }
@@ -264,7 +266,7 @@ function Lessons({ctx}:{ctx:Context}){
   I((same||next[0]).id)
  }
  function choose(l:Lesson){I(l.id);window.scrollTo({top:0,behavior:'instant'})}
- return <><div className="heading"><div><h1>听力与跟读</h1><p>Hören & Nachsprechen</p></div><button className="radioEntry" onClick={()=>ctx.go('listen/radio')}><Headphones size={18}/>原声随身听</button></div>
+ return <><div className="heading"><div><h1>听力与跟读</h1><p>Hören & Nachsprechen</p></div><div className="earLinks"><button className="radioEntry" onClick={()=>ctx.go('listen/ear')}><AudioLines size={18}/>原声辨词</button><button className="radioEntry" onClick={()=>ctx.go('listen/radio')}><Headphones size={18}/>原声随身听</button></div></div>
  <div className="line tabline listeningTabs"><div className="switch">{modes.map((m,i)=><button key={m} className={i===mode?'chosen':''} aria-pressed={i===mode} onClick={()=>M(i)}>{m}</button>)}</div><div className="episodepick"><Select label="选择场景" value={lesson.title} options={items.map(l=>l.title)} change={t=>choose(items.find(l=>l.title===t)!)}/></div></div>
  <div className="voiceChoices" role="group" aria-label="音频来源">{['全部','真人原声','合成示范'].map((s,k)=><button key={s} aria-pressed={kind===k} onClick={()=>filter(k)}>{s}<small>{collection(k).length}</small></button>)}{kind===1&&<Select label="原声朗读者" value={who} options={['全部声音',...unique(collection(1).map(l=>speaker(l.lines[0][0])))]} change={n=>{Who(n);const subset=bySpeaker(n);if(!subset.includes(lesson)){const match=subset.find(x=>x.level===level);if(!match)L('所有等级');I((match||subset[0]).id)}}}/>}</div>
  <div className="split"><Section title={lesson.title} action={ctx.p.lessons.includes('studio-'+mode+'-'+lesson.id)?<small><Check size={16}/> 已完成</small>:null}>

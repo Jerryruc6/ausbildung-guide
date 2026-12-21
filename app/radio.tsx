@@ -54,7 +54,7 @@ export function Radio({ctx}:{ctx:Context}){
  }
  function runFrame(){
   cancelAnimationFrame(frame.current)
-  const tick=()=>{const t=player.current?.clock();if(t)progress(t.sec);frame.current=requestAnimationFrame(tick)}
+  const tick=()=>{const t=player.current?.clock();if(t&&Math.abs(t.sec-cursor.current)>=.035)progress(t.sec);frame.current=requestAnimationFrame(tick)}
   frame.current=requestAnimationFrame(tick)
  }
  function start(r:Clip,pass=1,position=0){
@@ -136,6 +136,11 @@ export function Radio({ctx}:{ctx:Context}){
   ctx.save({saved:toggleClip(ctx.p.saved,row.de,row.id)})
  }
  const blind=sub==='盲听',duration=row?.wave.duration||1
+ const queueButtons=useMemo(()=>queue.map((r,j)=><button aria-current={j===index} key={r.id} onClick={()=>start(r)}>
+ <span>{index===j&&playing?<AudioLines size={16}/>:String(j+1).padStart(2,'0')}</span>
+ <div><b lang={blind?'zh':'de'}>{blind?r.topic:r.de}</b><small>{r.level} · {blind?r.voice:r.topic}</small></div>
+ <span>{hasClip(ctx.p.saved,r.de,r.id)?<Bookmark size={14} fill="currentColor"/>:Math.ceil(r.wave.duration)+'s'}</span>
+ </button>),[queue,index,playing,blind,ctx.p.saved])
  return <div className="radioRoom">
  <div className="heading"><div><button className="backStudio" onClick={()=>ctx.go('listen')}><ChevronLeft size={15}/>听力与跟读</button><h1>原声随身听</h1></div>
  <div className="switch">{['全部原声','我的收藏'].map((s,n)=><button key={s} aria-pressed={only===!!n} className={only===!!n?'chosen':''} onClick={()=>filter(()=>{O(!!n);Q('');L(levels[0]);F(voices[0])})}>{s}</button>)}</div></div>
@@ -172,16 +177,12 @@ export function Radio({ctx}:{ctx:Context}){
  <Select label="间隔时间" value={gap} options={['无间隔','间隔 1 秒','间隔 3 秒','间隔 5 秒']} change={G}/>
  <Select label="定时停止" value={minutes} options={['不限时','5 分钟','10 分钟','20 分钟','30 分钟']} change={s=>{M(s);E(parseInt(s)?Date.now()+parseInt(s)*60000:0)}}/>
  </div>
- <details key={row.id} className="radioCredit"><summary>本句来源</summary><SourceLine text={row.de}/></details>
+ <button className="earJump" onClick={()=>ctx.go('listen/ear/'+row.lesson)}>练这组辨词 <ArrowUpRight size={15}/></button><details key={row.id} className="radioCredit"><summary>本句来源</summary><SourceLine text={row.de}/></details>
  </section></>:<div className="empty"><Headphones/><h3>{only&&!q?'还没有符合条件的收藏':'没有匹配的原声'}</h3><p>试试别的关键词，或回到全部原声，点书签收藏句子。</p><button className="primary" onClick={()=>filter(()=>{Q('');F(voices[0]);L(levels[0]);O(false)})}>查看全部原声</button></div>}
  </div>
  <section className="listBox"><div className="line"><h2>播放列表</h2><span>{queue.length} 句</span></div>
  <Field value={q} set={s=>filter(()=>Q(s))} placeholder="搜场景、德语或中文"/>
  <div className="radioFilters"><Select value={level} label="原声等级" options={levels} change={s=>filter(()=>L(s))}/><Select value={voice} label="朗读者" options={voices} change={s=>filter(()=>F(s))}/></div>
  <div className="radioQueue" ref={list}>
- {queue.map((r,j)=><button aria-current={j===index} key={r.id} onClick={()=>start(r)}>
- <span>{index===j&&playing?<AudioLines size={16}/>:String(j+1).padStart(2,'0')}</span>
- <div><b lang={blind?'zh':'de'}>{blind?r.topic:r.de}</b><small>{r.level} · {blind?r.voice:r.topic}</small></div>
- <span>{hasClip(ctx.p.saved,r.de,r.id)?<Bookmark size={14} fill="currentColor"/>:Math.ceil(r.wave.duration)+'s'}</span>
- </button>)}</div></section></div></div>
+ {queueButtons}</div></section></div></div>
 }
