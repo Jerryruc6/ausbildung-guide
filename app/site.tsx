@@ -1,10 +1,10 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
-import {Bookmark,CalendarDays,Calculator,ClipboardCheck,Search,Wallet,Menu,X,UserRound,Plus,LibraryBig,Files,MessageSquareText,Check,GraduationCap,Languages,BookOpen,Layers,MapPin} from 'lucide-react'
+import {Share2,Bookmark,CalendarDays,Calculator,ClipboardCheck,Search,Wallet,Menu,X,UserRound,Plus,LibraryBig,Files,MessageSquareText,Check,GraduationCap,Languages,BookOpen,Layers,MapPin} from 'lucide-react'
 import {DeckStage} from './deck-stage'
 import {Landing,Chapters,QuickListen} from './cinema'
 import {allGuides} from './all'
-import {type Context,Flash,Section,Mark} from './ui'
+import {direct,type Context,Flash,Section,Mark} from './ui'
 
 export const tools=[
  ['申请进度','申请状态、材料与截止日','tracker',Files],
@@ -15,8 +15,8 @@ export const tools=[
  ['德语邮件助手','预约、看房、求职与咨询','letter',MessageSquareText]
 ] as const
 const nav=[
- {name:'德语学习',to:'learn',big:[['单词卡','learn'],['听写练习','learn/listen'],['听力与跟读','listen'],['歌德备考','exam']],links:[['中译德','learn/write'],['语法练习','learn/grammar'],['阅读训练','exam/read'],['错题本','learn/errors']],more:[['词库','learn/library'],['德语小测','@test'],['德语进度规划','@plan'],['添加单词','@add']]},
- {name:'听力跟读',to:'listen',big:[['影子跟读','listen'],['听力测验','listen/quiz'],['情景对话','listen/dialogue']],links:[['火车站广播','listen/platform'],['预约医生','listen/doctor'],['合租看房','listen/flat'],['双元制面试','listen/interview']],more:[['歌德备考','exam'],['单词听写','learn/listen'],['错题本','learn/errors']]},
+ {name:'德语学习',to:'learn',big:[['德汉词典','dictionary'],['单词卡','learn'],['听写练习','learn/listen'],['听力与跟读','listen'],['歌德备考','exam']],links:[['生词本','notebook'],['双语精读','reader'],['中译德','learn/write'],['语法练习','learn/grammar'],['阅读训练','exam/read'],['错题本','learn/errors']],more:[['词库','learn/library'],['德语小测','@test'],['德语进度规划','@plan'],['添加单词','@add']]},
+ {name:'听力跟读',to:'listen',big:[['原声随身听','listen/radio'],['原声辨词','listen/ear'],['影子跟读','listen'],['听力测验','listen/quiz'],['情景对话','listen/dialogue']],links:[['火车站广播','listen/platform'],['预约医生','listen/doctor'],['合租看房','listen/flat'],['双元制面试','listen/interview']],more:[['歌德备考','exam'],['单词听写','learn/listen'],['错题本','learn/errors']]},
  {name:'德国生活',to:'life',big:[['所有生活指南','life'],['落地办事','life/arrive'],['找房与搬家','life/house'],['日常购物','life/food']],links:[['看病与医保','life/health'],['出行与交通','life/travel'],['职场与税务','life/work'],['社区与家庭','life/community']],more:[['我的办事清单','life/saved'],['生活费预算','@budget'],['德国新闻','life/news'],['紧急求助','!health-help']]},
  {name:'大学留学',to:'study',big:[['探索专业','study'],['本科项目','study/bachelor'],['硕士项目','study/master']],links:[['申请流程','study/process'],['留学资讯','study/news'],['APS 审核','!aps'],['留学签证','visa/study']],more:[['申请模拟器','@calc'],['我的申请','@tracker'],['给学校写信','@letter/uni'],['生活费预算','@budget']]},
  {name:'签证申请',to:'visa',big:[['签证与入境','visa'],['留学与预科','visa/study'],['职业培训','visa/training'],['双元大学','visa/dual']],links:[['工作签证','visa/work'],['欧盟蓝卡','visa/blue'],['机会卡','visa/chance'],['家庭团聚','visa/family']],more:[['语言班','visa/language'],['探亲访友','visa/visit'],['旅游签证','visa/tour'],['申根停留试算','@stay']]},
@@ -49,15 +49,17 @@ export function Header({ctx,page,signedIn}:{ctx:Context,page:string,signedIn:boo
  <div className="head"><a className="logo" href="#home" onPointerEnter={e=>{if(e.pointerType==='mouse')close()}} onClick={e=>{e.preventDefault();select('home')}} aria-label="德途首页"><Mark/><b>德途</b></a>
  <nav aria-label="主导航">{nav.map(({name,to},i)=><a key={to} href={'#'+to} aria-expanded={show===i} aria-current={page===to?'page':undefined} onPointerEnter={e=>e.pointerType==='mouse'&&intent(i)} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();Show(i);setTimeout(()=>header.current?.querySelector<HTMLButtonElement>('.mega button')?.focus(),20)}}} onClick={e=>{if(e.ctrlKey||e.metaKey)return;e.preventDefault();select(to)}}>{name}</a>)}</nav>
  <div className="user" onPointerEnter={e=>{if(e.pointerType==='mouse'&&!mobile)close()}}>
+ <button className="headDict" aria-label="德汉词典" onClick={()=>select('dictionary')}>词典</button>
  <button className="searchOpen" aria-label="搜索" aria-keyshortcuts="/ Control+K Meta+K" title="全站搜索（/ 或 Ctrl / ⌘ + K）" onClick={()=>select('@search')}><Search/><kbd aria-hidden="true">/</kbd></button>
  <button aria-label="我的收藏" className="hasbook" onClick={()=>select('@saved')}><Bookmark/>{ctx.p.saved.length>0&&<i/>}</button>
- <button aria-label={signedIn?'个人中心':'登录或注册'} className={signedIn?'signedUser':'enterUser'} onClick={()=>select('@profile')}>{signedIn?<UserRound/>:<span>登录</span>}</button>
+ <button aria-label="微信直达" title="微信直达" onClick={()=>select('@wechat')}><Share2/></button>
+ <button aria-label={signedIn?'个人中心':direct()?'访客记录':'登录或注册'} className={signedIn||direct()?'signedUser':'enterUser'} onClick={()=>select('@profile')}>{signedIn||direct()?<UserRound/>:<span>登录</span>}</button>
  <button className="menubtn" aria-label={mobile?'关闭菜单':'打开菜单'} aria-expanded={mobile} ref={toggle} onClick={()=>{close();Mobile(!mobile)}}>{mobile?<X/>:<Menu/>}</button></div></div>
  {menu&&!mobile&&<div className="mega" onPointerEnter={()=>clearTimeout(hover.current)}><div key={show}>{[menu.big,menu.links,menu.more].map((links,i)=><div key={i}><small>{[menu.name,'更多内容','快捷入口'][i]}</small>{links.map(([name,s])=><button key={name} onClick={()=>select(s)}>{name}</button>)}</div>)}</div></div>}
  {mobile&&<div className="mobilemenu"><div>{nav.map(({name,to,big,links,more},i)=><div className="mobitem" key={to}>
  <div><a href={'#'+to} onClick={e=>{e.preventDefault();select(to)}}>{name}</a><button aria-expanded={show===i} aria-label={'展开'+name} onClick={()=>Show(show===i?-1:i)}><Plus/></button></div>
  {show===i&&<section>{[...big,...links,...more].map(([name,s])=><button key={name} onClick={()=>select(s)}>{name}</button>)}</section>}
- </div>)}<div className="mobfoot"><button onClick={()=>select('@tracker')}>申请进度</button><button onClick={()=>select('@journey')}>赴德路线清单</button><button onClick={()=>select('@profile')}>我的德途</button></div></div></div>}
+ </div>)}<div className="mobfoot"><button onClick={()=>select('dictionary')}>德汉词典</button><button onClick={()=>select('notebook')}>生词本</button><button onClick={()=>select('@tracker')}>申请进度</button><button onClick={()=>select('@journey')}>赴德路线清单</button><button onClick={()=>select('@profile')}>我的德途</button></div></div></div>}
  </header></>
 }
 function Toolbox({ctx}:{ctx:Context}){
@@ -77,6 +79,6 @@ export function Home({ctx}:{ctx:Context}){
 export function Footer({ctx}:{ctx:Context}){
  return <footer><div className="wrap">
  <div className="footlinks">{nav.map(g=><div key={g.to}><a href={'#'+g.to}>{g.name}</a>{g.big.slice(0,3).map(([t,s])=><button key={s} onClick={()=>jump(ctx,s)}>{t}</button>)}</div>)}</div>
- <div className="footline"><span><Mark/>德途 Deutschweg</span><button onClick={()=>ctx.open('sources')}>数据更新</button><button onClick={()=>ctx.open('privacy')}>使用与隐私</button><button onClick={()=>ctx.open('profile')}>我的德途</button></div>
+ <div className="footline"><span><Mark/>德途 Deutschweg</span><button onClick={()=>ctx.open('wechat')}>微信直达</button><button onClick={()=>ctx.open('sources')}>数据更新</button><button onClick={()=>ctx.open('privacy')}>使用与隐私</button><button onClick={()=>ctx.open('profile')}>我的德途</button></div>
  </div></footer>
 }

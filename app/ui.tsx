@@ -32,8 +32,8 @@ export const initial:Profile={applications:[],lessons:[],studyLevel:"",track:'�
 export type Entity=Job|Uni|Guide|Word
 export type Action=(x:Entity|string|null)=>void
 export type Context={p:Profile,save:(v:Partial<Profile>)=>void,open:Action,go:(v:string)=>void,star:(v:Entity)=>void,notify:(s:string)=>void,deck:Word[],jobs:Job[],now:number,route:string,compare:Opportunity[],setCompare:(items:Opportunity[])=>void}
-export const names=['德汉词典','单词复习','双元制','大学留学','德国生活','实用工具','签证申请','听力与跟读','歌德备考','生词本','场景练习','双语精读']
-export const paths=['home','learn','jobs','study','life','tools','visa','listen','exam','notebook','discover','reader']
+export const names=['德途首页','单词复习','双元制','大学留学','德国生活','实用工具','签证申请','听力与跟读','歌德备考','生词本','德汉词典','双语精读']
+export const paths=['home','learn','jobs','study','life','tools','visa','listen','exam','notebook','dictionary','reader']
 export const headings=['','Deutsch lernen','Ausbildung & Duales Studium','Studium','Leben in Deutschland','Werkzeuge']
 export const unique=(a:string[])=>Array.from(new Set(a))
 export function Mark(){return <svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M3 4.3c3.4-.4 7.7 1.1 10.9 3.6v20.2A19.4 19.4 0 0 0 3 24.4zM17 8C20 5.7 25.2 3.9 29.2 4.2V13l-12.2 6zM17 22.4l12.2-6v8A23 23 0 0 0 17 28.1z"/></svg>}

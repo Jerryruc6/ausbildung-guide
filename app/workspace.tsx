@@ -5,7 +5,7 @@ import {direct,setDialog,type Context,Mark} from './ui'
 import {jump} from './site'
 
 const links=[
- ['德汉词典','home',BookOpenText],
+ ['德汉词典','dictionary',BookOpenText],
  ['生词本','notebook',BookMarked],
  ['单词复习','learn',Layers3],
  ['听力跟读','listen',AudioLines],
@@ -16,7 +16,7 @@ const links=[
  ['大学留学','study',GraduationCap],
  ['双元制','jobs',BriefcaseBusiness],
  ['实用工具','tools',WalletCards],
- ['场景练习','discover',Compass]
+ ['德途首页','home',Home]
 ] as const
 const bottom=[links[0],links[2],links[3],links[6]]
 export function ShareEntry({ctx,page}:{ctx:Context,page:string}){
@@ -63,7 +63,7 @@ export function Workspace({ctx,page,member,account,children}:{ctx:Context,page:s
  },[menu])
  const collapse=()=>{try{localStorage.setItem('de-compact',rail?'0':'1')}catch{}compact(!rail)}
  const side=(mobile:boolean)=><>
- <div className="railBrand"><button className="railLogo" aria-label="德途词典首页" onClick={()=>navigate('home')}><Mark/><strong>德途</strong></button>
+ <div className="railBrand"><button className="railLogo" aria-label="德途首页" onClick={()=>navigate('home')}><Mark/><strong>德途</strong></button>
  <button className="bareIcon" aria-label={mobile?'关闭菜单':rail?'展开侧栏':'收起侧栏'} onClick={()=>mobile?M(false):collapse()}>{mobile?<X size={21}/>:<PanelLeft size={18}/>}</button></div>
  <div className="railMain">
  <button className="wholeSearch" title="全站搜索" aria-label="全站搜索" aria-keyshortcuts="Control+K Meta+K" onClick={()=>navigate('@search')}><Search size={18}/><span>全站搜索</span><kbd>Ctrl K</kbd></button>
@@ -81,10 +81,10 @@ export function Workspace({ctx,page,member,account,children}:{ctx:Context,page:s
  <button className="railLink" aria-label="学习设置" title="学习设置" onClick={()=>navigate('@settings')}><SlidersHorizontal size={18}/><span>学习设置</span></button>
  <button className="railUser" aria-label={signed?'个人中心':direct()?'访客记录':'登录或注册'} title={user} onClick={()=>navigate('@profile')}><i>{signed?user.slice(0,1).toUpperCase():<UserRound size={18}/>}</i><span>{user}</span><ChevronRight size={15}/></button>
  </div></>
- return <div className={'workspace'+(rail?' folded':'')+(page==='home'?' isDesk':'')}>
+ return <div className={'workspace'+(rail?' folded':'')+(page==='dictionary'?' isDesk':'')}>
  <a className="skip" href="#content" onClick={e=>{e.preventDefault();document.getElementById('content')?.focus()}}>跳到主要内容</a>
  <aside className="leftRail">{side(false)}</aside>
- <div className="mobileTop"><button aria-label="打开菜单" onClick={()=>M(true)}><Menu size={22}/></button><button aria-label="德途词典首页" onClick={()=>navigate('home')}><Mark/><b>德途</b></button><div/><button aria-label="微信直达" onClick={()=>navigate('@wechat')}><Share2 size={19}/></button>
+ <div className="mobileTop"><button aria-label="打开菜单" onClick={()=>M(true)}><Menu size={22}/></button><button aria-label="德途首页" onClick={()=>navigate('home')}><Mark/><b>德途</b></button><div/><button aria-label="微信直达" onClick={()=>navigate('@wechat')}><Share2 size={19}/></button>
  <button aria-label="全站搜索" onClick={()=>navigate('@search')}><Search size={21}/></button><button aria-label={signed?'个人中心':direct()?'访客记录':'登录或注册'} onClick={()=>navigate('@profile')}><UserRound size={21}/></button></div>
  <dialog aria-label="站点菜单" ref={panel} className="mobileDrawer" onClick={e=>{if(e.target===e.currentTarget)M(false)}} onCancel={()=>M(false)}><div>{side(true)}</div></dialog>
  <div className="workArea">{children}</div>

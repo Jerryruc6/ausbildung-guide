@@ -13,7 +13,7 @@ import {Learn,Settings,AddWords,Plan,Placement} from './learn'
 import {Budget,CalculatorForm,Detail,Directory,FeedStatus,Links} from './directory'
 import {direct,type Context,type Entity,type Opportunity,Field,label,matches,Modal,names,paths,Results} from './ui'
 import {Tracker,ApplicationForm,Compare,active} from './tracker'
-import {Home,Tools} from './site'
+import {Header,Footer,Home,Tools} from './site'
 import {Workspace,ShareEntry} from './workspace'
 import {WordDesk,Notebook,PopWord} from './book'
 import {Reader} from './reader'
@@ -81,13 +81,15 @@ export default function App(){
 
  useEffect(()=>{
  function hash(){
- const s=location.hash.slice(1),parts=s.split('/')
+ const raw=location.hash.slice(1)
+ const s=raw==='discover'?'home':raw.startsWith('home/id-')?'dictionary/'+raw.slice(5):raw
+ const parts=s.split('/')
  stopVoice();P(paths.includes(parts[0])?s:'home');D([]);Deep(parts[1]==='view'?parts[2]||'':'')
  setCompare([]);window.scrollTo({top:0})
  }
  function key(e:KeyboardEvent){if(!e.isComposing&&!e.altKey&&!e.repeat&&(e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)){e.preventDefault();open('search')}}
  const destination=new URLSearchParams(location.search).get('go')
- if(!location.hash&&destination&&[...paths,'listen/radio','listen/ear','listen/dictation'].includes(destination)){
+ if(!location.hash&&destination&&[...paths,'discover','listen/radio','listen/ear','listen/dictation'].includes(destination)){
   try{history.replaceState(null,'',location.pathname+'#'+destination)}catch{location.hash=destination}
  }
  hash();window.addEventListener('hashchange',hash);window.addEventListener('keydown',key)
@@ -145,9 +147,13 @@ export default function App(){
  case 'privacy':return <Privacy ctx={ctx}/>
  }}
  function close(){searchMemory.current=null;if(document.querySelector('[data-rescue]')){location.reload();return}D([]);if(section==='view')history.replaceState(null,'','#'+page)}
- return <><Workspace ctx={ctx} page={page} member={member} account={account}>
- <main tabIndex={-1} id="content" key={route} className={page==='discover'?'home':!n?'deskHome':'wrap inside'}>{n===0?<WordDesk ctx={ctx}/>:page==='reader'?<Reader ctx={ctx}/>:page==='notebook'?<Notebook ctx={ctx}/>:page==='discover'?<Home ctx={ctx}/>:n===1?<Learn ctx={ctx} scenes={scenes}/>:n===5?<Tools ctx={ctx}/>:n===6?<VisaCenter ctx={ctx}/>:n===7?<Studio ctx={ctx}/>:n===8?<Exam ctx={ctx}/>:<Directory kind={n} ctx={ctx} feeds={feeds} refreshButton={refreshButton} guides={allGuides}/>}</main>
- </Workspace>
+ const desk=page==='dictionary'||page==='notebook'
+ const main=<main tabIndex={-1} id="content" key={route} className={page==='home'?'home':page==='dictionary'?'deskHome':'wrap inside'}>{page==='dictionary'?<WordDesk ctx={ctx}/>:page==='reader'?<Reader ctx={ctx}/>:page==='notebook'?<Notebook ctx={ctx}/>:page==='home'?<Home ctx={ctx}/>:n===1?<Learn ctx={ctx} scenes={scenes}/>:n===5?<Tools ctx={ctx}/>:n===6?<VisaCenter ctx={ctx}/>:n===7?<Studio ctx={ctx}/>:n===8?<Exam ctx={ctx}/>:<Directory kind={n} ctx={ctx} feeds={feeds} refreshButton={refreshButton} guides={allGuides}/>}</main>
+ return <>{desk?<Workspace ctx={ctx} page={page} member={member} account={account}>{main}</Workspace>:<>
+ <Header ctx={ctx} page={page} signedIn={!!account&&account!=='guest'}/>
+ {main}
+ <Footer ctx={ctx}/>
+ </>}
  {modal&&<Modal key={current?.id||String(modal)} title={current?label(current):modalTitles[key]} close={close} wide={key==='compare'} back={dialogs.length>1?()=>D(x=>x.slice(0,-1)):undefined}>{content()}<div role="status" className={'toast '+(toast?'visible':'')}>{toast}</div></Modal>}
  {!modal&&<div role="status" className={'toast '+(toast?'visible':'')}>{toast}</div>}</>
 }

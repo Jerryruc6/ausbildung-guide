@@ -375,9 +375,9 @@ export function Notebook({ctx}:{ctx:Context}){
  {review?<section className="reviewPanel"><Flash ctx={{...ctx,deck:list,p:{...ctx.p,studyLevel:'',topic:'生词本复习'}}}/></section>:<>
  <div className="notebookTools"><div className="switch">{['收藏词句','我的单词','有笔记'].map((s,i)=><button className={scope===i?'chosen':''} aria-pressed={scope===i} key={s} onClick={()=>{S(i);Q('')}}>{s}</button>)}</div><div><button className="minor" onClick={()=>ctx.open('add')}>导入单词</button><button className="minor" onClick={exportWords} disabled={!list.length}>导出 TSV</button></div></div>
  <Field placeholder={'在 '+list.length+' 个词句中查找'} value={q} set={Q}/>
- <div className="notebookList">{list.slice(0,limit).map(w=><div key={w.id}><PlayWord text={w.word} ctx={ctx} label={'朗读 '+w.word}/><button className="termRow" onClick={()=>ctx.go('home/id-'+w.id)}><span>{w.word}<small>{w.zh}</small></span><small>{ctx.p.notes?.[w.id]||w.topic}</small></button><Save word item={w} ctx={ctx}/></div>)}</div>
+ <div className="notebookList">{list.slice(0,limit).map(w=><div key={w.id}><PlayWord text={w.word} ctx={ctx} label={'朗读 '+w.word}/><button className="termRow" onClick={()=>ctx.go('dictionary/id-'+w.id)}><span>{w.word}<small>{w.zh}</small></span><small>{ctx.p.notes?.[w.id]||w.topic}</small></button><Save word item={w} ctx={ctx}/></div>)}</div>
  {list.length>limit&&<button onClick={()=>L(limit+40)} className="more soft">查看更多</button>}
- {!list.length&&<div className="empty"><BookMarked/><h3>{q?'没有匹配的词句':scope===2?'还没写过词条笔记':'这组词还是空的'}</h3><p>在词典里查一个词，点书签就能加入生词本。</p><button className="primary" onClick={()=>ctx.go('home')}>去查词</button></div>}
+ {!list.length&&<div className="empty"><BookMarked/><h3>{q?'没有匹配的词句':scope===2?'还没写过词条笔记':'这组词还是空的'}</h3><p>在词典里查一个词，点书签就能加入生词本。</p><button className="primary" onClick={()=>ctx.go('dictionary')}>去查词</button></div>}
  </>}
  </div>
 }

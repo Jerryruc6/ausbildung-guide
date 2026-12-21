@@ -16,6 +16,11 @@ const [cli,ssr]=await Promise.all([bundle("import App from './app/page';import {
 const mod={exports:{}}
 new Function('module','exports','require',ssr.outputFiles[0].text)(mod,mod.exports,createRequire(import.meta.url))
 const html=mod.exports.start().replace(/<link[^>]*>/g,''),css=['globals','deck','motion','experience','desk'].map(s=>read('app/'+s+'.css')).join('\n')
+// Both the main site and the standalone entry must start with the full landing page.
+for(const marker of ['<header','class="panorama ', 'class="deckStage"', 'class="chapters"', 'class="homebody"', '<footer','aria-label="德汉词典"']){
+ if(!html.includes(marker))throw Error('Homepage missing '+marker)
+}
+if(html.includes('class="leftRail"')||html.includes('class="dictionaryPane"'))throw Error('Dictionary replaced the homepage')
 const js=cli.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
 if(!html.includes('id="content"')||!html.includes('德途')||/<script|<iframe|<object|<base|<form/i.test(html)||/<\/style/i.test(css)||/<\/script/i.test(js))throw Error('Unexpected public payload')
 if(!fs.existsSync('public/favicon.svg'))throw Error('Missing favicon')
